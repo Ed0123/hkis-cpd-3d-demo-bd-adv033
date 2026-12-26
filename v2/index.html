@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HKIS QSD CPD Demo v2 — BD ADV033 Architectural Room-by-Room 3D &amp; 2D Reverse-Lookup</title>
+  <title>HKIS QSD CPD Demo v2 — ArchSD BIM QTO 3D Explorer, MODBQ 2022 &amp; 2D Reverse-Lookup</title>
   <style>
     :root {
       --bg-sky-top: #dce5f0;
       --bg-sky-bot: #f4f6f9;
-      --panel-bg: rgba(255, 255, 255, 0.93);
+      --panel-bg: rgba(255, 255, 255, 0.94);
       --card-bg: #f8fafc;
-      --card-hover: #f1f5f9;
       --border: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
       --text-main: #0f172a;
@@ -24,125 +23,114 @@
       --warn-border: #f59e0b;
       --ok: #047857;
       --ok-bg: #d1fae5;
-      --danger: #dc2626;
+      --navy: #1b365d;
       --header-h: 56px;
       --footer-h: 32px;
-      --left-w: 280px;
-      --right-w: 460px;
+      --left-w: 276px;
+      --right-w: 486px;
       --radius: 11px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.11);
       --font-sans: "Inter", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bot) 68%, #e5e9ef 100%);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 13px;
+      color: var(--text-main); font-family: var(--font-sans); font-size: 13px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Header */
+    /* Header */
     #app-header {
       position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 14px; gap: 10px; z-index: 45;
     }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-badge {
-      background: linear-gradient(135deg, #0f172a, #1e3a5f);
-      color: #fff; font-weight: 800; font-size: 10.5px; letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #1b365d, #0f172a);
+      color: #fff; font-weight: 800; font-size: 10.2px; letter-spacing: 0.03em;
       padding: 4px 8px; border-radius: 6px; white-space: nowrap;
     }
-    .brand-v2 {
-      background: #0284c7; color: #fff; font-weight: 800; font-size: 10px;
-      padding: 2px 6px; border-radius: 99px; margin-left: 4px;
-    }
+    .brand-v2 { background: #0284c7; color: #fff; font-weight: 800; font-size: 9.5px; padding: 1px 6px; border-radius: 99px; margin-left: 5px; }
     .brand-text { min-width: 0; }
-    .brand-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 10.8px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-weight: 700; font-size: 12.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .kpi-strip { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .kpi-pill {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 8px; padding: 4px 9px; text-align: right;
-    }
-    .kpi-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-    .kpi-val { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-main); }
+    .kpi-strip { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .kpi-pill { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; text-align: right; }
+    .kpi-label { font-size: 9.3px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .kpi-val { font-size: 11.8px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .kpi-val.accent { color: var(--accent-dark); }
     .kpi-val.warn { color: var(--warn); }
 
     .mobile-toggles { display: none; gap: 5px; flex-shrink: 0; }
     .btn-pill {
-      background: #fff; color: var(--text-main);
-      border: 1px solid var(--border-strong); border-radius: 7px;
-      padding: 6px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
+      background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 7px;
+      padding: 5px 9px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
     }
     .btn-pill:hover, .btn-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
 
-    /* Viewport */
     #viewport { position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 1; }
     #viewport canvas { display: block; width: 100%; height: 100%; outline: none; }
 
-    /* Hero Floating Mode Switcher (Top Center) */
+    /* Hero Floating Mode Bar */
     #mode-bar {
       position: fixed; top: calc(var(--header-h) + 10px); left: 50%; transform: translateX(-50%);
-      z-index: 30; display: flex; align-items: center; gap: 5px;
+      z-index: 30; display: flex; align-items: center; gap: 4px;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong); border-radius: 99px;
       padding: 4px; box-shadow: var(--shadow); max-width: calc(100vw - 20px);
     }
     .mode-btn {
-      background: transparent; color: var(--text-sub);
-      border: none; border-radius: 99px;
-      padding: 6px 13px; font-size: 11.8px; font-weight: 700; cursor: pointer;
-      white-space: nowrap; transition: all 0.16s ease;
+      background: transparent; color: var(--text-sub); border: none; border-radius: 99px;
+      padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .mode-btn:hover { color: var(--text-main); background: rgba(15, 23, 42, 0.05); }
-    .mode-btn.active { background: #0f172a; color: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25); }
+    .mode-btn.active { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(27, 54, 93, 0.25); }
     .mode-btn.gfa-on { background: #ea580c; color: #fff; }
 
-    /* Bottom Quick Camera Bar */
+    /* Active Chatbot 3D Highlight Banner */
+    #hl-banner {
+      position: fixed; top: calc(var(--header-h) + 54px); left: 50%; transform: translateX(-50%);
+      z-index: 29; display: none; align-items: center; gap: 8px;
+      background: #0284c7; color: #fff; border-radius: 99px;
+      padding: 5px 12px; font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+    #hl-banner.show { display: inline-flex; }
+    #hl-clear { background: rgba(255,255,255,0.22); color: #fff; border: none; border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+    #hl-clear:hover { background: rgba(255,255,255,0.36); }
+
     #cam-bar {
       position: fixed; left: calc(var(--left-w) + 14px); bottom: calc(var(--footer-h) + 12px);
       z-index: 20; display: flex; gap: 5px; flex-wrap: wrap;
     }
     .cam-btn {
-      background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
       color: var(--text-main); border: 1px solid var(--border-strong);
       border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
     .cam-btn:hover { border-color: var(--accent); color: var(--accent-dark); background: #fff; }
 
-    /* Loader Overlay */
     #loader-overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(244, 246, 249, 0.96);
+      position: fixed; inset: 0; z-index: 100; background: rgba(244, 246, 249, 0.96);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
       transition: opacity 0.3s ease;
     }
     #loader-overlay.hidden { opacity: 0; pointer-events: none; }
-    .spinner {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid rgba(2, 132, 199, 0.18); border-top-color: var(--accent);
-      animation: spin 0.8s linear infinite;
-    }
+    .spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid rgba(2,132,199,0.18); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Hover Tooltip */
     #hover-tip {
       position: fixed; pointer-events: none; z-index: 40;
-      background: rgba(15, 23, 42, 0.94); color: #f8fafc;
-      border-radius: 7px; padding: 6px 10px; font-size: 11.2px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
-      display: none; max-width: 260px;
+      background: rgba(15, 23, 42, 0.95); color: #f8fafc; border-radius: 7px; padding: 6px 10px;
+      font-size: 11px; box-shadow: 0 8px 20px rgba(15,23,42,0.28); display: none; max-width: 280px;
     }
     #hover-tip .ht-id { font-family: var(--font-mono); font-weight: 700; color: #38bdf8; }
     #hover-tip .ht-meta { color: #cbd5e1; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -153,231 +141,161 @@
       background: var(--panel-bg); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: var(--radius);
       display: flex; flex-direction: column; overflow: hidden;
-      z-index: 25; box-shadow: var(--shadow);
-      transition: transform 0.25s ease;
+      z-index: 25; box-shadow: var(--shadow); transition: transform 0.25s ease;
     }
     #left-panel { left: 10px; width: var(--left-w); }
     #right-panel { right: 10px; width: var(--right-w); }
 
     .panel-head {
-      padding: 9px 12px; border-bottom: 1px solid var(--border);
+      padding: 8px 11px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(248, 250, 252, 0.88); flex-shrink: 0;
+      background: rgba(248, 250, 252, 0.9); flex-shrink: 0;
     }
-    .panel-title { font-weight: 800; font-size: 12px; letter-spacing: 0.02em; }
-    .panel-scroll { flex: 1; overflow-y: auto; padding: 10px 11px; display: flex; flex-direction: column; gap: 10px; }
+    .panel-title { font-weight: 800; font-size: 11.8px; }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; }
 
-    .ctrl-section {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 8px; padding: 9px 10px;
-    }
-    .ctrl-label {
-      font-size: 10.5px; font-weight: 800; color: var(--text-sub);
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 7px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .ctrl-val { font-family: var(--font-mono); color: var(--accent-dark); font-size: 11px; text-transform: none; }
+    .ctrl-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; }
+    .ctrl-label { font-size: 10.2px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .ctrl-val { font-family: var(--font-mono); color: var(--accent-dark); font-size: 10.8px; text-transform: none; }
 
     .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .seg-btn {
-      background: #fff; color: var(--text-sub);
-      border: 1px solid var(--border-strong); border-radius: 6px;
-      padding: 5px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+    .seg-btn { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .seg-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px; }
-    .slider-sub { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
-
-    .toggle-list { display: flex; flex-direction: column; gap: 4px; }
-    .toggle-row {
-      display: flex; align-items: center; gap: 7px; padding: 4px 5px;
-      border-radius: 6px; cursor: pointer; user-select: none; font-size: 11.5px;
-    }
+    .slider-sub { display: flex; justify-content: space-between; font-size: 9.8px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .toggle-list { display: flex; flex-direction: column; gap: 3px; }
+    .toggle-row { display: flex; align-items: center; gap: 7px; padding: 3px 5px; border-radius: 6px; cursor: pointer; font-size: 11.2px; }
     .toggle-row:hover { background: rgba(15, 23, 42, 0.05); }
     .toggle-row input { accent-color: var(--accent); cursor: pointer; }
     .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(15,23,42,0.2); }
 
-    /* Right Panel Tabs */
+    /* Right Panel 4 Tabs */
     .tab-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 7px 9px; border-bottom: 1px solid var(--border);
-      background: #f8fafc; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+      padding: 6px 8px; border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0;
     }
-    .tab-btn {
-      background: transparent; color: var(--text-sub);
-      border: 1px solid transparent; border-radius: 7px;
-      padding: 6px 5px; font-size: 11.3px; font-weight: 700; cursor: pointer;
-    }
-    .tab-btn.active { background: #fff; color: var(--accent-dark); border-color: rgba(2, 132, 199, 0.35); box-shadow: 0 1px 4px rgba(15,23,42,0.06); }
+    .tab-btn { background: transparent; color: var(--text-sub); border: 1px solid transparent; border-radius: 7px; padding: 6px 3px; font-size: 10.8px; font-weight: 800; cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--accent-dark); border-color: rgba(2,132,199,0.35); box-shadow: 0 1px 4px rgba(15,23,42,0.06); }
     .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
     .tab-pane.active { display: flex; }
 
-    /* Room Inspector Card */
-    #inspector-card {
-      padding: 9px 11px; border-bottom: 1px solid var(--border);
-      background: #fff; flex-shrink: 0;
-    }
-    .insp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-    .insp-id { font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: var(--accent-dark); }
-    .insp-name { font-size: 12.2px; font-weight: 700; margin-top: 1px; }
-    .insp-badge {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700;
-      padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); background: var(--card-bg); white-space: nowrap;
-    }
-    .insp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 7px; }
-    .insp-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 7px; }
-    .insp-stat-k { font-size: 9.8px; color: var(--text-muted); font-weight: 600; }
-    .insp-stat-v { font-size: 11.8px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
-    .insp-qa {
-      margin-top: 7px; padding: 6px 8px; border-radius: 6px;
-      background: var(--warn-bg); border-left: 3px solid var(--warn-border);
-      font-size: 11px; line-height: 1.4; color: #78350f;
-    }
-
-    /* 2D Drawing Reverse-Lookup Viewer */
-    .drawing-toolbar {
-      padding: 6px 9px; border-bottom: 1px solid var(--border); background: #f8fafc;
-      display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
-    }
-    .sheet-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-    .sheet-tab {
-      background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong);
-      border-radius: 5px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
-    }
-    .sheet-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10.5px; color: var(--text-muted); }
-    .zoom-btns { display: flex; gap: 4px; }
-    .z-btn {
-      background: #fff; border: 1px solid var(--border-strong); border-radius: 5px;
-      padding: 2px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; color: var(--text-main);
-    }
-    .z-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
-
-    #drawing-viewport {
-      flex: 1; position: relative; overflow: hidden; background: #e2e8f0;
-      cursor: grab; touch-action: none; min-height: 220px;
-    }
-    #drawing-viewport:active { cursor: grabbing; }
-    #drawing-stage {
-      position: absolute; top: 0; left: 0; transform-origin: 0 0;
-      user-select: none; -webkit-user-drag: none;
-    }
-    #drawing-img { display: block; width: 100%; height: auto; pointer-events: none; }
-    #drawing-bbox {
-      position: absolute; border: 2.5px solid #dc2626;
-      background: rgba(220, 38, 38, 0.16);
-      box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 14px rgba(220, 38, 38, 0.55);
-      border-radius: 3px; pointer-events: none; display: none;
-      animation: pulseBox 1.8s ease-in-out infinite;
-    }
-    @keyframes pulseBox {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 10px rgba(220,38,38,0.55); }
-      50% { box-shadow: 0 0 0 4px rgba(255,255,255,0.95), 0 0 20px rgba(220,38,38,0.85); }
-    }
-    #drawing-pin {
-      position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
-      background: #dc2626; color: #fff; font-family: var(--font-mono);
-      font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px;
-      white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    /* Breakdown Table */
-    .table-tools { padding: 7px 9px; display: flex; gap: 5px; border-bottom: 1px solid var(--border); flex-shrink: 0; background: #f8fafc; }
-    .search-input, .select-input {
-      background: #fff; color: var(--text-main); border: 1px solid var(--border-strong);
-      border-radius: 6px; padding: 5px 8px; font-size: 11.5px; outline: none;
-    }
-    .search-input { flex: 1; }
-    .table-wrap { flex: 1; overflow: auto; background: #fff; }
-    table.q-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    table.q-table thead th {
-      position: sticky; top: 0; z-index: 2; background: #f1f5f9; color: var(--text-sub);
-      text-align: left; padding: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase;
-      border-bottom: 1px solid var(--border-strong); white-space: nowrap;
-    }
-    table.q-table th.num, table.q-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    table.q-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; }
-    table.q-table tbody tr:hover { background: var(--accent-soft); }
-    table.q-table tbody tr.selected { background: rgba(2, 132, 199, 0.16); box-shadow: inset 3px 0 0 var(--accent); }
-    table.q-table tbody td { padding: 5.5px 6px; vertical-align: top; }
-    .cell-id { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
-    .cell-sub { font-size: 9.8px; color: var(--text-muted); }
-    .table-summary-bar {
-      padding: 7px 10px; border-top: 1px solid var(--border-strong); background: #f8fafc;
-      font-size: 10.8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px;
-      flex-shrink: 0; font-variant-numeric: tabular-nums;
-    }
-
-    /* Chatbot */
+    /* Chatbot Pane (Default Active Tab for Instant QTO Demo!) */
     .chat-header-info {
-      padding: 7px 10px; border-bottom: 1px solid var(--border); background: #f8fafc;
-      font-size: 10.8px; color: var(--text-sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
+      padding: 6px 10px; border-bottom: 1px solid var(--border); background: #f8fafc;
+      font-size: 10.5px; color: var(--text-sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
     }
-    .mode-pill { font-size: 9.8px; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+    .mode-pill { font-size: 9.6px; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
     .quick-chips { padding: 7px 9px; display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0; }
-    .q-chip {
-      background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-strong);
-      border-radius: 99px; padding: 4px 8px; font-size: 10.8px; font-weight: 600; cursor: pointer;
-    }
+    .q-chip { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 99px; padding: 4px 8px; font-size: 10.6px; font-weight: 700; cursor: pointer; }
     .q-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
-    #chat-messages { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
-    .msg { max-width: 94%; padding: 8px 10px; border-radius: 10px; line-height: 1.46; font-size: 11.8px; word-break: break-word; }
-    .msg.user { align-self: flex-end; background: #0f172a; color: #fff; border-bottom-right-radius: 3px; }
-    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border-strong); color: var(--text-main); border-bottom-left-radius: 3px; }
+    #chat-messages { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; background: #f8fafc; }
+    .msg { max-width: 98%; padding: 9px 10px; border-radius: 10px; line-height: 1.44; font-size: 11.6px; word-break: break-word; }
+    .msg.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; max-width: 88%; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border-strong); color: var(--text-main); border-bottom-left-radius: 3px; width: 100%; }
     .msg.bot.refusal { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
-    .msg-body ul { margin: 4px 0 3px 15px; }
-    .msg-body li { margin-bottom: 2px; }
-    .cite-wrap { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--border-strong); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-    .cite-pill {
-      font-family: var(--font-mono); font-size: 9.8px; font-weight: 700;
-      background: var(--accent-soft); color: var(--accent-dark);
-      border: 1px solid rgba(2, 132, 199, 0.35); border-radius: 4px; padding: 2px 6px; cursor: pointer;
+
+    /* Embedded Chatbot Itemized Table */
+    .chat-tbl-wrap { max-height: 210px; overflow: auto; margin: 7px 0; border: 1px solid var(--border); border-radius: 6px; }
+    table.chat-tbl { width: 100%; border-collapse: collapse; font-size: 10.3px; }
+    table.chat-tbl th { position: sticky; top: 0; background: #1b365d; color: #fff; padding: 4px 5px; text-align: left; font-size: 9.5px; }
+    table.chat-tbl th.num, table.chat-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.chat-tbl td { padding: 4px 5px; border-bottom: 1px solid var(--border); }
+    table.chat-tbl tr.c-row { cursor: pointer; }
+    table.chat-tbl tr.c-row:hover { background: var(--accent-soft); }
+    table.chat-tbl tr.c-tot td { background: #e8eef5; font-weight: 800; border-top: 1.5px solid #1b365d; }
+
+    /* Chatbot Action Bar (Excel Download / Jump BQ / Open Diagram) */
+    .chat-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
+    .act-btn {
+      background: #0f172a; color: #fff; border: none; border-radius: 6px;
+      padding: 4px 8px; font-size: 10.3px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
     }
+    .act-btn.excel { background: #047857; }
+    .act-btn.bq { background: #1b365d; }
+    .act-btn.diag { background: #0284c7; }
+    .act-btn:hover { filter: brightness(1.12); }
+
+    .cite-wrap { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .cite-pill { font-family: var(--font-mono); font-size: 9.6px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid rgba(2,132,199,0.32); border-radius: 4px; padding: 2px 6px; cursor: pointer; }
     .cite-pill:hover { background: var(--accent); color: #fff; }
     .chat-form { padding: 7px 9px; border-top: 1px solid var(--border); display: flex; gap: 5px; background: #fff; flex-shrink: 0; }
     .chat-input { flex: 1; border: 1px solid var(--border-strong); border-radius: 7px; padding: 7px 9px; font-size: 12px; outline: none; }
-    .chat-input:focus { border-color: var(--accent); }
     .chat-send { background: var(--accent); color: #fff; font-weight: 800; border: none; border-radius: 7px; padding: 0 13px; font-size: 12px; cursor: pointer; }
 
-    /* QA Gallery Modal */
-    #qa-modal {
-      position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    /* Inspector + 2D Drawing Reverse-Lookup */
+    #inspector-card { padding: 8px 10px; border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0; }
+    .insp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .insp-id { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent-dark); }
+    .insp-name { font-size: 12px; font-weight: 700; margin-top: 1px; }
+    .insp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 9.8px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); background: var(--card-bg); white-space: nowrap; }
+    .insp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+    .insp-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
+    .insp-stat-k { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
+    .insp-stat-v { font-size: 11.4px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .insp-qa { margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: var(--warn-bg); border-left: 3px solid var(--warn-border); font-size: 10.6px; line-height: 1.38; color: #78350f; }
+
+    .drawing-toolbar { padding: 6px 9px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .sheet-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .sheet-tab { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 5px; padding: 3px 7px; font-size: 10.2px; font-weight: 700; cursor: pointer; }
+    .sheet-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sheet-tab.archsd { border-color: #0284c7; color: #0369a1; }
+    .sheet-tab.archsd.active { background: #0284c7; color: #fff; }
+    .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10.3px; }
+    .z-btn { background: #fff; border: 1px solid var(--border-strong); border-radius: 5px; padding: 2px 7px; font-size: 10.2px; font-weight: 700; cursor: pointer; }
+    #drawing-viewport { flex: 1; position: relative; overflow: hidden; background: #e2e8f0; cursor: grab; touch-action: none; min-height: 210px; }
+    #drawing-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; user-select: none; }
+    #drawing-img { display: block; width: 100%; height: auto; pointer-events: none; }
+    #drawing-bbox {
+      position: absolute; border: 2.5px solid #dc2626; background: rgba(220,38,38,0.16);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.88), 0 0 14px rgba(220,38,38,0.55);
+      border-radius: 3px; pointer-events: none; display: none;
     }
-    #qa-modal.open { display: flex; }
-    .qa-box {
-      background: #fff; border-radius: 12px; max-width: 960px; width: 100%; max-height: 90vh;
-      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }
-    .qa-grid { padding: 14px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    #drawing-pin { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff; font-family: var(--font-mono); font-size: 9.2px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+
+    /* Table & BQ Tabs */
+    .table-tools { padding: 7px 9px; display: flex; gap: 5px; border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0; }
+    .search-input, .select-input { background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 7px; font-size: 11.2px; outline: none; }
+    .search-input { flex: 1; }
+    .table-wrap { flex: 1; overflow: auto; background: #fff; }
+    table.q-table { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+    table.q-table thead th { position: sticky; top: 0; z-index: 2; background: #f1f5f9; color: var(--text-sub); text-align: left; padding: 6px; font-size: 9.8px; font-weight: 800; text-transform: uppercase; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+    table.q-table th.num, table.q-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.q-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; }
+    table.q-table tbody tr:hover { background: var(--accent-soft); }
+    table.q-table tbody tr.selected { background: rgba(2,132,199,0.16); box-shadow: inset 3px 0 0 var(--accent); }
+    table.q-table tbody td { padding: 5px 6px; vertical-align: top; }
+    .bq-card { margin: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #fff; }
+    .bq-head { background: var(--navy); color: #fff; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 11.3px; cursor: pointer; }
+    .bq-head.active-trade { background: #0284c7; }
+    .table-summary-bar { padding: 7px 10px; border-top: 1px solid var(--border-strong); background: #f8fafc; font-size: 10.6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
+
+    /* Modal (QA Renders & ArchSD Original Book Diagrams) */
+    .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,0.74); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 960px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .qa-grid { padding: 12px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
     .qa-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #f8fafc; }
     .qa-card img { width: 100%; display: block; }
-    .qa-cap { padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: var(--text-main); }
+    .qa-cap { padding: 6px 9px; font-size: 11px; font-weight: 700; }
 
-    /* Footer Disclaimer */
     #app-footer {
       position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-h);
-      background: rgba(255, 255, 255, 0.95); border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; font-size: 10.8px; color: var(--text-sub); z-index: 45; gap: 10px;
+      background: rgba(255,255,255,0.95); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      font-size: 10.5px; color: var(--text-sub); z-index: 45; gap: 8px;
     }
     #disclaimer-text { color: #92400e; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Mobile Responsive Layout */
-    @media (max-width: 1180px) {
-      .kpi-strip { display: none; }
-      :root { --left-w: 255px; --right-w: 400px; }
-    }
+    @media (max-width: 1180px) { .kpi-strip { display: none; } :root { --left-w: 250px; --right-w: 420px; } }
     @media (max-width: 880px) {
       .mobile-toggles { display: flex; }
       #left-panel { width: min(88vw, 310px); transform: translateX(calc(-100% - 20px)); }
       #left-panel.open { transform: translateX(0); }
-      #right-panel { width: min(95vw, 440px); transform: translateX(calc(100% + 20px)); }
+      #right-panel { width: min(96vw, 460px); transform: translateX(calc(100% + 20px)); }
       #right-panel.open { transform: translateX(0); }
       #cam-bar { left: 10px; bottom: calc(var(--footer-h) + 8px); }
-      #mode-bar { top: calc(var(--header-h) + 8px); padding: 3px; }
-      .mode-btn { padding: 5px 9px; font-size: 10.8px; }
+      .mode-btn { padding: 5px 8px; font-size: 10.4px; }
     }
   </style>
 
@@ -393,39 +311,38 @@
 <body>
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;">Loading BD ADV033 Architectural v2 Model...</div>
+    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;">Loading ArchSD BIM QTO v2 Model &amp; Quantities...</div>
   </div>
 
-  <!-- Header -->
   <header id="app-header">
     <div class="brand">
-      <span class="brand-badge">HKIS QSD CPD<span class="brand-v2">v2</span></span>
+      <span class="brand-badge">HKIS QSD CPD<span class="brand-v2">ArchSD v3.1</span></span>
       <div class="brand-text">
         <div class="brand-title" id="hdr-project">Loading project...</div>
-        <div class="brand-sub" id="hdr-sub">Architectural Room-by-Room 3D Model &amp; 2D Drawing Reverse-Lookup</div>
+        <div class="brand-sub" id="hdr-sub">ArchSD BIM Guide v3.1 + MODBQ 2022 · 1-to-1 QTO &amp; 2D Reverse-Lookup</div>
       </div>
     </div>
-
     <div class="kpi-strip" id="kpi-strip"></div>
-
     <div class="mobile-toggles">
       <button class="btn-pill" id="btn-mob-ctrl">Controls</button>
-      <button class="btn-pill" id="btn-mob-data">2D / Data</button>
+      <button class="btn-pill" id="btn-mob-data">AI / BQ / 2D</button>
     </div>
   </header>
 
-  <!-- Floating Hero Mode Switcher -->
   <div id="mode-bar">
     <button class="mode-btn active" id="btn-mode-full">Full Building</button>
     <button class="mode-btn" id="btn-mode-a012">Open Typical Floor (A012)</button>
     <button class="mode-btn" id="btn-mode-gfa">GFA Overlay: OFF</button>
   </div>
 
-  <!-- 3D Viewport -->
+  <div id="hl-banner">
+    <span id="hl-text">Highlighted 0 meshes</span>
+    <button id="hl-clear">Clear Highlight</button>
+  </div>
+
   <div id="viewport"></div>
   <div id="hover-tip"></div>
 
-  <!-- Quick Camera Bar -->
   <div id="cam-bar">
     <button class="cam-btn" data-cam="iso">Exterior Iso</button>
     <button class="cam-btn" data-cam="a012_top">A012 Top Plan</button>
@@ -434,126 +351,117 @@
     <button class="cam-btn" id="btn-open-qa">QA Renders</button>
   </div>
 
-  <!-- Left Panel: Architectural Controls & 2D Underlay -->
+  <!-- Left Panel -->
   <aside class="side-panel" id="left-panel">
     <div class="panel-head">
-      <span class="panel-title">Architectural Controls</span>
-      <button class="btn-pill" id="btn-reset-all" style="padding:3px 7px;font-size:10.5px;">Reset</button>
+      <span class="panel-title">ArchSD 3D Controls</span>
+      <button class="btn-pill" id="btn-reset-all" style="padding:3px 7px;font-size:10.2px;">Reset</button>
     </div>
     <div class="panel-scroll">
-      <!-- 2D Drawing Underlay -->
       <div class="ctrl-section">
-        <div class="ctrl-label">
-          <span>In-3D A012 CAD Underlay</span>
-          <span class="ctrl-val" id="underlay-val">0%</span>
-        </div>
+        <div class="ctrl-label"><span>In-3D A012 CAD Underlay</span><span class="ctrl-val" id="underlay-val">0%</span></div>
         <input type="range" id="underlay-slider" min="0" max="100" step="5" value="0" />
-        <div class="slider-sub">
-          <span>Off (0%)</span>
-          <span>Verify 3D Walls vs. BD PDF</span>
-          <span>100%</span>
-        </div>
+        <div class="slider-sub"><span>Off (0%)</span><span>1:1 BD PDF Alignment</span><span>100%</span></div>
       </div>
 
-      <!-- BD GFA Analysis Overlay -->
       <div class="ctrl-section">
-        <div class="ctrl-label">
-          <span>BD A001 GFA Analysis Mode</span>
-          <span class="ctrl-val" id="gfa-status-val">Arch Only</span>
-        </div>
+        <div class="ctrl-label"><span>BD A001 GFA Overlay</span><span class="ctrl-val" id="gfa-status-val">Arch Only</span></div>
         <div class="toggle-list" id="gfa-legend-toggles"></div>
       </div>
 
-      <!-- Exterior Wall Ghosting -->
       <div class="ctrl-section">
-        <div class="ctrl-label">
-          <span>Exterior Facade / Shell</span>
-          <span class="ctrl-val" id="wall-mode-val">Solid</span>
-        </div>
+        <div class="ctrl-label"><span>Exterior Facade / Glazing</span><span class="ctrl-val" id="wall-mode-val">Solid</span></div>
         <div class="seg-group" id="wall-seg">
           <button class="seg-btn active" data-wall="solid">Solid</button>
           <button class="seg-btn" data-wall="ghost">Ghost 22%</button>
           <button class="seg-btn" data-wall="hide">Hide</button>
         </div>
-        <div style="font-size:10px;color:var(--text-muted);margin-top:5px;">
-          Cloned materials isolate exterior glazing/shell from internal partitions &amp; slabs.
-        </div>
       </div>
 
-      <!-- Horizontal Cut Slider -->
       <div class="ctrl-section">
-        <div class="ctrl-label">
-          <span>Horizontal Section Cut</span>
-          <span class="ctrl-val" id="cut-val">OFF</span>
-        </div>
+        <div class="ctrl-label"><span>Horizontal Section Cut</span><span class="ctrl-val" id="cut-val">OFF</span></div>
         <input type="range" id="cut-slider" step="0.5" />
-        <div class="slider-sub">
-          <span id="cut-min-lbl">-4 mPD</span>
-          <span id="cut-lvl-lbl">Full Height</span>
-          <span id="cut-max-lbl">+89 mPD</span>
-        </div>
+        <div class="slider-sub"><span>-5 mPD</span><span id="cut-lvl-lbl">Full Height</span><span>+90 mPD</span></div>
       </div>
 
-      <!-- Architectural Layer Toggles -->
       <div class="ctrl-section">
-        <div class="ctrl-label"><span>Building Assemblies</span></div>
-        <div class="toggle-list" id="arch-layer-toggles"></div>
+        <div class="ctrl-label"><span>ArchSD Collections (19)</span><span class="ctrl-val" id="col-active-val"></span></div>
+        <div class="toggle-list" id="arch-col-toggles"></div>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-label"><span>Excel QS Deliverables</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Download Tower_Measurement_Sheet.xlsx</a>
+          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>Download Tower_BQ.xlsx (MODBQ 2022)</a>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- Right Panel: 2D Reverse-Lookup + Breakdown Table + AI Chatbot -->
+  <!-- Right Panel: AI Chatbot + 2D Reverse-Lookup + Breakdown + MODBQ 2022 -->
   <aside class="side-panel" id="right-panel">
     <div class="tab-bar">
-      <button class="tab-btn active" data-tab="inspector">Room &amp; 2D Drawing</button>
-      <button class="tab-btn" data-tab="table">Room Breakdown</button>
-      <button class="tab-btn" data-tab="chat">AI QS Chatbot</button>
+      <button class="tab-btn active" data-tab="chat">AI QTO Chat</button>
+      <button class="tab-btn" data-tab="inspector">2D &amp; ArchSD</button>
+      <button class="tab-btn" data-tab="table">QTO Table</button>
+      <button class="tab-btn" data-tab="bq">MODBQ 2022</button>
     </div>
 
-    <!-- TAB 1: Room Card + Zoomable 2D Reverse-Lookup Inspector -->
-    <section class="tab-pane active" id="tab-inspector">
-      <div id="inspector-card">
-        <div style="font-size:11.5px;color:var(--text-sub);">
-          Click any room in <strong>Open Typical Floor (A012)</strong> mode or pick a room from the Breakdown Table to inspect its geometry, C041 reconciliation, and exact red highlight box on the original BD drawing.
-        </div>
+    <!-- TAB 1: AI QS QTO Chatbot -->
+    <section class="tab-pane active" id="tab-chat">
+      <div class="chat-header-info">
+        <span>3D Highlight + ArchSD Cl./Page + Filtered Excel</span>
+        <span class="mode-pill" id="chat-mode-pill">Zero-API ArchSD RAG</span>
       </div>
+      <div class="quick-chips" id="quick-chips"></div>
+      <div id="chat-messages"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <input type="text" class="chat-input" id="chat-input" placeholder="e.g. floor finishes in typical floor / Flat 1 / MODBQ.6 / C041..." />
+        <button type="submit" class="chat-send">Ask</button>
+      </form>
+    </section>
 
+    <!-- TAB 2: Element Inspector + Zoomable 2D BD Drawing & ArchSD Book Diagram -->
+    <section class="tab-pane" id="tab-inspector">
+      <div id="inspector-card">
+        <div style="font-size:11.2px;color:var(--text-sub);">Click any 3D mesh, chatbot citation, or table row to inspect ArchSD SMM4 formulas, BD drawing red highlight box, and original ArchSD book diagram.</div>
+      </div>
       <div class="drawing-toolbar">
         <div class="sheet-tabs" id="sheet-tabs"></div>
         <div class="zoom-row">
-          <span id="drawing-sheet-title" style="font-weight:700;color:var(--text-main);">A012 Typical Floor Plan</span>
-          <div class="zoom-btns">
-            <button class="z-btn" id="btn-d-focus">Focus Room</button>
+          <span id="drawing-sheet-title" style="font-weight:800;">A012 Typical Floor Plan</span>
+          <div style="display:flex;gap:3px;">
+            <button class="z-btn" id="btn-d-focus">Focus</button>
             <button class="z-btn" id="btn-d-fit">Fit</button>
             <button class="z-btn" id="btn-d-zin">+</button>
             <button class="z-btn" id="btn-d-zout">−</button>
           </div>
         </div>
       </div>
-
       <div id="drawing-viewport">
         <div id="drawing-stage">
-          <img id="drawing-img" alt="Original BD Drawing Sheet" />
+          <img id="drawing-img" alt="Original BD Sheet or ArchSD Book Diagram" />
           <div id="drawing-bbox"><div id="drawing-pin"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: Room & Building Breakdown Table -->
+    <!-- TAB 3: Itemized QTO Breakdown Table -->
     <section class="tab-pane" id="tab-table">
       <div class="table-tools">
-        <input type="text" class="search-input" id="table-search" placeholder="Search flat, room, core, C041..." />
-        <select class="select-input" id="owner-filter"></select>
+        <input type="text" class="search-input" id="table-search" placeholder="Search mesh_id, room, clause, MODBQ..." />
+        <select class="select-input" id="trade-filter"></select>
       </div>
       <div class="table-wrap">
         <table class="q-table">
           <thead>
             <tr>
-              <th>Room / Element ID</th>
-              <th>GFA Status</th>
-              <th>W×D×H (m)</th>
-              <th class="num">Area (m²)</th>
-              <th>Sheet</th>
+              <th>Mesh ID / Level</th>
+              <th>MODBQ / Clause</th>
+              <th class="num">Qty/F</th>
+              <th class="num">Total</th>
+              <th>Unit</th>
             </tr>
           </thead>
           <tbody id="breakdown-tbody"></tbody>
@@ -562,38 +470,35 @@
       <div class="table-summary-bar" id="table-summary-bar"></div>
     </section>
 
-    <!-- TAB 3: Cite-or-Abstain AI QS Chatbot -->
-    <section class="tab-pane" id="tab-chat">
-      <div class="chat-header-info">
-        <span>Strictly grounded in <code>quantities.json</code> · Cite-or-Abstain</span>
-        <span class="mode-pill" id="chat-mode-pill">Zero-API Static RAG</span>
+    <!-- TAB 4: Live ArchSD Model BoQ 2022 Trade Summary -->
+    <section class="tab-pane" id="tab-bq">
+      <div class="table-tools" style="justify-content:space-between;align-items:center;">
+        <span style="font-weight:800;font-size:11.5px;color:var(--navy);">ArchSD Model BoQ 2022 Trade Bills</span>
+        <div style="display:flex;gap:5px;">
+          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Dim Paper .xlsx</a>
+          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>Full BQ .xlsx</a>
+        </div>
       </div>
-      <div class="quick-chips" id="quick-chips"></div>
-      <div id="chat-messages"></div>
-      <form class="chat-form" id="chat-form" autocomplete="off">
-        <input type="text" class="chat-input" id="chat-input" placeholder="Ask about Flat 1-12 rooms, C041 variance, core... (中/EN)" />
-        <button type="submit" class="chat-send">Ask</button>
-      </form>
+      <div class="table-wrap" id="bq-container" style="background:#f8fafc;padding-bottom:10px;"></div>
     </section>
   </aside>
 
-  <!-- QA Verification Gallery Modal -->
-  <div id="qa-modal">
-    <div class="qa-box">
+  <!-- QA Renders Modal -->
+  <div class="modal-bg" id="qa-modal">
+    <div class="modal-box">
       <div class="panel-head">
-        <span class="panel-title">Blender v2 High-Res Verification Renders (`02_architectural_v2.blend`)</span>
+        <span class="panel-title">Blender v2 Verification Renders (`02_architectural_v2.blend`)</span>
         <button class="btn-pill" id="btn-close-qa">Close</button>
       </div>
       <div class="qa-grid">
-        <div class="qa-card"><img src="./qa/qa_view_a_a012_topdown.png" loading="lazy" alt="A012 Top-down cutaway" /><div class="qa-cap">(a) A012 Top-Down Architectural Cutaway (All 12 Flats &amp; Core)</div></div>
-        <div class="qa-card"><img src="./qa/qa_view_b_flats_isometric.png" loading="lazy" alt="Flats 1-3 close-up isometric" /><div class="qa-cap">(b) Flats 1–3 Close-Up Isometric (Recessed Windows, Louvres &amp; Walls)</div></div>
-        <div class="qa-card"><img src="./qa/qa_view_c_full_exterior.png" loading="lazy" alt="Full building exterior" /><div class="qa-cap">(c) Full 20-Storey Architectural Exterior &amp; Landscaped Podium</div></div>
-        <div class="qa-card"><img src="./qa/a012_rooms_segmented.png" loading="lazy" alt="86 clickable room zones audit" /><div class="qa-cap">(d) PyMuPDF Vector Extraction — 86 Wall-to-Wall Room Zones</div></div>
+        <div class="qa-card"><img src="./qa/qa_view_a_a012_topdown.png" loading="lazy" alt="A012 top-down" /><div class="qa-cap">(a) A012 Top-Down Architectural Cutaway</div></div>
+        <div class="qa-card"><img src="./qa/qa_view_b_flats_isometric.png" loading="lazy" alt="Flats 1-3 isometric" /><div class="qa-cap">(b) Flats 1–3 Close-Up Isometric</div></div>
+        <div class="qa-card"><img src="./qa/qa_view_c_full_exterior.png" loading="lazy" alt="Full exterior" /><div class="qa-cap">(c) Full 20-Storey Architectural Exterior</div></div>
+        <div class="qa-card"><img src="./qa/a012_rooms_segmented.png" loading="lazy" alt="86 rooms audit" /><div class="qa-cap">(d) 86 Wall-to-Wall Room Zones (A012 CAD Vectors)</div></div>
       </div>
     </div>
   </div>
 
-  <!-- Persistent Disclaimer Footer -->
   <footer id="app-footer">
     <span id="disclaimer-text">Publicly available BD sample drawing (ADV033_Appendix_A04.pdf) used for educational CPD demonstration only.</span>
     <span id="footer-meta" style="white-space:nowrap;"></span>
@@ -607,12 +512,83 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const fmt = (n, dec = 2) => (n === null || n === undefined || Number.isNaN(n))
-      ? '—'
-      : Number(n).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmt = (n, d = 2) => (n === null || n === undefined || Number.isNaN(n))
+      ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    const MODBQ_TITLES = {
+      'MODBQ.6':  'Bill 6 — Concrete Works (SMM4)',
+      'MODBQ.7':  'Bill 7 — Brickwork & Blockwork',
+      'MODBQ.12': 'Bill 12 — Wood Works & Doors',
+      'MODBQ.14': 'Bill 14 — Steel & Metal Works',
+      'MODBQ.15': 'Bill 15 — Plastering & Paving (Finishes)',
+      'MODBQ.18': 'Bill 18 — Glazing',
+      'MODBQ.19': 'Bill 19 — Painting',
+      'MODBQ.20': 'Bill 20 — Landscaping',
+    };
 
     // =========================================================================
-    // 1. ASSET LOADERS (Strictly relative paths OR offline Base64 payloads)
+    // 1. PURE-JS FILTERED EXCEL (.xls SpreadsheetML with Live Excel Formulas!)
+    //    Works 100% client-side with ZERO external CDN or backend (even offline!)
+    // =========================================================================
+    function downloadFilteredExcel(title, rows, filename) {
+      const xmlRows = [
+        `<Row ss:StyleID="Title"><Cell ss:MergeAcross="9"><Data ss:Type="String">${esc(title)} — ArchSD BIM Guide v3.1 QTO Breakdown</Data></Cell></Row>`,
+        `<Row ss:StyleID="Head">` +
+          ['Element UID','3D Mesh ID','MODBQ','Level','Timesing','Qty/Floor','Total Qty (Formula)','Unit','ArchSD Clause & Page','Formula / Drawing Ref']
+            .map(h => `<Cell><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + `</Row>`
+      ];
+      rows.forEach(e => {
+        xmlRows.push(
+          `<Row>` +
+          `<Cell><Data ss:Type="String">${esc(e.element_uid)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(e.mesh_id)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(e.modbq_trade)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(e.level)}</Data></Cell>` +
+          `<Cell ss:StyleID="Int"><Data ss:Type="Number">${Number(e.typical_multiplier || 1)}</Data></Cell>` +
+          `<Cell ss:StyleID="Num"><Data ss:Type="Number">${Number(e.qty_per_floor || 0)}</Data></Cell>` +
+          `<Cell ss:StyleID="Num" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">${Number(e.qty_total_tower || 0)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(e.unit)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(e.formula_display)} | ${esc(e.drawing_ref)}</Data></Cell>` +
+          `</Row>`
+        );
+      });
+      if (rows.length > 0) {
+        const n = rows.length;
+        xmlRows.push(
+          `<Row ss:StyleID="Tot">` +
+          `<Cell ss:MergeAcross="4"><Data ss:Type="String">TOTAL (${n} Measured Elements)</Data></Cell>` +
+          `<Cell ss:StyleID="Num" ss:Formula="=SUM(R[-${n}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>` +
+          `<Cell ss:StyleID="Num" ss:Formula="=SUM(R[-${n}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(rows[0].unit)}</Data></Cell>` +
+          `<Cell ss:MergeAcross="1"><Data ss:Type="String">ArchSD BIM Guide v3.1 + MODBQ 2022</Data></Cell>` +
+          `</Row>`
+        );
+      }
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Default"><Font ss:FontName="Calibri" ss:Size="10"/></Style>
+  <Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="12" ss:Bold="1" ss:Color="#1B365D"/></Style>
+  <Style ss:ID="Head"><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1B365D" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="Tot"><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1"/><Interior ss:Color="#E8EEF5" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="Num"><NumberFormat ss:Format="#,##0.000"/></Style>
+  <Style ss:ID="Int"><NumberFormat ss:Format="#,##0"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Filtered QTO"><Table>${xmlRows.join('\n')}</Table></Worksheet>
+</Workbook>`;
+      const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =========================================================================
+    // 2. DATA LOADERS (Relative paths OR offline Base64)
     // =========================================================================
     async function loadProjectData() {
       const el = document.getElementById('embedded-quantities');
@@ -633,23 +609,21 @@
       return new Promise((res, rej) => loader.load('./model.glb', res, undefined, rej));
     }
 
-    function resolveAssetUrl(relPath, key) {
+    function resolveImg(relPath, key) {
       const emb = window.__STANDALONE_IMAGES__;
       if (emb && emb[key]) return emb[key];
       return relPath;
     }
 
     // =========================================================================
-    // 2. STATIC ZERO-API ROOM & BUILDING RAG CHATBOT ENGINE
+    // 3. ARCHSD QTO STATIC RAG CHATBOT ENGINE (Multi-Mesh Highlight + Excel + BQ + Diagram!)
     // =========================================================================
-    class StaticQuantitiesEngineV2 {
+    class ArchSDQTOChatEngine {
       constructor(data) {
         this.data = data;
-        this.rooms = data.rooms || [];
-        this.building = data.building_elements || [];
-        this.summary = data.summary || {};
-        this.meta = data.metadata || {};
-        this.byId = new Map([...this.rooms, ...this.building].map(x => [x.id, x]));
+        this.elements = data.elements || [];
+        this.meta = data.project || {};
+        this.summary = this.meta.summary || {};
       }
 
       answer(rawQuery) {
@@ -657,333 +631,365 @@
         const ql = q.toLowerCase();
         if (!q) return null;
 
-        // 1) Direct Room / Element ID match
-        const exact = [...this.rooms, ...this.building].find(x => ql.includes(x.id.toLowerCase()));
-        if (exact) return this.formatItem(exact);
+        // Detect flat filter (e.g. "Flat 1", "Flat A", "Flat06", "單位 1")
+        let flatOwner = null;
+        const fmNum = q.match(/(?:flat|unit|單位)\s*0?(\d{1,2})\b/i);
+        const fmLet = q.match(/\bflat[\s_-]?([a-l])\b/i);
+        if (fmNum) {
+          const n = parseInt(fmNum[1], 10);
+          if (n >= 1 && n <= 12) flatOwner = `Flat${String(n).padStart(2, '0')}`;
+        } else if (fmLet) {
+          const n = fmLet[1].toLowerCase().charCodeAt(0) - 96;
+          if (n >= 1 && n <= 12) flatOwner = `Flat${String(n).padStart(2, '0')}`;
+        }
 
-        // 2) Specific Flat query (e.g., "Flat 1", "Flat06", "單位 3", "Flat 12")
-        const flatMatch = q.match(/(?:flat|unit|單位)\s*0?(\d{1,2})\b/i);
-        if (flatMatch) {
-          const fn = parseInt(flatMatch[1], 10);
-          if (fn >= 1 && fn <= 12) {
-            const owner = `Flat${String(fn).padStart(2, '0')}`;
-            const fRooms = this.rooms.filter(r => r.owner === owner);
-            const domSum = fRooms.filter(r => r.gfa_category === 'Accountable Domestic GFA').reduce((a, b) => a + b.model_area_m2, 0);
-            const items = fRooms.map(r =>
-              `<li><strong>${r.room_type}</strong> (<code>${r.id}</code>): <strong>${fmt(r.model_area_m2, 2)} m²</strong> (${fmt(r.dimensions_m.width, 2)}×${fmt(r.dimensions_m.depth, 2)} m) · ${r.gfa_category.replace('Disregarded GFA ', 'Disreg. ')}</li>`
-            ).join('');
-            return {
-              abstain: false,
-              html: `<strong>${owner} Room-by-Room Breakdown (Sheet A012):</strong>
-                <ul>${items}</ul>
-                <div style="margin-top:4px;"><strong>Net Clear Domestic Interior Sum:</strong> ${fmt(domSum, 2)} m² (excluding internal walls/balconies; part of C041 ${fmt(this.summary.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/floor gross Domestic GFA).</div>`,
-              citations: fRooms.slice(0, 6).map(r => ({ id: r.id, sheet: r.source_sheet }))
-            };
+        // Direct mesh_id or element_uid match
+        const exact = this.elements.find(e => ql.includes(e.mesh_id.toLowerCase()) || ql.includes(e.element_uid.toLowerCase()));
+        if (exact) {
+          return this.buildTableResponse({
+            title: `Element QTO Detail: ${exact.mesh_id}`,
+            intro: `<strong>${esc(exact.modbq_item_desc)}</strong><br/>Formula: <code>${esc(exact.formula_display)}</code><br/>Citation: <strong>${esc(exact.archsd_citation)}</strong>`,
+            matched: [exact],
+            preferredView: exact.view_role.startsWith('room_') || exact.view_role.startsWith('a012_') ? 'a012' : 'full',
+            bqTrade: exact.modbq_trade,
+            diagramRef: exact.diagram_web_path || null,
+            diagramCaption: `${exact.archsd_citation}`,
+            excelName: `${exact.element_uid}_QTO.xls`
+          });
+        }
+
+        // Direct MODBQ trade query (e.g. "MODBQ.15", "MODBQ.6", "Bill 15")
+        const modMatch = q.match(/(?:modbq\.?|bill\s*)(\d{1,2})\b/i);
+        if (modMatch) {
+          const trade = `MODBQ.${parseInt(modMatch[1], 10)}`;
+          let matched = this.elements.filter(e => e.modbq_trade === trade);
+          if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
+          if (matched.length) {
+            return this.buildTableResponse({
+              title: `${MODBQ_TITLES[trade] || trade} (${matched.length} Elements)`,
+              intro: `Matched <strong>${matched.length}</strong> ArchSD BIM elements under <strong>${trade}</strong>${flatOwner ? ` in <strong>${flatOwner}</strong>` : ''}. All matching 3D meshes are highlighted in the viewport.`,
+              matched,
+              preferredView: trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full',
+              bqTrade: trade,
+              diagramRef: matched[0].diagram_web_path,
+              diagramCaption: matched[0].archsd_citation,
+              excelName: `${trade.replace('.','_')}_Breakdown.xls`
+            });
           }
         }
 
-        // 3) Model vs BD C041 Variance / QA Reconciliation
-        if (/(variance|discrepanc|reconcil|c041|差異|對比|誤差|核對|qa|qc|typo)/i.test(q)) {
+        // 1) Floor Finishes (in Typical Floor or specific Flat!) — Signature ArchSD Clause 4.10.2.2 p.125 Demo!
+        if (/(floor finish|floor finishes|地台飾面|地板|地磚|paving|4\.10\.2\.2|p\.?125)/i.test(q) || (/(finishes|飾面)/i.test(q) && !/(wall finish|ceiling finish|牆身|天花)/i.test(q))) {
+          let matched = this.elements.filter(e => e.highlight_group.includes('floor_finishes'));
+          if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
+          if (/(bath|廁|浴)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('bathrooms'));
+          if (/(balcon|露台)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('balconies'));
+          const perF = matched.reduce((a, e) => a + e.qty_per_floor, 0);
+          const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          const threshSum = matched.reduce((a, e) => a + ((e.dims && e.dims.door_threshold_m2) || 0), 0);
+          return this.buildTableResponse({
+            title: `Typical Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (All 12 Flats & Core)'}`,
+            intro: `<strong>ArchSD Clause 4.10.2.2 (Book p.125) — Room-by-Room Floor Finishes (MODBQ.15):</strong><br/>
+              Highlighted <strong>${matched.length}</strong> 3D floor-finish meshes on <code>A012</code>. Total per typical floor = <strong>${fmt(perF, 2)} m²</strong> (including <strong>+${fmt(threshSum, 3)} m²</strong> door-threshold continuity under door leafs per p.125) × 20 storeys (3/F–22/F) = <strong>${fmt(tot, 2)} m²</strong>.`,
+            matched,
+            preferredView: 'a012',
+            bqTrade: 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p125.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125 (Door-Threshold Continuity)',
+            excelName: `Typical_Floor_Finishes${flatOwner ? '_' + flatOwner : ''}_MODBQ15.xls`
+          });
+        }
+
+        // 2) Wall & Ceiling Finishes (Cl. 4.10.3 p.128)
+        if (/(wall finish|ceiling finish|paint|plaster|牆身|天花|油漆|批盪|4\.10\.3|p\.?128)/i.test(q)) {
+          let matched = this.elements.filter(e =>
+            (/(ceiling|天花)/i.test(q) ? e.highlight_group.includes('ceiling_finishes')
+             : /(wall|牆)/i.test(q) ? e.highlight_group.includes('wall_finishes')
+             : (e.highlight_group.includes('wall_finishes') || e.highlight_group.includes('ceiling_finishes')))
+          );
+          if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
+          const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          return this.buildTableResponse({
+            title: `Wall & Ceiling Finishes${flatOwner ? ` — ${flatOwner}` : ' (3/F–22/F)'}`,
+            intro: `<strong>ArchSD Clause 4.10.3 (Book p.128 — 8 QS Adjustments):</strong> Highlighted <strong>${matched.length}</strong> finish elements totaling <strong>${fmt(tot, 2)} m²</strong> across 20 storeys (deducting door/window openings & adding window sill reveals).`,
+            matched,
+            preferredView: 'a012',
+            bqTrade: /(ceiling|天花)/i.test(q) ? 'MODBQ.19' : 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p128.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.3, Book p.128 (8 Finishing Adjustments)',
+            excelName: `Wall_Ceiling_Finishes${flatOwner ? '_' + flatOwner : ''}.xls`
+          });
+        }
+
+        // 3) Specific Flat Query (e.g. "Flat 1" / "Flat A")
+        if (flatOwner) {
+          const matched = this.elements.filter(e => e.owner === flatOwner && e.highlight_group.includes('floor_finishes'));
+          const domSum = matched.filter(e => e.gfa_category === 'Accountable Domestic GFA').reduce((a, e) => a + e.qty_per_floor, 0);
+          return this.buildTableResponse({
+            title: `${flatOwner} Room-by-Room Finishes & GFA (Sheet A012)`,
+            intro: `Highlighted all <strong>${matched.length}</strong> room floor zones in <strong>${flatOwner}</strong>. Accountable Domestic room finishes = <strong>${fmt(domSum, 2)} m²/floor</strong> (incl. Cl. 4.10.2.2 door thresholds).`,
+            matched,
+            preferredView: 'a012',
+            bqTrade: 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p125.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125',
+            excelName: `${flatOwner}_Room_Breakdown.xls`
+          });
+        }
+
+        // 4) Structural Concrete (Slabs, Strutting Height Bands, Columns, Beams, Walls — Cl. 5.2.3.4)
+        if (/(concrete|slab|column|beam|strutting|formwork|5\.2|結構|混凝土|模板|柱|樑|樓板)/i.test(q)) {
+          let matched = this.elements.filter(e => e.highlight_group.includes('structural_concrete'));
+          let diag = './archsd_diagrams/p230.jpg';
+          let cap = 'ArchSD BIM Guide v3.1, Clause 5.2.3.4.4, Book p.230 (Structural Slab & Strutting Height Bands)';
+          if (/(column|柱)/i.test(q) && !/(slab|beam|樓板|樑)/i.test(q)) {
+            matched = matched.filter(e => e.highlight_group.includes('structural_columns'));
+            diag = './archsd_diagrams/p215.jpg'; cap = 'ArchSD Cl. 5.2.3.4.1, Book p.215 (Structural Column SMM4)';
+          } else if (/(beam|framing|樑)/i.test(q) && !/(slab|column|樓板|柱)/i.test(q)) {
+            matched = matched.filter(e => e.highlight_group.includes('structural_beams'));
+            diag = './archsd_diagrams/p224.jpg'; cap = 'ArchSD Cl. 5.2.3.4.3, Book p.224 (Structural Beam Below Slab)';
+          } else if (/(slab|strutting|樓板)/i.test(q) && !/(column|beam|wall|柱|樑|牆)/i.test(q)) {
+            matched = matched.filter(e => e.highlight_group.includes('structural_slab'));
+          }
+          const vol = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          return this.buildTableResponse({
+            title: `Structural Concrete & SMM4 Formwork (${matched.length} Meshes · MODBQ.6)`,
+            intro: `<strong>ArchSD Section 5.2.3.4 (Book p.215–231):</strong> Highlighted <strong>${matched.length}</strong> structural concrete meshes totaling <strong>${fmt(vol, 2)} m³</strong>.<br/>
+              Strutting Height Bands: Tower 3/F–22/F slabs (SH=2.85 m) → <strong>Fwk SH &lt;= 3.5m</strong>; Podium G/F–2/F &amp; Transfer Plate (SH=4.05–4.75 m) → <strong>Fwk SH &gt; 3.5m and &lt;= 5.0m</strong>.`,
+            matched,
+            preferredView: 'full',
+            bqTrade: 'MODBQ.6',
+            diagramRef: diag,
+            diagramCaption: cap,
+            excelName: 'Structural_Concrete_MODBQ6.xls'
+          });
+        }
+
+        // 5) Doors, Windows, Curtain Wall, Railings, Louvres, Partitions, Stairs
+        if (/(window|glazing|curtain|balustrade|railing|louvre|door|partition|stair|窗|幕牆|欄河|門|間牆|樓梯)/i.test(q)) {
+          let tag = 'windows', bq = 'MODBQ.14', diag = './archsd_diagrams/p049.jpg', view = 'full';
+          if (/(door|門)/i.test(q)) { tag = 'doors'; bq = 'MODBQ.12'; diag = './archsd_diagrams/p035.jpg'; view = 'a012'; }
+          else if (/(partition|間牆)/i.test(q)) { tag = 'partitions'; bq = 'MODBQ.7'; diag = './archsd_diagrams/p026.jpg'; view = 'a012'; }
+          else if (/(stair|樓梯)/i.test(q)) { tag = 'stairs'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p087.jpg'; view = 'a012'; }
+          else if (/(railing|balustrade|欄河)/i.test(q)) { tag = 'railings'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p063.jpg'; view = 'a012'; }
+          else if (/(curtain|幕牆)/i.test(q)) { tag = 'curtain_wall'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p102.jpg'; view = 'full'; }
+          const matched = this.elements.filter(e => e.highlight_group.includes(tag));
+          return this.buildTableResponse({
+            title: `ArchSD Trade Breakdown — ${tag.toUpperCase()} (${matched.length} Meshes)`,
+            intro: `Highlighted <strong>${matched.length}</strong> 3D meshes tagged <code>${tag}</code> with official ArchSD Clause &amp; MODBQ references.`,
+            matched, preferredView: view, bqTrade: bq, diagramRef: diag,
+            diagramCaption: matched[0]?.archsd_citation || 'ArchSD BIM Guide v3.1',
+            excelName: `${tag}_QTO_Breakdown.xls`
+          });
+        }
+
+        // 6) BD C041 / C042 GFA Reconciliation, Typical Floor GFA & RRF 5% Cap
+        if (/(c041|c042|gfa|variance|差異|對比|標準層|rrf|會所|5%|core|lift|核心|升降機|plot ratio)/i.test(q)) {
           const s = this.summary;
-          return {
-            abstain: false,
-            html: `<strong>3D Model vs. Official BD C041 Reconciliation (QA/QC):</strong>
-              <ul>
-                <li><strong>A012 Typical Floor Net vs. Gross:</strong> 86 segmented room zones yield <strong>${fmt(s.a012_domestic_net_rooms_m2, 2)} m²</strong> net domestic rooms vs. BD C041 UFS <strong>${fmt(s.a012_c041_ufs_domestic_per_floor_m2, 3)} m²</strong> (within 1.0%) and gross Accountable Domestic GFA <strong>${fmt(s.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/floor</strong>.</li>
-                <li><strong>Total Building Accountable GFA:</strong> Official BD C041 = <strong>${fmt(s.official_c041_gfa_m2, 3)} m²</strong> (Domestic ${fmt(s.domestic_c041_gfa_m2, 3)} + Non-Domestic ${fmt(s.nondomestic_c041_gfa_m2, 3)} m²).</li>
-                <li><strong>PNAP APP-89 Lift Exemption:</strong> ${fmt(s.domestic_lift_exemption_c041_m2, 3)} m² deducted from ${fmt(s.domestic_c041_before_lift_exemption_m2, 3)} m² Domestic GFA.</li>
-                <li><strong>HITL Audit Note:</strong> ${s.c041_audit_note}</li>
+          const isCore = /(core|lift|核心|升降機)/i.test(q);
+          const matched = isCore
+            ? this.elements.filter(e => e.owner === 'Core')
+            : this.elements.filter(e => e.highlight_group.includes('floor_finishes') && e.gfa_category === 'Accountable Domestic GFA');
+          return this.buildTableResponse({
+            title: isCore ? 'Central Core — Lift Shafts, Stairs & Plant (A012 / C041)' : 'BD C041 GFA Reconciliation & ArchSD QTO Summary',
+            intro: `<strong>Official BD C041 / C042 Ground Truth vs. 3D BIM QTO:</strong>
+              <ul style="margin:4px 0 4px 15px;">
+                <li><strong>Total Accountable GFA (C041):</strong> <strong>${fmt(s.official_c041_gfa_m2, 3)} m²</strong> (Domestic ${fmt(s.domestic_c041_gfa_m2, 3)} + Non-Domestic ${fmt(s.nondomestic_c041_gfa_m2, 3)} m²; PR ${fmt(s.plot_ratio_total, 3)}).</li>
+                <li><strong>Typical Tower (4/F–22/F, 19F):</strong> ${fmt(s.tower_4f_22f_19storeys_c041_m2, 3)} m² | <strong>All 20F (3/F–22/F):</strong> ${fmt(s.tower_3f_22f_20storeys_c041_m2, 3)} m² (${fmt(s.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/F).</li>
+                <li><strong>A012 Room-by-Room Net Domestic:</strong> <strong>${fmt(s.a012_domestic_net_rooms_m2, 2)} m²</strong> vs. C041 UFS <strong>${fmt(s.a012_c041_ufs_domestic_per_floor_m2, 3)} m²</strong> (within 1.0%); Total Floor Finishes incl. p.125 door thresholds = <strong>${fmt(s.a012_floor_finishes_per_floor_m2, 2)} m²/F</strong>.</li>
+                <li><strong>PNAP APP-89 Lift Exemption:</strong> ${fmt(s.domestic_lift_exemption_c041_m2, 3)} m² | <strong>2/F RRF 5% Cap:</strong> ${fmt(s.rrf_exempt_5pct_m2, 3)} m² exempt + ${fmt(s.rrf_excess_nondomestic_m2, 3)} m² Non-Domestic excess.</li>
+                <li><strong>HITL Audit:</strong> ${esc(s.c041_audit_note)}</li>
               </ul>`,
-            citations: [
-              { id: 'Building_Tower_Typical_20F', sheet: 'A012 / A033 / C041' },
-              { id: 'Building_Podium_2F_RRF', sheet: 'A031 / C041 / C042' },
-              { id: 'A012_Core_Lift_L1', sheet: 'A012 / C041 / C042' }
-            ]
-          };
-        }
-
-        // 4) Typical Floor / Tower Domestic GFA
-        if (/(typical|標準層|住宅|domestic|4\/f|3\/f|22\/f|tower|單位)/i.test(q) && !/(non-?domestic|非住宅|rrf|會所|clubhouse)/i.test(q)) {
-          const s = this.summary;
-          return {
-            abstain: false,
-            html: `<strong>Typical Residential Floor GFA (標準層 4/F–22/F &amp; 3/F–22/F):</strong>
-              <ul>
-                <li><strong>4/F–22/F (19 Typical Storeys per A012):</strong> BD C041 = <strong>${fmt(s.tower_4f_22f_19storeys_c041_m2, 3)} m²</strong> (${fmt(s.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/floor).</li>
-                <li><strong>3/F–22/F (All ${this.meta.residential_storeys} Storeys per C041):</strong> <strong>${fmt(s.tower_3f_22f_20storeys_c041_m2, 3)} m²</strong> (${this.meta.units_per_floor} flats/floor × ${this.meta.residential_storeys} = <strong>${this.meta.total_units} flats</strong>).</li>
-                <li><strong>A012 Room-by-Room Extraction:</strong> ${s.a012_room_count} clickable zones; Domestic net rooms = <strong>${fmt(s.a012_domestic_net_rooms_m2, 2)} m²</strong> (vs. C041 UFS ${fmt(s.a012_c041_ufs_domestic_per_floor_m2, 3)} m²).</li>
-                <li><strong>Actual Total Domestic GFA (C041):</strong> <strong>${fmt(s.domestic_c041_gfa_m2, 3)} m²</strong> (PR ${fmt(s.plot_ratio_domestic, 3)}).</li>
-              </ul>`,
-            citations: [
-              { id: 'Building_Tower_Typical_20F', sheet: 'A012 / A033 / C041' },
-              { id: 'A012_Flat01_LivDin', sheet: 'A012 / C041' }
-            ]
-          };
-        }
-
-        // 5) 2/F RRF / Clubhouse 5% Cap
-        if (/(rrf|clubhouse|會所|康樂|5%|10%|concession|豁免)/i.test(q) && !/(lift|升降機|stair|樓梯)/i.test(q)) {
-          const s = this.summary;
-          const rrf = this.byId.get('Building_Podium_2F_RRF');
-          return {
-            abstain: false,
-            html: `<strong>2/F Clubhouse (RRF 會所) &amp; 10% Concession Cap:</strong>
-              <ul>
-                <li><strong>Built RRF Area:</strong> <strong>${fmt(s.rrf_built_total_m2, 3)} m²</strong> (across 1/F &amp; 2/F).</li>
-                <li><strong>5% Domestic GFA Cap (Exempted, Item 15):</strong> ${fmt(s.domestic_c041_gfa_m2, 3)} × 5% = <strong>${fmt(s.rrf_exempt_5pct_m2, 3)} m²</strong>.</li>
-                <li><strong>Excess Charged to Non-Domestic GFA:</strong> <strong>${fmt(s.rrf_excess_nondomestic_m2, 3)} m²</strong>.</li>
-                <li><strong>Overall 10% Cap Utilization (C042):</strong> Domestic <strong>${fmt(s.disregarded_10cap_domestic_c042_m2, 3)} m² (${fmt(s.disregarded_10cap_domestic_pct, 3)}% &lt; 10%)</strong>; Non-Domestic ${fmt(s.disregarded_10cap_nondomestic_c042_m2, 3)} m² (${fmt(s.disregarded_10cap_nondomestic_pct, 3)}%).</li>
-              </ul>`,
-            citations: [{ id: rrf.id, sheet: rrf.source_sheet }]
-          };
-        }
-
-        // 6) Core / Lifts / Staircases / RSMRC / Pipe Ducts
-        if (/(core|lift|stair|refuse|rsmrc|pipe|duct|核心|升降機|樓梯|垃圾|管道)/i.test(q)) {
-          const coreRooms = this.rooms.filter(r => r.owner === 'Core');
-          const keyCore = coreRooms.filter(r => ['LiftLobby','Lift_L1','Lift_L2','Lift_L3','Stair_ST01','Stair_ST02','RSMRC','ELR'].includes(r.room_type));
-          const items = keyCore.map(r =>
-            `<li><strong>${r.id}</strong>: ${fmt(r.dimensions_m.width, 2)}×${fmt(r.dimensions_m.depth, 2)} m · Net <strong>${fmt(r.model_area_m2, 2)} m²</strong> (${r.c_ref})</li>`
-          ).join('');
-          return {
-            abstain: false,
-            html: `<strong>Central Core Rooms, Lift Shafts &amp; Staircases (Sheet A012):</strong>
-              <ul>${items}</ul>
-              <div style="margin-top:4px;"><strong>PNAP APP-89 Lift Concession:</strong> ${fmt(this.summary.domestic_lift_exemption_c041_m2, 3)} m² exempted above 2.5% threshold (C041).</div>`,
-            citations: keyCore.slice(0, 6).map(r => ({ id: r.id, sheet: r.source_sheet }))
-          };
-        }
-
-        // 7) Non-Domestic / Podium / Basement / Roof / Height / Site
-        if (/(non-?domestic|非住宅|retail|podium|basement|carpark|roof|height|site|plot ratio|商場|基座|地庫|天台|高度|地盤)/i.test(q)) {
-          const items = this.building.map(b =>
-            `<li><strong>${b.name}</strong> (${b.level}): BD C041/C042 <strong>${fmt(b.official_c041_area_m2, 3)} m²</strong> · ${b.qa_note}</li>`
-          ).join('');
-          return {
-            abstain: false,
-            html: `<strong>Building-Level Development Schedule (${this.meta.lot}):</strong>
-              <ul>
-                <li><strong>Site Area:</strong> ${fmt(this.meta.site_area_m2, 3)} m² · <strong>Statutory Height:</strong> ${fmt(this.meta.building_height_m, 2)} m (+${fmt(this.meta.main_roof_mpd, 2)} mPD Main Roof; +${fmt(this.meta.top_roof_ur2f_mpd, 2)} mPD UR2/F) · <strong>Total PR:</strong> ${fmt(this.summary.plot_ratio_total, 3)}</li>
-                ${items}
-              </ul>`,
-            citations: this.building.map(b => ({ id: b.id, sheet: b.source_sheet }))
-          };
+            matched,
+            preferredView: 'a012',
+            bqTrade: 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p125.jpg',
+            diagramCaption: 'ArchSD Cl. 4.10.2.2 (Book p.125) + BD Sheet C041',
+            excelName: isCore ? 'Core_QTO_Breakdown.xls' : 'BD_C041_Domestic_Rooms_QTO.xls'
+          });
         }
 
         // Strict Cite-or-Abstain Refusal
         return {
           abstain: true,
+          matched: [],
           html: `<strong>無法回答此問題 / Out of Scope (Cite-or-Abstain):</strong><br/>
-            This read-only assistant answers <em>strictly</em> from verified 3D geometry and BD schedule data inside <code>quantities.json</code> (${this.meta.source_drawing}).<br/>
-            本助手僅根據 <code>quantities.json</code> 內的 86 個 A012 房間及 C041/C042 數據作答，不會推測造價、單價、鋼筋量或圖則以外的資訊。請嘗試查詢各單位房間面積（例如「Flat 1」）、C041 差異、核心筒或會所 RRF 計算。`,
-          citations: []
+            This read-only ArchSD QTO assistant answers <em>strictly</em> from the <strong>${this.elements.length}</strong> verified 3D elements in <code>quantities.json</code> (${esc(this.meta.source_drawing)} + ArchSD BIM Guide v3.1).<br/>
+            本助手僅根據已核實的 3D BIM 幾何及 ArchSD v3.1 / BD C041 數據作答，不會推測單價、造價、承建商報價或圖則以外的資訊。請試試查詢「floor finishes in typical floor」、「Flat 1」、「structural concrete slabs」或「MODBQ.15」。`,
         };
       }
 
-      formatItem(x) {
-        const d = x.dimensions_m;
+      buildTableResponse({ title, intro, matched, preferredView, bqTrade, diagramRef, diagramCaption, excelName }) {
+        // Show up to 24 rows inline (full set always downloaded in Excel & highlighted in 3D!)
+        const preview = matched.slice(0, 24);
+        const sameUnit = matched.every(e => e.unit === matched[0]?.unit);
+        const sumFloor = matched.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
+        const sumTot = matched.reduce((a, e) => a + Number(e.qty_total_tower || 0), 0);
+
+        const rowsHtml = preview.map(e => `
+          <tr class="c-row" data-mid="${esc(e.mesh_id)}">
+            <td><strong>${esc(e.mesh_id.replace(/^AFF-ADA-|^SWL-SD-|^SSL-SD-/, ''))}</strong><br/><span style="color:#64748b;font-size:9px;">${esc(e.level)}</span></td>
+            <td class="num">${fmt(e.qty_per_floor, 2)}</td>
+            <td class="num">×${e.typical_multiplier}</td>
+            <td class="num"><strong>${fmt(e.qty_total_tower, 2)}</strong> ${esc(e.unit)}</td>
+            <td style="font-size:9.3px;color:#0369a1;">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</td>
+          </tr>
+        `).join('');
+
+        const moreNote = matched.length > preview.length
+          ? `<tr><td colspan="5" style="text-align:center;color:#64748b;font-style:italic;">Showing first ${preview.length} of ${matched.length} elements — click Download Filtered Excel for full list.</td></tr>`
+          : '';
+        const totRow = sameUnit && matched.length > 1
+          ? `<tr class="c-tot"><td>TOTAL (${matched.length} items)</td><td class="num">${fmt(sumFloor, 2)}</td><td></td><td class="num">${fmt(sumTot, 2)} ${esc(matched[0].unit)}</td><td>${esc(bqTrade)}</td></tr>`
+          : '';
+
+        const html = `<div>${intro}</div>
+          <div class="chat-tbl-wrap">
+            <table class="chat-tbl">
+              <thead><tr><th>Element / Room</th><th class="num">Qty/F</th><th class="num">Mult</th><th class="num">Total</th><th>ArchSD Ref</th></tr></thead>
+              <tbody>${rowsHtml}${moreNote}${totRow}</tbody>
+            </table>
+          </div>`;
+
         return {
-          abstain: false,
-          html: `<strong>${x.name}</strong> (<code>${x.id}</code>):
-            <ul>
-              <li><strong>Dimensions (W×D×H):</strong> ${fmt(d.width, 2)} × ${fmt(d.depth, 2)} × ${fmt(d.height, 2)} m</li>
-              <li><strong>Measured Area:</strong> <strong>${fmt(x.model_area_m2, 3)} m²</strong>${x.official_c041_area_m2 !== null && x.official_c041_area_m2 !== undefined ? ` · BD C041/C042: <strong>${fmt(x.official_c041_area_m2, 3)} m²</strong>` : ''}</li>
-              <li><strong>GFA Status:</strong> ${x.gfa_category}</li>
-              <li><strong>QA/QC Note:</strong> ${x.qa_note}</li>
-            </ul>`,
-          citations: [{ id: x.id, sheet: x.source_sheet }]
+          abstain: false, title, html, matched, preferredView, bqTrade, diagramRef, diagramCaption, excelName
         };
       }
     }
 
     class QSChatAdapter {
-      constructor(data) {
-        this.mode = 'static';
-        this.endpointUrl = null;
-        this.engine = new StaticQuantitiesEngineV2(data);
-      }
-      async ask(query) {
+      constructor(data) { this.mode = 'static'; this.endpointUrl = null; this.engine = new ArchSDQTOChatEngine(data); }
+      async ask(q) {
         if (this.mode === 'live_llm' && this.endpointUrl) {
-          const r = await fetch(this.endpointUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) });
+          const r = await fetch(this.endpointUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) });
           if (r.ok) return r.json();
         }
-        return this.engine.answer(query);
+        return this.engine.answer(q);
       }
     }
 
     // =========================================================================
-    // 3. MAIN ARCHITECTURAL VIEWER + 2D DRAWING REVERSE-LOOKUP INITIALIZATION
+    // 4. MAIN APPLICATION
     // =========================================================================
     async function initApp() {
       const loaderEl = document.getElementById('loader-overlay');
       const statusEl = document.getElementById('loader-status');
 
       try {
-        statusEl.textContent = 'Loading quantities.json (86 Room Zones & BD Schedules)...';
+        statusEl.textContent = 'Loading ArchSD v3.1 quantities.json (331 Elements)...';
         const qData = await loadProjectData();
-        const meta = qData.metadata;
-        const summary = qData.summary;
-        const roomsById = new Map(qData.rooms.map(r => [r.id, r]));
-        const allItems = [...qData.rooms, ...qData.building_elements];
-        const allItemsById = new Map(allItems.map(x => [x.id, x]));
+        const meta = qData.project;
+        const summary = meta.summary;
+        const elements = qData.elements;
+        const byMeshId = new Map(elements.map(e => [e.mesh_id, e]));
 
-        // Hydrate Header, KPIs & Persistent Disclaimer
-        document.getElementById('hdr-project').textContent = meta.project;
-        document.getElementById('hdr-sub').textContent = `${meta.lot} · BIM ${meta.bim_ref} · ${summary.a012_room_count} Clickable A012 Room Zones`;
+        document.getElementById('hdr-project').textContent = meta.name;
+        document.getElementById('hdr-sub').textContent = `${meta.lot} · ${elements.length} ArchSD 1:1 Meshes · ${summary.a012_room_count} A012 Rooms · MODBQ 2022`;
         document.getElementById('disclaimer-text').textContent = meta.disclaimer;
-        document.getElementById('footer-meta').textContent = `v2 Arch · ${summary.a012_room_count} Rooms · 1:1 BD Reverse-Lookup`;
+        document.getElementById('footer-meta').textContent = `${elements.length} Meshes 1:1 · ArchSD v3.1 + MODBQ 2022`;
 
         document.getElementById('kpi-strip').innerHTML = `
-          <div class="kpi-pill"><div class="kpi-label">BD C041 Total GFA</div><div class="kpi-val accent">${fmt(summary.official_c041_gfa_m2, 1)} m²</div></div>
-          <div class="kpi-pill"><div class="kpi-label">A012 Net Rooms / UFS</div><div class="kpi-val">${fmt(summary.a012_domestic_net_rooms_m2, 1)} / ${fmt(summary.a012_c041_ufs_domestic_per_floor_m2, 1)} m²</div></div>
-          <div class="kpi-pill"><div class="kpi-label">Typical Floor C041</div><div class="kpi-val warn">${fmt(summary.a012_c041_gfa_domestic_per_floor_m2, 2)} m² × 20F</div></div>
-          <div class="kpi-pill"><div class="kpi-label">Height / Units</div><div class="kpi-val">${fmt(meta.building_height_m, 2)} m · ${meta.total_units} Flats</div></div>
+          <div class="kpi-pill"><div class="kpi-label">BD C041 GFA</div><div class="kpi-val accent">${fmt(summary.official_c041_gfa_m2, 1)} m²</div></div>
+          <div class="kpi-pill"><div class="kpi-label">A012 Floor Finishes</div><div class="kpi-val">${fmt(summary.a012_floor_finishes_per_floor_m2, 1)} m²/F</div></div>
+          <div class="kpi-pill"><div class="kpi-label">20F Tower Finishes</div><div class="kpi-val warn">${fmt(summary.a012_floor_finishes_20f_m2, 0)} m²</div></div>
+          <div class="kpi-pill"><div class="kpi-label">Height / Flats</div><div class="kpi-val">${fmt(meta.building_height_m, 2)} m · ${meta.total_units}</div></div>
         `;
 
-        // Three.js Bright Studio Daylight Renderer
+        // Three.js Daylight Studio Setup
         const container = document.getElementById('viewport');
         const scene = new THREE.Scene();
-
         const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.3, 900);
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 1.04;
         renderer.localClippingEnabled = true;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(renderer.domElement);
 
-        // Bright Studio RoomEnvironment IBL (Realistic Glass & Metallic Reflections!)
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         scene.environmentIntensity = 0.55;
 
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.07;
-        controls.maxDistance = 300;
-        controls.minDistance = 4;
+        controls.enableDamping = true; controls.dampingFactor = 0.07;
+        controls.maxDistance = 300; controls.minDistance = 4;
 
-        // Crisp Architectural Daylight Rig
         scene.add(new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 0.85));
-        const sun = new THREE.DirectionalLight(0xfffdf8, 1.55);
-        sun.position.set(85, 130, 75);
-        sun.castShadow = true;
+        const sun = new THREE.DirectionalLight(0xfffdf8, 1.5);
+        sun.position.set(85, 130, 75); sun.castShadow = true;
         sun.shadow.mapSize.set(2048, 2048);
         sun.shadow.camera.near = 10; sun.shadow.camera.far = 300;
         sun.shadow.camera.left = -70; sun.shadow.camera.right = 70;
         sun.shadow.camera.top = 95; sun.shadow.camera.bottom = -40;
         sun.shadow.bias = -0.0004;
         scene.add(sun);
-
         const fill = new THREE.DirectionalLight(0xdbeafe, 0.55);
-        fill.position.set(-70, 55, -80);
-        scene.add(fill);
+        fill.position.set(-70, 55, -80); scene.add(fill);
 
-        // Horizontal Section Clipping Plane
         const clipMin = -5, clipMax = 90;
         const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), clipMax);
 
-        // Subtle Architectural Site Ground Plane & BD Site Boundary at MSL (+4.95 mPD)
+        // Ground Plane & Site Boundary at MSL (+4.95 mPD)
         const mslY = meta.site_boundary_m.msl_mpd;
-        const siteW = meta.site_boundary_m.width_ew;
-        const siteD = meta.site_boundary_m.depth_ns;
+        const siteW = meta.site_boundary_m.width_ew, siteD = meta.site_boundary_m.depth_ns;
         const groundGroup = new THREE.Group();
-        const groundDisc = new THREE.Mesh(
-          new THREE.PlaneGeometry(240, 240),
-          new THREE.MeshStandardMaterial({ color: 0xe6ebf0, roughness: 0.92, metalness: 0.0 })
-        );
-        groundDisc.rotation.x = -Math.PI / 2;
-        groundDisc.position.y = mslY;
-        groundDisc.receiveShadow = true;
-        groundGroup.add(groundDisc);
-
-        const gridHelper = new THREE.GridHelper(120, 24, 0x94a3b8, 0xcbd5e1);
-        gridHelper.position.y = mslY + 0.02;
-        gridHelper.material.transparent = true;
-        gridHelper.material.opacity = 0.42;
-        groundGroup.add(gridHelper);
-
-        const sbPts = [
-          new THREE.Vector3(-siteW/2, mslY + 0.06, -siteD/2),
-          new THREE.Vector3( siteW/2, mslY + 0.06, -siteD/2),
-          new THREE.Vector3( siteW/2, mslY + 0.06,  siteD/2),
-          new THREE.Vector3(-siteW/2, mslY + 0.06,  siteD/2),
-          new THREE.Vector3(-siteW/2, mslY + 0.06, -siteD/2),
-        ];
-        const sbLine = new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints(sbPts),
-          new THREE.LineDashedMaterial({ color: 0xdb2777, dashSize: 1.4, gapSize: 0.8 })
-        );
-        sbLine.computeLineDistances();
-        groundGroup.add(sbLine);
+        const gDisc = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: 0xe6ebf0, roughness: 0.92 }));
+        gDisc.rotation.x = -Math.PI / 2; gDisc.position.y = mslY; gDisc.receiveShadow = true;
+        groundGroup.add(gDisc);
+        const gridH = new THREE.GridHelper(120, 24, 0x94a3b8, 0xcbd5e1);
+        gridH.position.y = mslY + 0.02; gridH.material.transparent = true; gridH.material.opacity = 0.42;
+        groundGroup.add(gridH);
+        const sbGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-siteW/2, mslY+0.06, -siteD/2), new THREE.Vector3(siteW/2, mslY+0.06, -siteD/2),
+          new THREE.Vector3(siteW/2, mslY+0.06, siteD/2), new THREE.Vector3(-siteW/2, mslY+0.06, siteD/2),
+          new THREE.Vector3(-siteW/2, mslY+0.06, -siteD/2),
+        ]);
+        const sbLine = new THREE.Line(sbGeo, new THREE.LineDashedMaterial({ color: 0xdb2777, dashSize: 1.4, gapSize: 0.8 }));
+        sbLine.computeLineDistances(); groundGroup.add(sbLine);
         scene.add(groundGroup);
 
-        // =====================================================================
-        // IN-3D 1-TO-1 ALIGNED A012 DRAWING UNDERLAY PLANE
-        // =====================================================================
+        // 1-to-1 Aligned A012 Drawing Underlay Plane
         const ut = meta.underlay_transform;
-        const texLoader = new THREE.TextureLoader();
-        const underlayTex = texLoader.load(resolveAssetUrl(ut.texture, 'A012_underlay'));
-        underlayTex.colorSpace = THREE.SRGBColorSpace;
-        underlayTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
-        const underlayMat = new THREE.MeshBasicMaterial({
-          map: underlayTex,
-          transparent: true,
-          opacity: 0.0,
-          depthWrite: false,
-          polygonOffset: true,
-          polygonOffsetFactor: -1,
-          side: THREE.DoubleSide,
-          clippingPlanes: [clipPlane],
-        });
-        const underlayPlane = new THREE.Mesh(new THREE.PlaneGeometry(ut.width_u, ut.depth_v), underlayMat);
-        // Align 1-to-1 with Blender rotated tower: local X=u, Y=v -> rx=-PI/2 maps (u,0,-v), ry=angle_deg matches Blender!
+        const uTex = new THREE.TextureLoader().load(resolveImg(ut.texture, 'A012_underlay'));
+        uTex.colorSpace = THREE.SRGBColorSpace;
+        uTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const uMat = new THREE.MeshBasicMaterial({ map: uTex, transparent: true, opacity: 0.0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide, clippingPlanes: [clipPlane] });
+        const underlayPlane = new THREE.Mesh(new THREE.PlaneGeometry(ut.width_u, ut.depth_v), uMat);
         underlayPlane.rotation.order = 'YXZ';
         underlayPlane.rotation.x = -Math.PI / 2;
         underlayPlane.rotation.y = THREE.MathUtils.degToRad(ut.angle_deg);
-        underlayPlane.position.set(ut.cx, ut.z_mpd + 0.163, -ut.cy);
-        underlayPlane.visible = false;
-        underlayPlane.raycast = () => {};
+        underlayPlane.position.set(ut.cx, ut.z_mpd + 0.194, -ut.cy);
+        underlayPlane.visible = false; underlayPlane.raycast = () => {};
         scene.add(underlayPlane);
 
-        // =====================================================================
-        // LOAD INSTANCED ARCHITECTURAL GLB
-        // =====================================================================
-        statusEl.textContent = 'Loading model.glb (Instanced 20-Storey Architectural BIM)...';
+        // Load Instanced ArchSD GLB
+        statusEl.textContent = 'Loading model.glb (2.98 MB Instanced ArchSD BIM)...';
         const gltf = await loadGLB(new GLTFLoader());
         const modelRoot = gltf.scene;
         scene.add(modelRoot);
 
-        // Registries
-        const roomMeshes = new Map();     // roomId -> THREE.Mesh
-        const allArchMeshes = [];         // { mesh, group, isExterior, isRoomZone, baseAlpha, baseTransparent }
-        const enabledArchGroups = new Set([
-          '01_Basement_Arch', '02_Podium_Arch', '03_A012_Detailed_Floor',
-          '05_Tower_Exterior_Instanced', '06_Core_Vertical', '07_Roof_Arch'
-        ]);
-        const enabledGfaCats = new Set(qData.bd_colour_legend.map(x => x.category));
-
-        let viewMode = 'full';     // 'full' | 'a012'
+        const meshMap = new Map();
+        const meshRecords = [];
+        const enabledCols = new Set();
+        const enabledGfaCats = new Set(meta.bd_colour_legend.map(x => x.category));
+        let viewMode = 'full';
         let gfaOverlayOn = false;
-        let wallMode = 'solid';    // 'solid' | 'ghost' | 'hide'
+        let wallMode = 'solid';
         let selectedId = null;
         let hoveredId = null;
+        let highlightedSet = new Set();
 
-        const archEdgeMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.24, clippingPlanes: [clipPlane] });
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.22, clippingPlanes: [clipPlane] });
 
         modelRoot.traverse(child => {
           if (!child.isMesh) return;
-          const ud = child.userData || {};
-          const group = ud.arch_group || (roomsById.has(child.name) ? '04_A012_RoomZones' : '05_Tower_Exterior_Instanced');
-          const isRoom = Boolean(ud.is_room_zone || roomsById.has(child.name));
-          const isExt = Boolean(ud.is_exterior_wall);
+          const el = byMeshId.get(child.name);
+          if (!el) return;
 
-          // Strict material.clone() isolation per mesh
           const mat = child.material.clone();
           mat.clippingPlanes = [clipPlane];
           mat.clipShadows = true;
@@ -992,91 +998,120 @@
           mat.emissiveIntensity = 0;
           child.material = mat;
 
+          const baseColor = mat.color.clone();
           const baseAlpha = mat.opacity !== undefined ? mat.opacity : 1.0;
           const baseTransparent = Boolean(mat.transparent || baseAlpha < 0.98);
+          const role = el.view_role;
 
-          if (isRoom) {
-            child.userData.roomId = child.name;
-            mat.transparent = true;
-            mat.depthWrite = false;
-            mat.opacity = 0.0;
-            roomMeshes.set(child.name, child);
-          } else {
-            // Subtle architectural shadows & clean linework on key concrete/detail assemblies
-            if (!baseTransparent) {
-              child.castShadow = true;
-              child.receiveShadow = true;
-            }
-            if (group === '03_A012_Detailed_Floor' && !child.name.includes('Glass') && !child.name.includes('Louvre')) {
-              const edges = new THREE.LineSegments(new THREE.EdgesGeometry(child.geometry, 35), archEdgeMat);
-              edges.raycast = () => {};
-              child.add(edges);
-            }
+          if (!baseTransparent && role !== 'room_finish_wall' && role !== 'room_finish_ceiling') {
+            child.castShadow = true; child.receiveShadow = true;
+          }
+          if (role === 'a012_detail' && !child.name.includes('Glass') && !child.name.includes('LVR')) {
+            const edges = new THREE.LineSegments(new THREE.EdgesGeometry(child.geometry, 35), edgeMat);
+            edges.raycast = () => {}; child.add(edges);
           }
 
-          allArchMeshes.push({ mesh: child, group, isExterior: isExt, isRoomZone: isRoom, baseAlpha, baseTransparent });
+          child.userData.meshId = child.name;
+          meshMap.set(child.name, child);
+          enabledCols.add(el.collection);
+          meshRecords.push({ mesh: child, el, baseColor, baseAlpha, baseTransparent });
         });
 
-        // Visibility & Mode State Machine
-        function refreshSceneVisibility() {
+        function refreshScene() {
           groundGroup.visible = (viewMode === 'full');
+          const hlBanner = document.getElementById('hl-banner');
+          if (highlightedSet.size > 0) {
+            hlBanner.classList.add('show');
+            document.getElementById('hl-text').textContent = `Highlighted ${highlightedSet.size} ArchSD 3D mesh${highlightedSet.size > 1 ? 'es' : ''}`;
+          } else {
+            hlBanner.classList.remove('show');
+          }
 
-          for (const rec of allArchMeshes) {
-            const { mesh, group, isExterior, isRoomZone, baseAlpha, baseTransparent } = rec;
-            if (isRoomZone) {
-              const r = roomsById.get(mesh.name);
-              const catOk = r ? enabledGfaCats.has(r.gfa_category) : true;
-              const isSel = mesh.name === selectedId;
-              const isHov = mesh.name === hoveredId;
-              // Always keep clickable in A012 mode (or when GFA overlay is ON), even if invisible until hovered!
-              mesh.visible = (viewMode === 'a012' || gfaOverlayOn || isSel) && catOk;
-              if (isSel) {
-                mesh.material.opacity = 0.72;
+          for (const rec of meshRecords) {
+            const { mesh, el, baseColor, baseAlpha, baseTransparent } = rec;
+            const role = el.view_role;
+            const isSel = el.mesh_id === selectedId;
+            const isHov = el.mesh_id === hoveredId;
+            const isHl = highlightedSet.has(el.mesh_id);
+            const colOk = enabledCols.has(el.collection);
+
+            // Hidden ceiling / wall finish overlay ribbons stay hidden unless explicitly highlighted!
+            if (role === 'room_finish_ceiling' || role === 'room_finish_wall') {
+              mesh.visible = colOk && (isHl || isSel);
+              if (mesh.visible) {
+                mesh.material.transparent = true;
+                mesh.material.opacity = isSel ? 0.65 : 0.45;
+                mesh.material.depthWrite = false;
+                mesh.material.color.setHex(0x0284c7);
                 mesh.material.emissive.setHex(0x0284c7);
                 mesh.material.emissiveIntensity = 0.55;
-              } else if (isHov) {
-                mesh.material.opacity = 0.52;
-                mesh.material.emissive.setHex(0x38bdf8);
-                mesh.material.emissiveIntensity = 0.35;
-              } else if (gfaOverlayOn) {
-                mesh.material.opacity = 0.48;
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
-              } else {
-                // Architectural mode: invisible floor zone overlay (still raycastable for room click!)
-                mesh.material.opacity = 0.0;
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
               }
               continue;
             }
 
-            // Architectural meshes
-            let vis = enabledArchGroups.has(group);
+            // Determine viewMode visibility
+            let vis = colOk;
             if (viewMode === 'a012') {
-              vis = (group === '03_A012_Detailed_Floor') && enabledArchGroups.has(group);
-            }
-            if (!vis) {
-              mesh.visible = false;
-              continue;
+              vis = colOk && (role === 'a012_detail' || role === 'a012_detail_ext' || role === 'room_finish_floor');
+            } else {
+              // Full building view: hide internal floor finish plates unless highlighted
+              if (role === 'room_finish_floor' && !isHl && !isSel && !gfaOverlayOn) vis = false;
             }
 
-            if (isExterior) {
-              if (wallMode === 'hide') {
-                mesh.visible = false;
-              } else if (wallMode === 'ghost') {
-                mesh.visible = true;
-                mesh.material.transparent = true;
-                mesh.material.opacity = Math.min(0.22, baseAlpha);
-                mesh.material.depthWrite = false;
-              } else {
-                mesh.visible = true;
-                mesh.material.transparent = baseTransparent;
-                mesh.material.opacity = baseAlpha;
-                mesh.material.depthWrite = !baseTransparent;
-              }
+            if (role === 'room_finish_floor' && !enabledGfaCats.has(el.gfa_category) && !isHl && !isSel) {
+              vis = false;
+            }
+
+            if (!vis) { mesh.visible = false; continue; }
+            mesh.visible = true;
+
+            // Exterior wall ghosting (clones isolated!)
+            const isExt = (role === 'tower_shell' || role === 'a012_detail_ext' || role === 'podium_ext');
+            if (isExt && wallMode === 'hide' && !isHl && !isSel) {
+              mesh.visible = false; continue;
+            }
+
+            // Color & Emissive Styling
+            if (isSel) {
+              mesh.material.color.copy(baseColor);
+              mesh.material.emissive.setHex(0x0284c7);
+              mesh.material.emissiveIntensity = 0.65;
+              mesh.material.transparent = baseTransparent;
+              mesh.material.opacity = Math.max(0.85, baseAlpha);
+              mesh.material.depthWrite = true;
+            } else if (isHl) {
+              mesh.material.color.setHex(0x38bdf8);
+              mesh.material.emissive.setHex(0x0284c7);
+              mesh.material.emissiveIntensity = 0.55;
+              mesh.material.transparent = false;
+              mesh.material.opacity = 1.0;
+              mesh.material.depthWrite = true;
+            } else if (isHov) {
+              mesh.material.color.copy(baseColor);
+              mesh.material.emissive.setHex(0x38bdf8);
+              mesh.material.emissiveIntensity = 0.32;
+              mesh.material.transparent = baseTransparent;
+              mesh.material.opacity = baseAlpha;
+              mesh.material.depthWrite = !baseTransparent;
+            } else if (gfaOverlayOn && role === 'room_finish_floor') {
+              const [r, g, b] = el.bd_rgb;
+              mesh.material.color.setRGB(r/255, g/255, b/255);
+              mesh.material.emissive.setHex(0x000000);
+              mesh.material.emissiveIntensity = 0;
+              mesh.material.transparent = false;
+              mesh.material.opacity = 1.0;
+              mesh.material.depthWrite = true;
+            } else if (isExt && wallMode === 'ghost') {
+              mesh.material.color.copy(baseColor);
+              mesh.material.emissive.setHex(0x000000);
+              mesh.material.emissiveIntensity = 0;
+              mesh.material.transparent = true;
+              mesh.material.opacity = Math.min(0.22, baseAlpha);
+              mesh.material.depthWrite = false;
             } else {
-              mesh.visible = true;
+              mesh.material.color.copy(baseColor);
+              mesh.material.emissive.setHex(0x000000);
+              mesh.material.emissiveIntensity = 0;
               mesh.material.transparent = baseTransparent;
               mesh.material.opacity = baseAlpha;
               mesh.material.depthWrite = !baseTransparent;
@@ -1084,58 +1119,39 @@
           }
         }
 
-        // Camera Animation & Presets
+        // Camera Presets
         const angRad = THREE.MathUtils.degToRad(ut.angle_deg);
         const cosA = Math.cos(angRad), sinA = Math.sin(angRad);
         function uvToWorld3(u, v, y = ut.z_mpd + 1.5) {
-          const x = ut.cx + u * cosA - v * sinA;
-          const z = -(ut.cy + u * sinA + v * cosA);
-          return new THREE.Vector3(x, y, z);
+          return new THREE.Vector3(ut.cx + u * cosA - v * sinA, y, -(ut.cy + u * sinA + v * cosA));
         }
-
         let camAnim = null;
-        function animateCam(pos, target, ms = 600) {
+        function animateCam(pos, target, ms = 580) {
           camAnim = { sp: camera.position.clone(), ep: pos.clone(), st: controls.target.clone(), et: target.clone(), t0: performance.now(), ms };
         }
-
-        function goCameraPreset(preset, instant = false) {
-          let p, t;
-          if (preset === 'a012_top') {
-            t = uvToWorld3(0, 0, ut.z_mpd + 1.0);
-            p = uvToWorld3(0, -10, ut.z_mpd + 46);
-          } else if (preset === 'flats') {
-            t = uvToWorld3(-10.5, 1.8, ut.z_mpd + 1.2);
-            p = uvToWorld3(-20.5, 16.5, ut.z_mpd + 14.5);
-          } else if (preset === 'core') {
-            t = uvToWorld3(0.5, -2.0, ut.z_mpd + 1.2);
-            p = uvToWorld3(10.0, -14.0, ut.z_mpd + 13.5);
-          } else {
-            // Broad dramatic architectural hero exterior view
-            t = new THREE.Vector3(-1.5, 42.0, 0.0);
-            p = new THREE.Vector3(92.0, 60.0, -96.0);
-          }
-          if (instant) { camera.position.copy(p); controls.target.copy(t); controls.update(); }
-          else animateCam(p, t);
+        function goPreset(p, instant = false) {
+          let pos, tgt;
+          if (p === 'a012_top') { tgt = uvToWorld3(0, 0, ut.z_mpd + 1.0); pos = uvToWorld3(0, -10, ut.z_mpd + 46); }
+          else if (p === 'flats') { tgt = uvToWorld3(-10.5, 1.8, ut.z_mpd + 1.2); pos = uvToWorld3(-20.5, 16.5, ut.z_mpd + 14.5); }
+          else if (p === 'core') { tgt = uvToWorld3(0.5, -2.0, ut.z_mpd + 1.2); pos = uvToWorld3(10.0, -14.0, ut.z_mpd + 13.5); }
+          else { tgt = new THREE.Vector3(-1.5, 42.0, 0.0); pos = new THREE.Vector3(92.0, 60.0, -96.0); }
+          if (instant) { camera.position.copy(pos); controls.target.copy(tgt); controls.update(); }
+          else animateCam(pos, tgt);
         }
-
         function setViewMode(mode, moveCam = true) {
           viewMode = mode;
           document.getElementById('btn-mode-full').classList.toggle('active', mode === 'full');
           document.getElementById('btn-mode-a012').classList.toggle('active', mode === 'a012');
-          // Reset horizontal cut if switching to A012 so 4/F isn't accidentally clipped
           if (mode === 'a012' && clipPlane.constant < ut.z_mpd + 3.5) {
-            clipPlane.constant = clipMax;
-            cutSlider.value = clipMax;
+            clipPlane.constant = clipMax; cutSlider.value = clipMax;
             document.getElementById('cut-val').textContent = 'OFF';
             document.getElementById('cut-lvl-lbl').textContent = 'Full Height';
           }
-          refreshSceneVisibility();
-          if (moveCam) goCameraPreset(mode === 'a012' ? 'flats' : 'iso');
+          refreshScene();
+          if (moveCam) goPreset(mode === 'a012' ? 'a012_top' : 'iso');
         }
 
-        // =====================================================================
-        // 4. LEFT PANEL & HERO MODE CONTROLS
-        // =====================================================================
+        // Left Panel & Mode Wiring
         document.getElementById('btn-mode-full').addEventListener('click', () => setViewMode('full'));
         document.getElementById('btn-mode-a012').addEventListener('click', () => setViewMode('a012'));
         document.getElementById('btn-mode-gfa').addEventListener('click', () => {
@@ -1145,91 +1161,63 @@
           b.classList.toggle('gfa-on', gfaOverlayOn);
           document.getElementById('gfa-status-val').textContent = gfaOverlayOn ? 'BD A001 Overlay' : 'Arch Only';
           if (gfaOverlayOn && viewMode === 'full') setViewMode('a012', true);
-          else refreshSceneVisibility();
+          else refreshScene();
         });
+        document.getElementById('hl-clear').addEventListener('click', () => { highlightedSet.clear(); refreshScene(); });
 
-        // In-3D A012 Drawing Underlay Slider
-        const underlaySlider = document.getElementById('underlay-slider');
-        const underlayVal = document.getElementById('underlay-val');
-        underlaySlider.addEventListener('input', () => {
-          const pct = parseInt(underlaySlider.value, 10);
-          underlayVal.textContent = `${pct}%`;
-          underlayMat.opacity = pct / 100.0;
-          underlayPlane.visible = pct > 0;
+        const uSlider = document.getElementById('underlay-slider');
+        uSlider.addEventListener('input', () => {
+          const pct = parseInt(uSlider.value, 10);
+          document.getElementById('underlay-val').textContent = `${pct}%`;
+          uMat.opacity = pct / 100.0; underlayPlane.visible = pct > 0;
           if (pct > 0 && viewMode === 'full') setViewMode('a012', true);
         });
 
-        // Wall Ghosting
         document.querySelectorAll('#wall-seg .seg-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             wallMode = btn.dataset.wall;
             document.querySelectorAll('#wall-seg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
             document.getElementById('wall-mode-val').textContent = wallMode === 'solid' ? 'Solid' : wallMode === 'ghost' ? 'Ghost 22%' : 'Hidden';
-            refreshSceneVisibility();
+            refreshScene();
           });
         });
 
-        // Horizontal Cut Slider
         const cutSlider = document.getElementById('cut-slider');
         cutSlider.min = clipMin; cutSlider.max = clipMax; cutSlider.value = clipMax;
         cutSlider.addEventListener('input', () => {
           const y = parseFloat(cutSlider.value);
           clipPlane.constant = y;
           document.getElementById('cut-val').textContent = y >= clipMax - 0.5 ? 'OFF' : `${y >= 0 ? '+' : ''}${y.toFixed(1)} mPD`;
-          let lbl = 'Full Height';
-          if (y < 0) lbl = 'Basement (B2/F–B1/F)';
-          else if (y < 18) lbl = 'Podium (G/F–2/F)';
-          else if (y < 20) lbl = 'Transfer Plate (T.P.)';
-          else if (y < 80) lbl = `Tower ~${Math.min(22, Math.max(3, Math.floor((y - 20) / 3) + 3))}/F`;
-          else if (y < clipMax - 0.5) lbl = 'Roof / Plant (R/F–UR2/F)';
-          document.getElementById('cut-lvl-lbl').textContent = lbl;
+          document.getElementById('cut-lvl-lbl').textContent = y >= clipMax - 0.5 ? 'Full Height' : y < 0 ? 'Basement' : y < 18 ? 'Podium' : y < 20 ? 'Transfer Plate' : y < 80 ? `Tower ~${Math.min(22, Math.max(3, Math.floor((y-20)/3)+3))}/F` : 'Roof';
         });
 
-        // GFA Legend Filter Checkboxes
+        // GFA Legend & ArchSD Collection Checkboxes
         const gfaList = document.getElementById('gfa-legend-toggles');
-        qData.bd_colour_legend.forEach(item => {
-          const row = document.createElement('label');
-          row.className = 'toggle-row';
-          row.innerHTML = `<input type="checkbox" checked data-cat="${item.category}" /><span class="swatch" style="background:${item.hex}"></span><span>${item.category.replace('Disregarded GFA ', 'Disreg. ')}</span>`;
-          row.querySelector('input').addEventListener('change', ev => {
-            if (ev.target.checked) enabledGfaCats.add(item.category); else enabledGfaCats.delete(item.category);
-            refreshSceneVisibility();
-          });
+        meta.bd_colour_legend.forEach(item => {
+          const row = document.createElement('label'); row.className = 'toggle-row';
+          row.innerHTML = `<input type="checkbox" checked data-cat="${item.category}" /><span class="swatch" style="background:${item.hex}"></span><span>${item.category.replace('Disregarded GFA ','Disreg. ')}</span>`;
+          row.querySelector('input').addEventListener('change', ev => { if (ev.target.checked) enabledGfaCats.add(item.category); else enabledGfaCats.delete(item.category); refreshScene(); });
           gfaList.appendChild(row);
         });
 
-        // Building Assemblies Checkboxes
-        const archLabels = [
-          ['01_Basement_Arch', '01 Basement Substructure (B2/F–B1/F)'],
-          ['02_Podium_Arch', '02 Glazed Podium & 2/F Garden'],
-          ['03_A012_Detailed_Floor', '03 Detailed A012 Floor (4/F)'],
-          ['05_Tower_Exterior_Instanced', '05 Tower Shell (3/F & 5/F–22/F)'],
-          ['06_Core_Vertical', '06 Vertical Core Substructure'],
-          ['07_Roof_Arch', '07 Roof Parapet & Plant Louvres'],
-        ];
-        const archList = document.getElementById('arch-layer-toggles');
-        archLabels.forEach(([key, label]) => {
-          const row = document.createElement('label');
-          row.className = 'toggle-row';
-          row.innerHTML = `<input type="checkbox" checked data-grp="${key}" /><span>${label}</span>`;
-          row.querySelector('input').addEventListener('change', ev => {
-            if (ev.target.checked) enabledArchGroups.add(key); else enabledArchGroups.delete(key);
-            refreshSceneVisibility();
-          });
-          archList.appendChild(row);
+        const colCounts = {};
+        elements.forEach(e => { colCounts[e.collection] = (colCounts[e.collection] || 0) + 1; });
+        const colList = document.getElementById('arch-col-toggles');
+        document.getElementById('col-active-val').textContent = `${Object.keys(colCounts).length} Active`;
+        Object.keys(colCounts).sort().forEach(cn => {
+          const row = document.createElement('label'); row.className = 'toggle-row';
+          row.innerHTML = `<input type="checkbox" checked data-col="${cn}" /><span style="flex:1;font-family:var(--font-mono);font-size:10.3px;">${cn}</span><span style="color:var(--text-muted);font-size:10px;">${colCounts[cn]}</span>`;
+          row.querySelector('input').addEventListener('change', ev => { if (ev.target.checked) enabledCols.add(cn); else enabledCols.delete(cn); refreshScene(); });
+          colList.appendChild(row);
         });
 
         document.getElementById('btn-reset-all').addEventListener('click', () => {
-          archList.querySelectorAll('input').forEach(cb => { cb.checked = true; enabledArchGroups.add(cb.dataset.grp); });
+          highlightedSet.clear(); selectedId = null;
+          colList.querySelectorAll('input').forEach(cb => { cb.checked = true; enabledCols.add(cb.dataset.col); });
           gfaList.querySelectorAll('input').forEach(cb => { cb.checked = true; enabledGfaCats.add(cb.dataset.cat); });
-          wallMode = 'solid';
-          document.querySelectorAll('#wall-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.wall === 'solid'));
-          document.getElementById('wall-mode-val').textContent = 'Solid';
-          gfaOverlayOn = false;
-          document.getElementById('btn-mode-gfa').textContent = 'GFA Overlay: OFF';
-          document.getElementById('btn-mode-gfa').classList.remove('gfa-on');
-          document.getElementById('gfa-status-val').textContent = 'Arch Only';
-          underlaySlider.value = 0; underlayVal.textContent = '0%'; underlayMat.opacity = 0; underlayPlane.visible = false;
+          wallMode = 'solid'; document.querySelectorAll('#wall-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.wall === 'solid'));
+          gfaOverlayOn = false; document.getElementById('btn-mode-gfa').textContent = 'GFA Overlay: OFF'; document.getElementById('btn-mode-gfa').classList.remove('gfa-on');
+          uSlider.value = 0; document.getElementById('underlay-val').textContent = '0%'; uMat.opacity = 0; underlayPlane.visible = false;
           cutSlider.value = clipMax; clipPlane.constant = clipMax; document.getElementById('cut-val').textContent = 'OFF';
           setViewMode('full', true);
         });
@@ -1237,23 +1225,19 @@
         document.querySelectorAll('#cam-bar .cam-btn[data-cam]').forEach(btn => {
           btn.addEventListener('click', () => {
             const p = btn.dataset.cam;
-            if (p === 'a012_top' || p === 'flats' || p === 'core') {
-              if (viewMode !== 'a012') setViewMode('a012', false);
-            } else if (p === 'iso') {
-              if (viewMode !== 'full') setViewMode('full', false);
-            }
-            goCameraPreset(p);
+            if (p === 'a012_top' || p === 'flats' || p === 'core') { if (viewMode !== 'a012') setViewMode('a012', false); }
+            else if (p === 'iso') { if (viewMode !== 'full') setViewMode('full', false); }
+            goPreset(p);
           });
         });
 
-        // QA Gallery Modal
         const qaModal = document.getElementById('qa-modal');
         document.getElementById('btn-open-qa').addEventListener('click', () => qaModal.classList.add('open'));
         document.getElementById('btn-close-qa').addEventListener('click', () => qaModal.classList.remove('open'));
         qaModal.addEventListener('click', ev => { if (ev.target === qaModal) qaModal.classList.remove('open'); });
 
         // =====================================================================
-        // 5. ZOOMABLE 2D DRAWING REVERSE-LOOKUP VIEWER
+        // 5. ZOOMABLE 2D DRAWING & ORIGINAL ARCHSD BOOK DIAGRAM VIEWER
         // =====================================================================
         const sheetTabsEl = document.getElementById('sheet-tabs');
         const drawingVp = document.getElementById('drawing-viewport');
@@ -1263,288 +1247,285 @@
         const drawingPin = document.getElementById('drawing-pin');
         const drawingTitle = document.getElementById('drawing-sheet-title');
 
-        let activeSheet = 'A012';
-        let dScale = 1, dTx = 0, dTy = 0;
-        let currentBboxNorm = null;
-        let currentPinLabel = '';
+        let dScale = 1, dTx = 0, dTy = 0, currentBbox = null, currentPin = '';
+        let currentArchsdDiag = { url: './archsd_diagrams/p125.jpg', title: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125' };
 
-        function applyDrawingTransform() {
-          drawingStage.style.transform = `translate(${dTx}px, ${dTy}px) scale(${dScale})`;
-        }
-
+        function applyDT() { drawingStage.style.transform = `translate(${dTx}px, ${dTy}px) scale(${dScale})`; }
         function fitDrawing() {
-          const vw = drawingVp.clientWidth || 420;
-          const vh = drawingVp.clientHeight || 280;
-          const iw = drawingImg.naturalWidth || 1600;
-          const ih = drawingImg.naturalHeight || 1100;
-          drawingStage.style.width = `${iw}px`;
-          drawingStage.style.height = `${ih}px`;
+          const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 280;
+          const iw = drawingImg.naturalWidth || 1600, ih = drawingImg.naturalHeight || 1100;
+          drawingStage.style.width = `${iw}px`; drawingStage.style.height = `${ih}px`;
           dScale = Math.min(vw / iw, vh / ih) * 0.96;
-          dTx = (vw - iw * dScale) / 2;
-          dTy = (vh - ih * dScale) / 2;
-          applyDrawingTransform();
+          dTx = (vw - iw * dScale) / 2; dTy = (vh - ih * dScale) / 2;
+          applyDT();
         }
-
-        function updateRedBbox(autoFocus = false) {
-          if (!currentBboxNorm || !drawingImg.naturalWidth) {
-            drawingBbox.style.display = 'none';
-            return;
-          }
-          const [bx, by, bw, bh] = currentBboxNorm;
-          const iw = drawingImg.naturalWidth;
-          const ih = drawingImg.naturalHeight;
+        function updateBbox(autoFocus = false) {
+          if (!currentBbox || !drawingImg.naturalWidth) { drawingBbox.style.display = 'none'; return; }
+          const [bx, by, bw, bh] = currentBbox;
+          const iw = drawingImg.naturalWidth, ih = drawingImg.naturalHeight;
           drawingBbox.style.display = 'block';
-          drawingBbox.style.left = `${bx * iw}px`;
-          drawingBbox.style.top = `${by * ih}px`;
-          drawingBbox.style.width = `${Math.max(14, bw * iw)}px`;
-          drawingBbox.style.height = `${Math.max(14, bh * ih)}px`;
-          drawingPin.textContent = currentPinLabel;
-
+          drawingBbox.style.left = `${bx * iw}px`; drawingBbox.style.top = `${by * ih}px`;
+          drawingBbox.style.width = `${Math.max(14, bw * iw)}px`; drawingBbox.style.height = `${Math.max(14, bh * ih)}px`;
+          drawingPin.textContent = currentPin;
           if (autoFocus) {
-            const vw = drawingVp.clientWidth || 420;
-            const vh = drawingVp.clientHeight || 280;
-            const targetW = Math.max(bw * iw * 4.2, iw * 0.16);
-            const targetH = Math.max(bh * ih * 4.2, ih * 0.16);
-            dScale = Math.min(vw / targetW, vh / targetH, 2.2);
-            const cx = (bx + bw / 2) * iw;
-            const cy = (by + bh / 2) * ih;
-            dTx = vw / 2 - cx * dScale;
-            dTy = vh / 2 - cy * dScale;
-            applyDrawingTransform();
+            const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 280;
+            dScale = Math.min(vw / Math.max(bw*iw*4.0, iw*0.16), vh / Math.max(bh*ih*4.0, ih*0.16), 2.2);
+            dTx = vw / 2 - (bx + bw/2) * iw * dScale; dTy = vh / 2 - (by + bh/2) * ih * dScale;
+            applyDT();
           }
         }
-
-        function loadSheet(sheetKey, bboxNorm = null, pinLabel = '', autoFocus = false) {
-          const info = meta.drawings[sheetKey];
-          if (!info) return;
-          activeSheet = sheetKey;
-          currentBboxNorm = bboxNorm;
-          currentPinLabel = pinLabel;
-          drawingTitle.textContent = info.title;
-          sheetTabsEl.querySelectorAll('.sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.sheet === sheetKey));
-
-          const targetUrl = resolveAssetUrl(info.path, sheetKey);
-          if (drawingImg.dataset.sheetLoaded === sheetKey) {
-            updateRedBbox(autoFocus);
-            if (!autoFocus) fitDrawing();
+        function loadDrawingUrl(tabKey, url, title, bbox = null, pin = '', autoFocus = false) {
+          currentBbox = bbox; currentPin = pin;
+          drawingTitle.textContent = title;
+          sheetTabsEl.querySelectorAll('.sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.sheet === tabKey));
+          if (drawingImg.dataset.loadedUrl === url) {
+            updateBbox(autoFocus); if (!autoFocus) fitDrawing();
           } else {
-            drawingImg.onload = () => {
-              drawingImg.dataset.sheetLoaded = sheetKey;
-              fitDrawing();
-              updateRedBbox(autoFocus);
-            };
-            drawingImg.src = targetUrl;
+            drawingImg.onload = () => { drawingImg.dataset.loadedUrl = url; fitDrawing(); updateBbox(autoFocus); };
+            drawingImg.src = url;
           }
         }
 
-        ['A012', 'A033', 'C041', 'C042', 'A031', 'A001'].forEach(sk => {
+        ['A012', 'A033', 'C041', 'C042', 'A031', 'ARCHSD'].forEach(sk => {
           const btn = document.createElement('button');
-          btn.className = `sheet-tab${sk === 'A012' ? ' active' : ''}`;
+          btn.className = `sheet-tab${sk === 'ARCHSD' ? ' archsd' : ''}${sk === 'A012' ? ' active' : ''}`;
           btn.dataset.sheet = sk;
-          btn.textContent = sk;
+          btn.textContent = sk === 'ARCHSD' ? 'ArchSD Diagram' : sk;
           btn.addEventListener('click', () => {
-            const item = selectedId ? allItemsById.get(selectedId) : null;
-            const box = item && item.drawings_bbox ? item.drawings_bbox[sk] : null;
-            loadSheet(sk, box, item ? item.id.replace('A012_', '') : '', Boolean(box));
+            if (sk === 'ARCHSD') {
+              loadDrawingUrl('ARCHSD', resolveImg(currentArchsdDiag.url, currentArchsdDiag.url), currentArchsdDiag.title, null, '', false);
+              return;
+            }
+            const info = meta.drawings[sk];
+            const el = selectedId ? byMeshId.get(selectedId) : null;
+            const box = el && el.drawings_bbox ? el.drawings_bbox[sk] : null;
+            loadDrawingUrl(sk, resolveImg(info.path, sk), info.title, box, el ? el.mesh_id : '', Boolean(box));
           });
           sheetTabsEl.appendChild(btn);
         });
 
         document.getElementById('btn-d-fit').addEventListener('click', fitDrawing);
-        document.getElementById('btn-d-focus').addEventListener('click', () => updateRedBbox(true));
+        document.getElementById('btn-d-focus').addEventListener('click', () => updateBbox(true));
         document.getElementById('btn-d-zin').addEventListener('click', () => {
-          const vw = drawingVp.clientWidth / 2, vh = drawingVp.clientHeight / 2;
-          dTx = vw - (vw - dTx) * 1.3; dTy = vh - (vh - dTy) * 1.3; dScale *= 1.3; applyDrawingTransform();
+          const vw = drawingVp.clientWidth/2, vh = drawingVp.clientHeight/2;
+          dTx = vw - (vw - dTx)*1.3; dTy = vh - (vh - dTy)*1.3; dScale *= 1.3; applyDT();
         });
         document.getElementById('btn-d-zout').addEventListener('click', () => {
-          const vw = drawingVp.clientWidth / 2, vh = drawingVp.clientHeight / 2;
-          dTx = vw - (vw - dTx) / 1.3; dTy = vh - (vh - dTy) / 1.3; dScale = Math.max(0.1, dScale / 1.3); applyDrawingTransform();
+          const vw = drawingVp.clientWidth/2, vh = drawingVp.clientHeight/2;
+          dTx = vw - (vw - dTx)/1.3; dTy = vh - (vh - dTy)/1.3; dScale = Math.max(0.1, dScale/1.3); applyDT();
         });
 
-        // Panning inside 2D Drawing Viewport (mouse & touch)
-        let dragging2D = false, dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
-        drawingVp.addEventListener('pointerdown', ev => {
-          dragging2D = true;
-          dragStart = { x: ev.clientX, y: ev.clientY, tx: dTx, ty: dTy };
-          drawingVp.setPointerCapture(ev.pointerId);
-        });
-        drawingVp.addEventListener('pointermove', ev => {
-          if (!dragging2D) return;
-          dTx = dragStart.tx + (ev.clientX - dragStart.x);
-          dTy = dragStart.ty + (ev.clientY - dragStart.y);
-          applyDrawingTransform();
-        });
-        drawingVp.addEventListener('pointerup', () => { dragging2D = false; });
+        let drag2D = false, ds = { x:0, y:0, tx:0, ty:0 };
+        drawingVp.addEventListener('pointerdown', ev => { drag2D = true; ds = { x:ev.clientX, y:ev.clientY, tx:dTx, ty:dTy }; drawingVp.setPointerCapture(ev.pointerId); });
+        drawingVp.addEventListener('pointermove', ev => { if (!drag2D) return; dTx = ds.tx + (ev.clientX - ds.x); dTy = ds.ty + (ev.clientY - ds.y); applyDT(); });
+        drawingVp.addEventListener('pointerup', () => { drag2D = false; });
         drawingVp.addEventListener('wheel', ev => {
-          ev.preventDefault();
-          const rect = drawingVp.getBoundingClientRect();
-          const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-          const factor = ev.deltaY < 0 ? 1.16 : 1 / 1.16;
-          dTx = mx - (mx - dTx) * factor;
-          dTy = my - (my - dTy) * factor;
-          dScale = Math.min(4.0, Math.max(0.1, dScale * factor));
-          applyDrawingTransform();
+          ev.preventDefault(); const r = drawingVp.getBoundingClientRect();
+          const mx = ev.clientX - r.left, my = ev.clientY - r.top, f = ev.deltaY < 0 ? 1.15 : 1/1.15;
+          dTx = mx - (mx - dTx)*f; dTy = my - (my - dTy)*f; dScale = Math.min(4.0, Math.max(0.1, dScale*f)); applyDT();
         }, { passive: false });
 
         // =====================================================================
-        // 6. BIDIRECTIONAL SELECTION, BREAKDOWN TABLE & RAYCASTING
+        // 6. TABS, QTO BREAKDOWN TABLE & LIVE MODBQ 2022 BILL VIEW
         // =====================================================================
-        const ownerFilter = document.getElementById('owner-filter');
-        const owners = ['ALL', 'Flat01', 'Flat02', 'Flat03', 'Flat04', 'Flat05', 'Flat06', 'Flat07', 'Flat08', 'Flat09', 'Flat10', 'Flat11', 'Flat12', 'Core', 'Building'];
-        owners.forEach(ow => {
-          const opt = document.createElement('option');
-          opt.value = ow;
-          opt.textContent = ow === 'ALL' ? 'All Flats & Core' : ow === 'Building' ? 'Building Macro (C041)' : ow;
-          ownerFilter.appendChild(opt);
-        });
-
-        const tbody = document.getElementById('breakdown-tbody');
-        const tableSearch = document.getElementById('table-search');
-        const rowMap = new Map();
-
-        function rgbCss(rgb) { return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; }
-
-        function renderTable() {
-          const term = (tableSearch.value || '').trim().toLowerCase();
-          const owVal = ownerFilter.value;
-          tbody.innerHTML = '';
-          rowMap.clear();
-
-          for (const item of allItems) {
-            const itemOwner = item.owner || 'Building';
-            if (owVal !== 'ALL' && itemOwner !== owVal) continue;
-            if (term) {
-              const hay = `${item.id} ${item.name} ${itemOwner} ${item.gfa_category} ${item.source_sheet} ${item.qa_note}`.toLowerCase();
-              if (!hay.includes(term)) continue;
-            }
-            const tr = document.createElement('tr');
-            if (item.id === selectedId) tr.classList.add('selected');
-            const d = item.dimensions_m;
-            const shortCat = item.gfa_category.replace('Accountable ', '').replace('Disregarded GFA ', 'Disreg. ').replace('(Not Subject to 10% Cap)', '(No Cap)').replace('(Subject to 10% Cap)', '(10% Cap)');
-            tr.innerHTML = `
-              <td><div class="cell-id">${item.id.replace('A012_', '')}</div><div class="cell-sub">${item.level || ''}</div></td>
-              <td><span class="swatch" style="display:inline-block;vertical-align:middle;margin-right:4px;background:${rgbCss(item.bd_rgb)}"></span>${shortCat}</td>
-              <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${fmt(d.width,1)}×${fmt(d.depth,1)}×${fmt(d.height,1)}</td>
-              <td class="num"><strong>${fmt(item.model_area_m2, 2)}</strong></td>
-              <td style="font-family:var(--font-mono);font-size:9.8px;color:var(--accent-dark);">${item.source_sheet.split('/')[0].trim()}</td>
-            `;
-            tr.addEventListener('click', () => selectItem(item.id, { focus3D: true, openInspector: true }));
-            tbody.appendChild(tr);
-            rowMap.set(item.id, tr);
-          }
-        }
-        renderTable();
-        tableSearch.addEventListener('input', renderTable);
-        ownerFilter.addEventListener('change', renderTable);
-
-        document.getElementById('table-summary-bar').innerHTML = `
-          <span><strong>A012 Net Domestic:</strong> ${fmt(summary.a012_domestic_net_rooms_m2, 2)} m² (C041 UFS: ${fmt(summary.a012_c041_ufs_domestic_per_floor_m2, 2)} m²)</span>
-          <span><strong>C041 Total GFA:</strong> ${fmt(summary.official_c041_gfa_m2, 2)} m²</span>
-        `;
-
         function switchRightTab(tab) {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
           document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
-          if (tab === 'inspector') setTimeout(() => updateRedBbox(false), 60);
+          if (tab === 'inspector') setTimeout(() => updateBbox(false), 60);
         }
         document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchRightTab(b.dataset.tab)));
 
-        function selectItem(id, opts = {}) {
-          const item = allItemsById.get(id);
-          if (!item) return;
-          selectedId = id;
+        const tradeFilter = document.getElementById('trade-filter');
+        const trades = ['ALL', ...Array.from(new Set(elements.map(e => e.modbq_trade))).sort()];
+        trades.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t === 'ALL' ? 'All MODBQ Trades' : t; tradeFilter.appendChild(o); });
 
-          const d = item.dimensions_m;
-          const cStr = item.official_c041_area_m2 !== null && item.official_c041_area_m2 !== undefined ? `${fmt(item.official_c041_area_m2, 2)} m²` : (item.c_ref || 'See C041');
+        const tbody = document.getElementById('breakdown-tbody');
+        const tableSearch = document.getElementById('table-search');
+        function renderTable() {
+          const term = (tableSearch.value || '').trim().toLowerCase();
+          const tf = tradeFilter.value;
+          tbody.innerHTML = '';
+          let shown = 0;
+          for (const e of elements) {
+            if (tf !== 'ALL' && e.modbq_trade !== tf) continue;
+            if (term) {
+              const hay = `${e.element_uid} ${e.mesh_id} ${e.level} ${e.modbq_trade} ${e.modbq_item_desc} ${e.archsd_clause} ${e.owner}`.toLowerCase();
+              if (!hay.includes(term)) continue;
+            }
+            const tr = document.createElement('tr');
+            if (e.mesh_id === selectedId) tr.classList.add('selected');
+            tr.innerHTML = `
+              <td><div style="font-family:var(--font-mono);font-size:10.2px;font-weight:700;">${esc(e.mesh_id)}</div><div style="font-size:9.5px;color:var(--text-muted);">${esc(e.level)}</div></td>
+              <td><span style="font-weight:800;color:var(--navy);">${esc(e.modbq_trade)}</span><div style="font-size:9.5px;color:var(--accent-dark);">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div></td>
+              <td class="num">${fmt(e.qty_per_floor, 2)}</td>
+              <td class="num"><strong>${fmt(e.qty_total_tower, 2)}</strong></td>
+              <td>${esc(e.unit)}</td>
+            `;
+            tr.addEventListener('click', () => selectElement(e.mesh_id, { focus3D: true, openInspector: true }));
+            tbody.appendChild(tr);
+            shown++;
+          }
+          document.getElementById('table-summary-bar').innerHTML = `<span>Showing <strong>${shown}</strong> / ${elements.length} ArchSD Elements</span><span>1:1 GLB Verified</span>`;
+        }
+        renderTable();
+        tableSearch.addEventListener('input', renderTable);
+        tradeFilter.addEventListener('change', renderTable);
+
+        // Live ArchSD Model BoQ 2022 Trade View
+        const bqContainer = document.getElementById('bq-container');
+        function renderBQ(focusTrade = null) {
+          bqContainer.innerHTML = '';
+          const byTrade = new Map();
+          elements.forEach(e => {
+            if (!byTrade.has(e.modbq_trade)) byTrade.set(e.modbq_trade, []);
+            byTrade.get(e.modbq_trade).push(e);
+          });
+          Array.from(byTrade.keys()).sort().forEach(trade => {
+            const list = byTrade.get(trade);
+            const agg = new Map();
+            list.forEach(e => {
+              const k = `${e.modbq_item_desc}||${e.unit}`;
+              if (!agg.has(k)) agg.set(k, { desc: e.modbq_item_desc, unit: e.unit, qty: 0, meshes: [], clause: e.archsd_clause, page: e.archsd_book_page, diag: e.diagram_web_path });
+              const a = agg.get(k);
+              a.qty += Number(e.qty_total_tower || 0);
+              a.meshes.push(e.mesh_id);
+            });
+            const card = document.createElement('div');
+            card.className = 'bq-card';
+            card.id = `bq-${trade.replace('.','_')}`;
+            const rows = Array.from(agg.values()).map((a, i) => `
+              <tr class="c-row" data-meshes='${JSON.stringify(a.meshes)}' data-trade="${esc(trade)}">
+                <td style="font-family:var(--font-mono);font-size:9.5px;white-space:nowrap;">${trade}/${String(i+1).padStart(2,'0')}</td>
+                <td>${esc(a.desc)}<div style="font-size:9.3px;color:var(--accent-dark);">Cl. ${esc(a.clause)} (${esc(a.page)}) · ${a.meshes.length} mesh(es)</div></td>
+                <td class="num"><strong>${fmt(a.qty, 2)}</strong></td>
+                <td>${esc(a.unit)}</td>
+              </tr>`).join('');
+            card.innerHTML = `
+              <div class="bq-head${focusTrade === trade ? ' active-trade' : ''}">
+                <span>${esc(MODBQ_TITLES[trade] || trade)} (${trade})</span>
+                <span style="font-size:10px;opacity:0.9;">${list.length} meshes · Click to Highlight</span>
+              </div>
+              <table class="chat-tbl">
+                <thead><tr><th>Item</th><th>Description (MODBQ 2022)</th><th class="num">Qty</th><th>Unit</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>`;
+            card.querySelector('.bq-head').addEventListener('click', () => {
+              highlightMeshes(list.map(e => e.mesh_id), trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full');
+            });
+            card.querySelectorAll('tr.c-row').forEach(tr => {
+              tr.addEventListener('click', () => {
+                const mids = JSON.parse(tr.dataset.meshes);
+                highlightMeshes(mids, trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full');
+              });
+            });
+            bqContainer.appendChild(card);
+          });
+          if (focusTrade) {
+            const target = document.getElementById(`bq-${focusTrade.replace('.','_')}`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+        renderBQ();
+
+        function highlightMeshes(meshIds, preferredView = null) {
+          highlightedSet = new Set(meshIds);
+          if (preferredView && viewMode !== preferredView) {
+            setViewMode(preferredView, true);
+          } else {
+            refreshScene();
+          }
+        }
+
+        function selectElement(meshId, opts = {}) {
+          const e = byMeshId.get(meshId);
+          if (!e) return;
+          selectedId = meshId;
+
+          const [r, g, b] = e.bd_rgb || [255, 164, 25];
           document.getElementById('inspector-card').innerHTML = `
             <div class="insp-top">
-              <div>
-                <div class="insp-id">${item.id}</div>
-                <div class="insp-name">${item.name}</div>
-              </div>
-              <span class="insp-badge"><span class="swatch" style="background:${rgbCss(item.bd_rgb)}"></span>${item.source_sheet}</span>
+              <div><div class="insp-id">${esc(e.mesh_id)}</div><div class="insp-name">${esc(e.modbq_item_desc)}</div></div>
+              <span class="insp-badge"><span class="swatch" style="background:rgb(${r},${g},${b})"></span>${esc(e.modbq_trade)}</span>
             </div>
             <div class="insp-grid">
-              <div class="insp-stat"><div class="insp-stat-k">W × D × H (m)</div><div class="insp-stat-v">${fmt(d.width,2)}×${fmt(d.depth,2)}×${fmt(d.height,2)}</div></div>
-              <div class="insp-stat"><div class="insp-stat-k">Measured Area</div><div class="insp-stat-v" style="color:var(--accent-dark);">${fmt(item.model_area_m2, 2)} m²</div></div>
-              <div class="insp-stat"><div class="insp-stat-k">BD Reference</div><div class="insp-stat-v" style="font-size:10.5px;">${cStr}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Qty / Floor (×${e.typical_multiplier})</div><div class="insp-stat-v">${fmt(e.qty_per_floor, 3)} ${esc(e.unit)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Total Tower Qty</div><div class="insp-stat-v" style="color:var(--accent-dark);">${fmt(e.qty_total_tower, 2)} ${esc(e.unit)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">ArchSD Clause</div><div class="insp-stat-v" style="font-size:10.5px;">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div></div>
             </div>
-            <div class="insp-qa"><strong>QA/QC &amp; GFA Status (${item.gfa_category}):</strong> ${item.qa_note}</div>
+            <div class="insp-qa"><strong>SMM4 Formula &amp; QA:</strong> ${esc(e.formula_display)}<br/>${esc(e.qa_note)}</div>
           `;
 
-          // Update 2D Drawing Reverse-Lookup Red Bounding Box!
-          const prefSheet = item.drawings_bbox && item.drawings_bbox.A012 ? 'A012' : (item.drawings_bbox && item.drawings_bbox.A031 ? 'A031' : 'A033');
-          const box = item.drawings_bbox ? (item.drawings_bbox[prefSheet] || null) : null;
-          loadSheet(prefSheet, box, item.id.replace('A012_', ''), Boolean(box));
+          if (e.diagram_web_path) {
+            currentArchsdDiag = { url: e.diagram_web_path, title: e.archsd_citation };
+          }
+          const prefSheet = e.drawings_bbox && e.drawings_bbox.A012 ? 'A012' : (e.drawings_bbox && e.drawings_bbox.A031 ? 'A031' : 'A033');
+          const info = meta.drawings[prefSheet];
+          const box = e.drawings_bbox ? e.drawings_bbox[prefSheet] : null;
+          loadDrawingUrl(prefSheet, resolveImg(info.path, prefSheet), info.title, box, e.mesh_id, Boolean(box));
 
           if (opts.openInspector) switchRightTab('inspector');
 
-          // Sync table highlight
-          tbody.querySelectorAll('tr.selected').forEach(r => r.classList.remove('selected'));
-          const tr = rowMap.get(id);
-          if (tr) { tr.classList.add('selected'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-
-          // Focus 3D room if it is a room zone
-          const mesh = roomMeshes.get(id);
+          const mesh = meshMap.get(meshId);
           if (mesh && opts.focus3D) {
-            if (viewMode !== 'a012') setViewMode('a012', false);
+            const needA012 = e.view_role.startsWith('room_') || e.view_role.startsWith('a012_');
+            if (needA012 && viewMode !== 'a012') setViewMode('a012', false);
+            else if (!needA012 && viewMode !== 'full') setViewMode('full', false);
             const box3 = new THREE.Box3().setFromObject(mesh);
             const ctr = box3.getCenter(new THREE.Vector3());
             const sz = box3.getSize(new THREE.Vector3());
-            const dist = Math.max(11, Math.max(sz.x, sz.z) * 2.6);
-            animateCam(new THREE.Vector3(ctr.x + dist * 0.55, ctr.y + dist * 0.85, ctr.z + dist * 0.55), ctr);
+            const dist = Math.max(12, Math.max(sz.x, sz.y, sz.z) * 1.9);
+            animateCam(new THREE.Vector3(ctr.x + dist * 0.55, ctr.y + dist * 0.75, ctr.z + dist * 0.55), ctr);
           }
-          refreshSceneVisibility();
+          renderTable();
+          refreshScene();
         }
 
-        // Raycaster for 3D Room Clicking & Hovering
+        // Raycasting
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         const hoverTip = document.getElementById('hover-tip');
         let ptrDown = { x: 0, y: 0 };
 
-        function pickRoom(cx, cy) {
+        function pickMesh(cx, cy) {
           const rect = renderer.domElement.getBoundingClientRect();
           pointer.x = ((cx - rect.left) / rect.width) * 2 - 1;
           pointer.y = -((cy - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
-          const targets = Array.from(roomMeshes.values()).filter(m => m.visible);
-          if (!targets.length) return null;
+          const targets = Array.from(meshMap.values()).filter(m => m.visible);
           const hits = raycaster.intersectObjects(targets, false).filter(h => clipPlane.distanceToPoint(h.point) >= -0.05);
-          return hits.length ? hits[0].object.userData.roomId : null;
+          if (!hits.length) return null;
+          // In A012 mode, prefer clickable floor-finish room plates if hit
+          if (viewMode === 'a012') {
+            const rmHit = hits.find(h => byMeshId.get(h.object.userData.meshId)?.view_role === 'room_finish_floor');
+            if (rmHit) return rmHit.object.userData.meshId;
+          }
+          return hits[0].object.userData.meshId;
         }
-
         renderer.domElement.addEventListener('pointerdown', ev => { ptrDown = { x: ev.clientX, y: ev.clientY }; });
         renderer.domElement.addEventListener('pointerup', ev => {
           if (Math.hypot(ev.clientX - ptrDown.x, ev.clientY - ptrDown.y) > 5) return;
-          const rid = pickRoom(ev.clientX, ev.clientY);
-          if (rid) {
-            selectItem(rid, { focus3D: false, openInspector: true });
+          const mid = pickMesh(ev.clientX, ev.clientY);
+          if (mid) {
+            selectElement(mid, { focus3D: false, openInspector: true });
             if (window.innerWidth <= 880) document.getElementById('right-panel').classList.add('open');
           }
         });
         renderer.domElement.addEventListener('pointermove', ev => {
           if (ev.pointerType === 'touch') return;
-          const rid = pickRoom(ev.clientX, ev.clientY);
-          if (rid !== hoveredId) {
-            hoveredId = rid;
-            refreshSceneVisibility();
-            renderer.domElement.style.cursor = rid ? 'pointer' : 'grab';
-          }
-          if (rid) {
-            const r = roomsById.get(rid);
+          const mid = pickMesh(ev.clientX, ev.clientY);
+          if (mid !== hoveredId) { hoveredId = mid; refreshScene(); renderer.domElement.style.cursor = mid ? 'pointer' : 'grab'; }
+          if (mid) {
+            const e = byMeshId.get(mid);
             hoverTip.style.display = 'block';
-            hoverTip.style.left = `${Math.min(window.innerWidth - 265, ev.clientX + 14)}px`;
-            hoverTip.style.top = `${Math.min(window.innerHeight - 80, ev.clientY + 14)}px`;
-            hoverTip.innerHTML = `<div class="ht-id">${r.id}</div><div class="ht-meta">${fmt(r.model_area_m2, 2)} m² · ${fmt(r.dimensions_m.width, 2)}×${fmt(r.dimensions_m.depth, 2)} m · Click for 2D BD Sheet</div>`;
-          } else {
-            hoverTip.style.display = 'none';
-          }
+            hoverTip.style.left = `${Math.min(window.innerWidth - 285, ev.clientX + 14)}px`;
+            hoverTip.style.top = `${Math.min(window.innerHeight - 85, ev.clientY + 14)}px`;
+            hoverTip.innerHTML = `<div class="ht-id">${esc(e.mesh_id)}</div><div class="ht-meta">${fmt(e.qty_per_floor,2)} ${esc(e.unit)}/F (×${e.typical_multiplier} = ${fmt(e.qty_total_tower,2)} ${esc(e.unit)}) · Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div>`;
+          } else hoverTip.style.display = 'none';
         });
-        renderer.domElement.addEventListener('pointerleave', () => { hoveredId = null; refreshSceneVisibility(); hoverTip.style.display = 'none'; });
+        renderer.domElement.addEventListener('pointerleave', () => { hoveredId = null; refreshScene(); hoverTip.style.display = 'none'; });
 
         // =====================================================================
-        // 7. AI QS CHATBOT UI
+        // 7. AI QTO CHATBOT UI (3D Highlight + Filtered Excel + Jump BQ + Diagram!)
         // =====================================================================
         const chatAdapter = new QSChatAdapter(qData);
         window.QSChatAdapter = chatAdapter;
@@ -1553,67 +1534,98 @@
         const quickChipsEl = document.getElementById('quick-chips');
 
         const quickPrompts = [
-          'Flat 1 有邊啲房同面積幾多？',
-          '標準層 (4/F–22/F) 總樓面面積係幾多？',
-          '模型面積同官方 C041 有咩差異？',
-          'Show lift shafts & staircases dimensions',
-          '2/F 會所 (RRF) 5% 上限點計？'
+          'Show floor finishes in typical floor',
+          'Flat 1 room finishes & areas',
+          'Structural concrete slabs & strutting height bands',
+          'MODBQ.15 Plastering and Paving',
+          'BD C041 GFA reconciliation & variance',
+          'Show core lift shafts & staircases'
         ];
 
-        function appendMsg(role, html, citations = [], isRefusal = false) {
+        function appendBotResult(resp) {
           const div = document.createElement('div');
-          div.className = `msg ${role}${isRefusal ? ' refusal' : ''}`;
-          let citeHtml = '';
-          if (citations && citations.length) {
-            citeHtml = `<div class="cite-wrap"><span style="font-size:9.8px;color:var(--text-muted);font-weight:800;">Cited:</span>` +
-              citations.map(c => `<button class="cite-pill" data-cid="${c.id}">${c.id.replace('A012_','')} · ${c.sheet}</button>`).join('') + `</div>`;
+          div.className = `msg bot${resp.abstain ? ' refusal' : ''}`;
+
+          let actionsHtml = '';
+          if (!resp.abstain && resp.matched && resp.matched.length) {
+            actionsHtml = `<div class="chat-actions">
+              <button class="act-btn excel" data-act="excel">Download Filtered Excel</button>
+              <button class="act-btn bq" data-act="bq">Jump to BQ (${esc(resp.bqTrade)})</button>
+              ${resp.diagramRef ? `<button class="act-btn diag" data-act="diag">View ArchSD Diagram</button>` : ''}
+            </div>`;
           }
-          div.innerHTML = `<div class="msg-body">${html}</div>${citeHtml}`;
-          div.querySelectorAll('.cite-pill').forEach(p => {
-            p.addEventListener('click', () => selectItem(p.dataset.cid, { focus3D: true, openInspector: true }));
+          div.innerHTML = `<div class="msg-body">${resp.html}</div>${actionsHtml}`;
+
+          // Wire inline table rows to select individual 3D mesh + 2D red bbox
+          div.querySelectorAll('tr.c-row').forEach(tr => {
+            tr.addEventListener('click', () => selectElement(tr.dataset.mid, { focus3D: true, openInspector: true }));
           });
+          // Wire 1-click Filtered Excel Download
+          const exBtn = div.querySelector('[data-act="excel"]');
+          if (exBtn) exBtn.addEventListener('click', () => downloadFilteredExcel(resp.title, resp.matched, resp.excelName));
+          // Wire 1-click Jump to BQ Trade Bill
+          const bqBtn = div.querySelector('[data-act="bq"]');
+          if (bqBtn) bqBtn.addEventListener('click', () => { renderBQ(resp.bqTrade); switchRightTab('bq'); });
+          // Wire 1-click Open Original ArchSD Book Diagram
+          const dgBtn = div.querySelector('[data-act="diag"]');
+          if (dgBtn) dgBtn.addEventListener('click', () => {
+            currentArchsdDiag = { url: resp.diagramRef, title: resp.diagramCaption };
+            switchRightTab('inspector');
+            loadDrawingUrl('ARCHSD', resolveImg(resp.diagramRef, resp.diagramRef), resp.diagramCaption, null, '', false);
+          });
+
           chatMessages.appendChild(div);
           chatMessages.scrollTop = chatMessages.scrollHeight;
+
+          // Automatically highlight ALL matching 3D meshes in model.glb!
+          if (!resp.abstain && resp.matched && resp.matched.length) {
+            highlightMeshes(resp.matched.map(e => e.mesh_id), resp.preferredView);
+          }
         }
 
         async function submitChat(text) {
-          const q = text.trim();
-          if (!q) return;
-          appendMsg('user', q.replace(/</g, '&lt;'));
+          const q = text.trim(); if (!q) return;
+          const udiv = document.createElement('div');
+          udiv.className = 'msg user'; udiv.textContent = q;
+          chatMessages.appendChild(udiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
           const resp = await chatAdapter.ask(q);
-          if (resp) appendMsg('bot', resp.html, resp.citations, resp.abstain);
+          if (resp) appendBotResult(resp);
         }
 
         quickPrompts.forEach(p => {
-          const btn = document.createElement('button');
-          btn.className = 'q-chip';
-          btn.textContent = p;
+          const btn = document.createElement('button'); btn.className = 'q-chip'; btn.textContent = p;
           btn.addEventListener('click', () => submitChat(p));
           quickChipsEl.appendChild(btn);
         });
-        document.getElementById('chat-form').addEventListener('submit', ev => {
-          ev.preventDefault();
-          const v = chatInput.value; chatInput.value = ''; submitChat(v);
-        });
-        appendMsg('bot', `歡迎使用 <strong>v2 建築級房間查詢助手</strong>！所有數據源自 <code>A012</code> CAD 向量擷取的 <strong>${summary.a012_room_count} 個房間區域</strong>及屋宇署 <code>C041/C042</code> 面積表。點擊答案內的引用標籤即可同步跳轉至 3D 房間及 2D 原圖紅框位置。`, [{ id: 'A012_Flat01_LivDin', sheet: 'A012 / C041' }]);
+        document.getElementById('chat-form').addEventListener('submit', ev => { ev.preventDefault(); const v = chatInput.value; chatInput.value = ''; submitChat(v); });
 
-        // Mobile Drawer Toggles
-        const leftP = document.getElementById('left-panel');
-        const rightP = document.getElementById('right-panel');
+        // Welcome message
+        const wdiv = document.createElement('div');
+        wdiv.className = 'msg bot';
+        wdiv.innerHTML = `<div class="msg-body"><strong>ArchSD BIM QTO AI Assistant Ready!</strong><br/>
+          Ask e.g. <em>"Show floor finishes in typical floor"</em> or tap a chip above to:<br/>
+          1) Highlight all matching <strong>3D meshes</strong> in <code>model.glb</code>,<br/>
+          2) Inspect the itemized breakdown with <strong>ArchSD Clause &amp; Book Page</strong> citations, and<br/>
+          3) <strong>Download Filtered Excel</strong>, jump to <strong>MODBQ 2022</strong>, or view the original <strong>ArchSD Book Diagram</strong>.</div>`;
+        chatMessages.appendChild(wdiv);
+
+        // Mobile Drawers
+        const leftP = document.getElementById('left-panel'), rightP = document.getElementById('right-panel');
         document.getElementById('btn-mob-ctrl').addEventListener('click', () => { rightP.classList.remove('open'); leftP.classList.toggle('open'); });
         document.getElementById('btn-mob-data').addEventListener('click', () => { leftP.classList.remove('open'); rightP.classList.toggle('open'); });
 
-        // Resize
         window.addEventListener('resize', () => {
           camera.aspect = container.clientWidth / container.clientHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(container.clientWidth, container.clientHeight);
         });
 
-        // Initial State: Crisp Architectural Full Building View + Pre-load A012_Flat01_LivDin in 2D Reverse-Lookup Inspector!
-        refreshSceneVisibility();
-        goCameraPreset('iso', true);
-        selectItem('A012_Flat01_LivDin', { focus3D: false, openInspector: false });
+        // Initial State
+        refreshScene();
+        goPreset('iso', true);
+        const firstRoom = elements.find(e => e.mesh_id.includes('Flat01_LivDin')) || elements[0];
+        if (firstRoom) selectElement(firstRoom.mesh_id, { focus3D: false, openInspector: false });
 
         function animate(now) {
           requestAnimationFrame(animate);
