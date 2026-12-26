@@ -1,0 +1,1295 @@
+{
+  "metadata": {
+    "project": "BD Sample GBP - Proposed 20-Storey Residential Building over 3-Storey Podium at TKO",
+    "lot": "T.K.O.T.L. 39, SS. 6 S.Q.R.P.",
+    "bd_ref": "2/1234/18",
+    "source_drawing": "ADV033_Appendix_A04.pdf",
+    "source_date": "2023-02-14",
+    "unit": "m",
+    "datum": "Hong Kong Principal Datum (mPD), Mean Street Level (MSL) = +4.950 mPD",
+    "site_area_m2": 2507.73,
+    "site_boundary_m": {
+      "width_ew": 67.211,
+      "depth_ns": 37.314,
+      "msl_mpd": 4.95
+    },
+    "building_height_m": 75.05,
+    "main_roof_mpd": 80.0,
+    "top_roof_ur2f_mpd": 87.35,
+    "total_units": 240,
+    "units_per_floor": 12,
+    "residential_storeys": 20,
+    "disclaimer": "Publicly available BD sample drawing (ADV033_Appendix_A04.pdf) used for educational CPD demonstration only."
+  },
+  "summary": {
+    "total_model_gfa_m2": 14872.93,
+    "official_c041_gfa_m2": 14413.062,
+    "variance_m2": 459.868,
+    "variance_pct": 3.19,
+    "domestic_model_gfa_m2": 10143.4,
+    "domestic_c041_gfa_m2": 10263.453,
+    "domestic_c041_before_lift_exemption_m2": 10299.852,
+    "domestic_lift_exemption_c041_m2": 36.399,
+    "domestic_c041_podium_lobbies_m2": {
+      "GF": 70.943,
+      "1F": 23.055,
+      "2F": 230.874
+    },
+    "nondomestic_model_gfa_m2": 4729.53,
+    "nondomestic_c041_gfa_m2": 4149.609,
+    "tower_4f_22f_19storeys_model_m2": 9636.23,
+    "tower_4f_22f_19storeys_c041_m2": 9476.231,
+    "tower_3f_22f_20storeys_model_m2": 10143.4,
+    "tower_3f_22f_20storeys_c041_m2": 9974.98,
+    "disregarded_nocap_c042_m2": 5408.729,
+    "disregarded_10cap_domestic_c042_m2": 893.844,
+    "disregarded_10cap_domestic_pct": 8.709,
+    "disregarded_10cap_nondomestic_c042_m2": 35.454,
+    "disregarded_10cap_nondomestic_pct": 0.854,
+    "plot_ratio_domestic": 4.093,
+    "plot_ratio_nondomestic": 1.654,
+    "plot_ratio_total": 5.747,
+    "site_coverage_domestic_pct": 27.338,
+    "site_coverage_nondomestic_pct": 73.27,
+    "element_count": 37,
+    "c041_audit_note": "C041 TPO summary prints 14,413.602 m² (0.540 m² transposition typo vs 10,263.453 + 4,149.609 = 14,413.062 m²). Human-in-the-Loop QS verification reconciles raw 3D extrusions against PNAP APP-151/APP-89 exemptions."
+  },
+  "bd_colour_legend": [
+    {
+      "category": "Accountable Domestic GFA",
+      "rgb": [
+        255,
+        164,
+        25
+      ],
+      "hex": "#FFA419",
+      "source": "A001"
+    },
+    {
+      "category": "Accountable Non-Domestic GFA",
+      "rgb": [
+        227,
+        100,
+        102
+      ],
+      "hex": "#E36466",
+      "source": "A001"
+    },
+    {
+      "category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "rgb": [
+        222,
+        184,
+        135
+      ],
+      "hex": "#DEB887",
+      "source": "A001"
+    },
+    {
+      "category": "Disregarded GFA (Subject to 10% Cap)",
+      "rgb": [
+        30,
+        144,
+        255
+      ],
+      "hex": "#1E90FF",
+      "source": "A001"
+    },
+    {
+      "category": "Non-GFA Architectural Envelope",
+      "rgb": [
+        156,
+        186,
+        204
+      ],
+      "hex": "#9CBACC",
+      "source": "A031 / A032"
+    }
+  ],
+  "elements": [
+    {
+      "id": "B2_Carpark",
+      "name": "B2/F Basement Carpark & Plant",
+      "level": "B2/F",
+      "collection": "01_Basement",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": -3.9,
+        "top": -0.3
+      },
+      "dimensions_m": {
+        "width": 56.88,
+        "depth": 36.0,
+        "height": 3.6
+      },
+      "model_area_m2": 2010.385,
+      "model_volume_m3": 7237.386,
+      "official_c041_area_m2": 1900.881,
+      "source_sheet": "A003 / A031 / A032 / C042",
+      "qa_note": "Disregarded under B(P)R Reg 23(3)(b) Item 1: Carpark & L&U = 1,900.881 m² (+ Essential Plant Item 2.2 = 146.914 m²; total B2/F = 2,047.795 m²).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "B1_Carpark",
+      "name": "B1/F Basement Carpark & EV Charging",
+      "level": "B1/F",
+      "collection": "01_Basement",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": -0.3,
+        "top": 4.4
+      },
+      "dimensions_m": {
+        "width": 36.0,
+        "depth": 33.04,
+        "height": 4.7
+      },
+      "model_area_m2": 1152.145,
+      "model_volume_m3": 5415.081,
+      "official_c041_area_m2": 959.533,
+      "source_sheet": "A004 / A031 / A032 / C042",
+      "qa_note": "QA/QC Split: B1/F shares one basement slab between Disregarded Carpark (959.533 m², Item 1) + Plant/Ducts/Stairs (212.869 m²) and Accountable B1/F Retail (875.406 m²).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "B1_Retail_NonDomestic",
+      "name": "B1/F Retail (Accountable Non-Domestic)",
+      "level": "B1/F",
+      "collection": "01_Basement",
+      "gfa_category": "Accountable Non-Domestic GFA",
+      "bd_rgb": [
+        227,
+        100,
+        102
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": -0.3,
+        "top": 4.4
+      },
+      "dimensions_m": {
+        "width": 36.0,
+        "depth": 24.34,
+        "height": 4.7
+      },
+      "model_area_m2": 876.24,
+      "model_volume_m3": 4118.328,
+      "official_c041_area_m2": 875.406,
+      "source_sheet": "A004 / A031 / A032 / C041",
+      "qa_note": "Accountable Non-Domestic Retail at B1/F (C041: 875.406 m²; UFS 565.752 m²). Separated from B1/F Disregarded Carpark zone.",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Facade_Podium_Envelope",
+      "name": "Podium Exterior Curtain Wall & Parapet Envelope",
+      "level": "G/F–2/F",
+      "collection": "02_Podium",
+      "gfa_category": "Non-GFA Architectural Envelope",
+      "bd_rgb": [
+        156,
+        186,
+        204
+      ],
+      "is_exterior_wall": true,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 4.4,
+        "top": 17.9
+      },
+      "dimensions_m": {
+        "width": 51.6,
+        "depth": 36.56,
+        "height": 13.5
+      },
+      "model_area_m2": 103.673,
+      "model_volume_m3": 514.438,
+      "official_c041_area_m2": null,
+      "source_sheet": "A031 / A032",
+      "qa_note": "Perimeter curtain wall and 2/F landscape garden parapet shell (toggleable Solid / Ghost 22% / Hide without affecting GFA floor plates).",
+      "mesh_stats": {
+        "vertices": 48,
+        "faces": 72
+      }
+    },
+    {
+      "id": "Podium_GF_NonDomestic",
+      "name": "G/F Podium Retail & Arcade",
+      "level": "G/F",
+      "collection": "02_Podium",
+      "gfa_category": "Accountable Non-Domestic GFA",
+      "bd_rgb": [
+        227,
+        100,
+        102
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 4.4,
+        "top": 9.4
+      },
+      "dimensions_m": {
+        "width": 51.04,
+        "depth": 36.0,
+        "height": 5.0
+      },
+      "model_area_m2": 1800.145,
+      "model_volume_m3": 9000.723,
+      "official_c041_area_m2": 1415.101,
+      "source_sheet": "A005 / A031 / A032 / C041 / C042",
+      "qa_note": "QA/QC Discrepancy (+387 m²): Raw G/F podium slab (~1,802 m², matching 1,837.4 m² Non-Domestic site coverage) includes G/F Domestic Lobby (70.943 m²), Disregarded L&U/Ramp (179.920 m²), Essential Plant & Covered Landscape (192.719 m²) deducted from Retail GFA (1,415.101 m²).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Podium_1F_NonDomestic",
+      "name": "1/F Podium Retail & Arcade",
+      "level": "1/F",
+      "collection": "02_Podium",
+      "gfa_category": "Accountable Non-Domestic GFA",
+      "bd_rgb": [
+        227,
+        100,
+        102
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 9.4,
+        "top": 13.85
+      },
+      "dimensions_m": {
+        "width": 51.04,
+        "depth": 36.0,
+        "height": 4.45
+      },
+      "model_area_m2": 1800.145,
+      "model_volume_m3": 8010.646,
+      "official_c041_area_m2": 1693.067,
+      "source_sheet": "A006 / A031 / A032 / C041 / C042",
+      "qa_note": "QA/QC Discrepancy (+109 m²): Raw 1/F podium slab (~1,802 m²) includes Essential Plant (89.850 m², Item 2.2), 1/F RRF (31.431 m²), and Domestic Lobby/Stair (23.055 m²) beyond Accountable Retail GFA (1,693.067 m²).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Podium_2F_NonDomestic",
+      "name": "2/F RRF Excess (>5% Cap Accountable Non-Domestic)",
+      "level": "2/F",
+      "collection": "02_Podium",
+      "gfa_category": "Accountable Non-Domestic GFA",
+      "bd_rgb": [
+        227,
+        100,
+        102
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 13.85,
+        "top": 17.9
+      },
+      "dimensions_m": {
+        "width": 23.0,
+        "depth": 11.0,
+        "height": 4.05
+      },
+      "model_area_m2": 253.0,
+      "model_volume_m3": 1024.65,
+      "official_c041_area_m2": 166.035,
+      "source_sheet": "A007 / A031 / C041",
+      "qa_note": "QA/QC Spillover: Excess RRF above the 5% Domestic GFA cap (679.208 - 513.173 = 166.035 m²) charged as Accountable Non-Domestic GFA. Model block also reflects adjacent 2/F circulation/plant zones (C041 2/F Domestic = 230.874 m²; Non-mandatory A/C plant Item 2.3 = 35.454 m²).",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Podium_2F_RRF_Concession",
+      "name": "2/F Clubhouse / RRF (5% Exempted Concession)",
+      "level": "2/F",
+      "collection": "02_Podium",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 13.85,
+        "top": 17.9
+      },
+      "dimensions_m": {
+        "width": 25.5,
+        "depth": 23.0,
+        "height": 4.05
+      },
+      "model_area_m2": 549.205,
+      "model_volume_m3": 2224.279,
+      "official_c041_area_m2": 513.173,
+      "source_sheet": "A007 / A031 / C041 / C042",
+      "qa_note": "QA/QC 5% RRF Cap (Item 15): Total RRF built = 679.208 m² (1/F 31.431 + 2/F 647.777 m²). Only 5% of Actual Domestic GFA (10,263.453 × 5% = 513.173 m²) is exempted under PNAP APP-151; excess 166.035 m² becomes Accountable Non-Domestic GFA. Adjacent 2/F OCO = 19.972 m² (Item 14).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Podium_3F_Transfer",
+      "name": "T.P. Structural RC Transfer Plate (2.1m thick)",
+      "level": "T.P.",
+      "collection": "02_Podium",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 17.9,
+        "top": 20.0
+      },
+      "dimensions_m": {
+        "width": 43.6,
+        "depth": 14.4,
+        "height": 2.1
+      },
+      "model_area_m2": 590.545,
+      "model_volume_m3": 1240.144,
+      "official_c041_area_m2": 0.0,
+      "source_sheet": "A031 / A032 / A033 / C041",
+      "qa_note": "QA/QC Level Check: 2.100 m thick RC Transfer Plate (+17.90 to +20.00 mPD) is a non-habitable structural zone (0 m² GFA). 3/F sits directly above at +20.00 mPD as the 1st of 20 residential storeys.",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Facade_Tower_Envelope",
+      "name": "Tower Exterior Curtain Wall, Balconies & UPs (10% Cap)",
+      "level": "3/F–22/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        144,
+        214,
+        236
+      ],
+      "is_exterior_wall": true,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 20.0,
+        "top": 80.0
+      },
+      "dimensions_m": {
+        "width": 44.64,
+        "depth": 16.34,
+        "height": 60.0
+      },
+      "model_area_m2": 622.164,
+      "model_volume_m3": 2026.198,
+      "official_c041_area_m2": 323.76,
+      "source_sheet": "A012 / A033 / C042",
+      "qa_note": "Exterior perimeter envelope + 12 Balconies (1.379 × 1.450 m) & 4 Utility Platforms (1.000 × 1.500 m) per floor. C042 10%-Cap Concessions: Balconies Item 5 (240.000 m²) + UP Item 12 (60.000 m²) + NSPF Wall Item 11 (23.760 m²) = 323.760 m² (plus Minor Projections Item 28 = 279.129 m² No-Cap).",
+      "mesh_stats": {
+        "vertices": 2576,
+        "faces": 2584
+      }
+    },
+    {
+      "id": "Tower_03F_Domestic",
+      "name": "3/F First Residential Floor (on T.P.)",
+      "level": "3/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 20.0,
+        "top": 23.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A011 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_04F_Domestic",
+      "name": "4/F Typical Domestic Floor",
+      "level": "4/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_05F_Domestic",
+      "name": "5/F Typical Domestic Floor",
+      "level": "5/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 26.0,
+        "top": 29.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_06F_Domestic",
+      "name": "6/F Typical Domestic Floor",
+      "level": "6/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 29.0,
+        "top": 32.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_07F_Domestic",
+      "name": "7/F Typical Domestic Floor",
+      "level": "7/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 32.0,
+        "top": 35.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_08F_Domestic",
+      "name": "8/F Typical Domestic Floor",
+      "level": "8/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 35.0,
+        "top": 38.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_09F_Domestic",
+      "name": "9/F Typical Domestic Floor",
+      "level": "9/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 38.0,
+        "top": 41.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_10F_Domestic",
+      "name": "10/F Typical Domestic Floor",
+      "level": "10/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 41.0,
+        "top": 44.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_11F_Domestic",
+      "name": "11/F Typical Domestic Floor",
+      "level": "11/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 44.0,
+        "top": 47.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_12F_Domestic",
+      "name": "12/F Typical Domestic Floor",
+      "level": "12/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 47.0,
+        "top": 50.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_13F_Domestic",
+      "name": "13/F Typical Domestic Floor",
+      "level": "13/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 50.0,
+        "top": 53.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_14F_Domestic",
+      "name": "14/F Typical Domestic Floor",
+      "level": "14/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 53.0,
+        "top": 56.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_15F_Domestic",
+      "name": "15/F Typical Domestic Floor",
+      "level": "15/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 56.0,
+        "top": 59.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_16F_Domestic",
+      "name": "16/F Typical Domestic Floor",
+      "level": "16/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 59.0,
+        "top": 62.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_17F_Domestic",
+      "name": "17/F Typical Domestic Floor",
+      "level": "17/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 62.0,
+        "top": 65.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_18F_Domestic",
+      "name": "18/F Typical Domestic Floor",
+      "level": "18/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 65.0,
+        "top": 68.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_19F_Domestic",
+      "name": "19/F Typical Domestic Floor",
+      "level": "19/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 68.0,
+        "top": 71.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_20F_Domestic",
+      "name": "20/F Typical Domestic Floor",
+      "level": "20/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 71.0,
+        "top": 74.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_21F_Domestic",
+      "name": "21/F Typical Domestic Floor",
+      "level": "21/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 74.0,
+        "top": 77.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Tower_22F_Domestic",
+      "name": "22/F Typical Domestic Floor",
+      "level": "22/F",
+      "collection": "03_Tower_Typical",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": true,
+      "elevation_mpd": {
+        "bottom": 77.0,
+        "top": 80.0
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 3.0
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 1521.511,
+      "official_c041_area_m2": 498.749,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "QA/QC Variance (+9.9 m²/F, +2.0%): Raw 3D floor plate (42.125 × 12.925 m minus core shafts) retains internal pipe ducts (4.22 m²/F, Item 21), essential E&M/RSMRC (5.92 m²/F, Items 2.1–2.2) & NSPF walls (1.19 m²/F, Item 11) deducted in C041 (498.749 m²/F × 20 storeys = 9,974.980 m²; 12 flats/floor).",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "Core_Lift_Shaft",
+      "name": "Central Lift Shafts (L1 Fireman/Accessible, L2, L3)",
+      "level": "B2/F–UR1/F",
+      "collection": "04_Core",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": -5.7,
+        "top": 83.5
+      },
+      "dimensions_m": {
+        "width": 4.45,
+        "depth": 3.04,
+        "height": 89.2
+      },
+      "model_area_m2": 13.528,
+      "model_volume_m3": 1206.698,
+      "official_c041_area_m2": 36.399,
+      "source_sheet": "A012 / A031 / A033 / C041 / C042",
+      "qa_note": "QA/QC PNAP APP-89 Lift Concession (Item 18): Shaft footprint 13.53 m²/F (C041: 13.545 m² × 21 storeys + L1 4.725 m² × 2 = 293.895 m² = 2.85% of Domestic GFA). Up to 2.5% (257.496 m²) is accountable; ONLY the excess 36.399 m² is exempted from Domestic GFA.",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Core_Staircase_1",
+      "name": "Exit Staircase ST-01 (B2/F–UR1/F)",
+      "level": "B2/F–UR1/F",
+      "collection": "04_Core",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": -3.9,
+        "top": 83.5
+      },
+      "dimensions_m": {
+        "width": 2.825,
+        "depth": 2.7,
+        "height": 87.4
+      },
+      "model_area_m2": 7.627,
+      "model_volume_m3": 666.643,
+      "official_c041_area_m2": 39.41,
+      "source_sheet": "A012 / A033 / C042",
+      "qa_note": "Exit Staircase ST-01 (width 1,050 mm min per C042). Domestic-level stair area is counted inside Accountable Domestic GFA; portions solely serving disregarded basement/roof floors fall under C042 Item 34 (78.819 m² combined for ST-01 & ST-02).",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Core_Staircase_2",
+      "name": "Exit Staircase ST-02 (B2/F–UR2/F Top Roof)",
+      "level": "B2/F–UR2/F",
+      "collection": "04_Core",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": -3.9,
+        "top": 87.35
+      },
+      "dimensions_m": {
+        "width": 2.825,
+        "depth": 2.7,
+        "height": 91.25
+      },
+      "model_area_m2": 7.627,
+      "model_volume_m3": 696.009,
+      "official_c041_area_m2": 39.409,
+      "source_sheet": "A012 / A033 / C042",
+      "qa_note": "Exit Staircase ST-02 rising to UR2/F Top Roof (+87.350 mPD per A033 Section 3-3). Portions solely serving disregarded floors fall under C042 Item 34 (78.819 m² combined).",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Core_Refuse_Room",
+      "name": "Refuse Storage & Material Recovery Core (RS&MRC)",
+      "level": "G/F–R/F",
+      "collection": "04_Core",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 4.4,
+        "top": 80.0
+      },
+      "dimensions_m": {
+        "width": 2.65,
+        "depth": 2.25,
+        "height": 75.6
+      },
+      "model_area_m2": 5.963,
+      "model_volume_m3": 450.765,
+      "official_c041_area_m2": 35.835,
+      "source_sheet": "A012 / A033 / C041 / C042",
+      "qa_note": "Mandatory feature under B(P)R Item 2.1: Actual RS&MRC chamber = 35.835 m² (> 20.814 m² minimum required: Domestic 17.299 + Non-Domestic 3.515 m² per C041).",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    },
+    {
+      "id": "Main_Roof",
+      "name": "Main Roof Slab & 1.5m RC Parapet (+80.00 mPD)",
+      "level": "R/F",
+      "collection": "05_Roof",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 80.0,
+        "top": 81.5
+      },
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 1.5
+      },
+      "model_area_m2": 507.17,
+      "model_volume_m3": 215.079,
+      "official_c041_area_m2": 108.492,
+      "source_sheet": "A013 / A033 / C041 / C042",
+      "qa_note": "Main Roof Level = +80.000 mPD -> Building Height = 80.00 - 4.95 MSL = 75.05 m (C041). C042 RF Mandatory Plant Room (Item 2.1) = 108.492 m².",
+      "mesh_stats": {
+        "vertices": 48,
+        "faces": 72
+      }
+    },
+    {
+      "id": "UR1F_Plant",
+      "name": "UR1/F Plant Floor (Lift Machine Room & EGR)",
+      "level": "UR1/F",
+      "collection": "05_Roof",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 80.0,
+        "top": 83.5
+      },
+      "dimensions_m": {
+        "width": 14.4,
+        "depth": 10.0,
+        "height": 3.5
+      },
+      "model_area_m2": 106.705,
+      "model_volume_m3": 373.467,
+      "official_c041_area_m2": 46.656,
+      "source_sheet": "A014 / A033 / C042",
+      "qa_note": "Upper Roof 1 Plant (+80.00 to +83.50 mPD, H = 3.500 m): Lift Machine Room (LMR) & EGR. C042 UR1F Mandatory Plant Room (Item 2.1) = 46.656 m².",
+      "mesh_stats": {
+        "vertices": 32,
+        "faces": 48
+      }
+    },
+    {
+      "id": "UR2F_Top",
+      "name": "UR2/F Top Roof Water Tank & Stairhead (SML)",
+      "level": "UR2/F",
+      "collection": "05_Roof",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "is_exterior_wall": false,
+      "counts_toward_gfa": false,
+      "elevation_mpd": {
+        "bottom": 83.5,
+        "top": 87.35
+      },
+      "dimensions_m": {
+        "width": 7.6,
+        "depth": 6.2,
+        "height": 3.85
+      },
+      "model_area_m2": 47.12,
+      "model_volume_m3": 181.412,
+      "official_c041_area_m2": 0.0,
+      "source_sheet": "A015 / A033",
+      "qa_note": "Upper Roof 2 Top Roof (+83.50 to +87.35 mPD, H = 3.850 m): SML & Water Tank enclosure (non-accountable GFA).",
+      "mesh_stats": {
+        "vertices": 8,
+        "faces": 8
+      }
+    }
+  ]
+}

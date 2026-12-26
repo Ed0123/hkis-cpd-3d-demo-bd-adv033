@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HKIS QSD CPD Demo — BD ADV033 3D GFA Explorer &amp; AI QS Assistant</title>
+  <style>
+    :root {
+      --bg-deep: #0b1220;
+      --bg-panel: rgba(15, 23, 42, 0.90);
+      --bg-card: rgba(30, 41, 59, 0.78);
+      --bg-card-hover: rgba(51, 65, 85, 0.85);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --ok: #34d399;
+      --danger: #f87171;
+      --header-h: 58px;
+      --footer-h: 34px;
+      --left-w: 288px;
+      --right-w: 440px;
+      --radius: 10px;
+      --font-sans: "Inter", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0b1220 75%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    #app-header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 12px; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; font-weight: 800; font-size: 11px; letter-spacing: 0.04em;
+      padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-weight: 700; font-size: 13.5px; color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px; color: var(--text-secondary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .kpi-strip {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .kpi-pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px;
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
+    .kpi-label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .kpi-val.warn { color: var(--warn); }
+    .kpi-val.accent { color: var(--accent); }
+
+    .mobile-toggles { display: none; gap: 6px; flex-shrink: 0; }
+    .btn-icon {
+      background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-icon:hover, .btn-icon.active { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+
+    /* Viewport */
+    #viewport {
+      position: fixed;
+      top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0;
+      z-index: 1;
+    }
+    #viewport canvas { display: block; width: 100%; height: 100%; outline: none; }
+
+    /* Loading Overlay */
+    #loader-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(11, 18, 32, 0.94);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.35s ease;
+    }
+    #loader-overlay.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Floating Camera Bar */
+    #cam-bar {
+      position: fixed; left: calc(var(--left-w) + 14px); bottom: calc(var(--footer-h) + 12px);
+      z-index: 20; display: flex; gap: 6px; flex-wrap: wrap;
+      transition: left 0.25s ease;
+    }
+    .cam-btn {
+      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(8px);
+      color: var(--text-primary); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .cam-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Hover Tooltip */
+    #hover-tip {
+      position: fixed; pointer-events: none; z-index: 35;
+      background: rgba(11, 18, 32, 0.94); border: 1px solid var(--accent);
+      border-radius: 7px; padding: 6px 10px; font-size: 11.5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: none; max-width: 260px;
+    }
+    #hover-tip .ht-id { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+    #hover-tip .ht-meta { color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Side Panels */
+    .side-panel {
+      position: fixed; top: calc(var(--header-h) + 10px); bottom: calc(var(--footer-h) + 10px);
+      background: var(--bg-panel); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-direction: column; overflow: hidden;
+      z-index: 25; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease;
+    }
+    #left-panel { left: 10px; width: var(--left-w); }
+    #right-panel { right: 10px; width: var(--right-w); }
+
+    .panel-head {
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.65); flex-shrink: 0;
+    }
+    .panel-title { font-weight: 700; font-size: 12.5px; letter-spacing: 0.02em; }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-scroll::-webkit-scrollbar { width: 6px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 3px; }
+
+    .ctrl-section {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px;
+    }
+    .ctrl-label {
+      font-size: 11px; font-weight: 700; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ctrl-val { font-family: var(--font-mono); color: var(--accent); font-size: 11.5px; text-transform: none; }
+
+    /* Segmented Control (Solid / Ghost / Hide) */
+    .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .seg-btn {
+      background: rgba(15, 23, 42, 0.7); color: var(--text-secondary);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 4px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .seg-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+
+    /* Sliders */
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px;
+    }
+    .slider-sub {
+      display: flex; justify-content: space-between; font-size: 10.5px;
+      color: var(--text-muted); margin-top: 4px; font-variant-numeric: tabular-nums;
+    }
+
+    /* Layer & GFA Checkboxes */
+    .toggle-list { display: flex; flex-direction: column; gap: 5px; }
+    .toggle-row {
+      display: flex; align-items: center; gap: 8px; padding: 4px 6px;
+      border-radius: 6px; cursor: pointer; user-select: none;
+      transition: background 0.12s;
+    }
+    .toggle-row:hover { background: rgba(148, 163, 184, 0.10); }
+    .toggle-row input { accent-color: var(--accent); cursor: pointer; }
+    .swatch {
+      width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .toggle-name { flex: 1; font-size: 11.5px; color: var(--text-primary); line-height: 1.25; }
+    .toggle-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+
+    /* Right Panel Tabs */
+    .tab-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72); flex-shrink: 0;
+    }
+    .tab-btn {
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid transparent; border-radius: 7px;
+      padding: 7px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+    .tab-pane.active { display: flex; }
+
+    /* Inspector Card */
+    #inspector-card {
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55); flex-shrink: 0;
+    }
+    .insp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .insp-id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); }
+    .insp-name { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+    .insp-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600;
+      padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7); white-space: nowrap;
+    }
+    .insp-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .insp-stat {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 7px;
+    }
+    .insp-stat-k { font-size: 10px; color: var(--text-secondary); }
+    .insp-stat-v { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .insp-qa {
+      margin-top: 8px; padding: 7px 9px; border-radius: 6px;
+      background: var(--warn-soft); border-left: 3px solid var(--warn);
+      font-size: 11.2px; line-height: 1.42; color: #fef3c7;
+    }
+    .insp-qa strong { color: #fde68a; }
+
+    /* Breakdown Table Toolbar & Table */
+    .table-tools {
+      padding: 8px 10px; display: flex; gap: 6px; align-items: center;
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .search-input {
+      flex: 1; background: rgba(15, 23, 42, 0.85); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 9px; font-size: 12px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .chip-filter {
+      background: var(--bg-card); color: var(--text-secondary);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .chip-filter.active { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+
+    .table-wrap { flex: 1; overflow: auto; }
+    .table-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+    .table-wrap::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 3px; }
+    table.q-table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
+    table.q-table thead th {
+      position: sticky; top: 0; z-index: 2;
+      background: #0f172a; color: var(--text-secondary);
+      text-align: left; padding: 7px 7px; font-size: 10.3px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+    }
+    table.q-table thead th.num, table.q-table tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.q-table tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer; transition: background 0.1s;
+    }
+    table.q-table tbody tr:hover { background: rgba(56, 189, 248, 0.10); }
+    table.q-table tbody tr.selected {
+      background: rgba(56, 189, 248, 0.22);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    table.q-table tbody td { padding: 6px 7px; vertical-align: top; }
+    .cell-id { font-family: var(--font-mono); font-size: 10.8px; font-weight: 700; color: var(--text-primary); }
+    .cell-lvl { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+    .cat-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+    .qa-flag {
+      display: inline-block; font-size: 9.8px; font-weight: 700;
+      color: var(--warn); background: var(--warn-soft);
+      padding: 1px 5px; border-radius: 4px; margin-top: 2px;
+    }
+    .table-summary-bar {
+      padding: 8px 10px; border-top: 1px solid var(--border-strong);
+      background: rgba(11, 18, 32, 0.92); font-size: 11px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+
+    /* Chatbot Pane */
+    .chat-header-info {
+      padding: 8px 12px; border-bottom: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.45); font-size: 11px; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
+    }
+    .mode-pill {
+      font-size: 10px; font-weight: 700; color: var(--ok);
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+    }
+    .quick-chips {
+      padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 5px;
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .q-chip {
+      background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
+      border: 1px solid var(--border-strong); border-radius: 99px;
+      padding: 4px 9px; font-size: 11px; cursor: pointer; text-align: left;
+      transition: all 0.14s;
+    }
+    .q-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+
+    #chat-messages {
+      flex: 1; overflow-y: auto; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    #chat-messages::-webkit-scrollbar { width: 6px; }
+    #chat-messages::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 3px; }
+    .msg {
+      max-width: 94%; padding: 9px 11px; border-radius: 10px;
+      line-height: 1.48; font-size: 12px; word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end; background: #0284c7; color: #fff;
+      border-bottom-right-radius: 3px;
+    }
+    .msg.bot {
+      align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-primary); border-bottom-left-radius: 3px;
+    }
+    .msg.bot.refusal {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(127, 29, 29, 0.22);
+    }
+    .msg-body ul { margin: 5px 0 4px 16px; }
+    .msg-body li { margin-bottom: 3px; }
+    .msg-body strong { color: #f8fafc; }
+    .cite-wrap {
+      margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    }
+    .cite-label { font-size: 10px; color: var(--text-muted); margin-right: 2px; font-weight: 700; }
+    .cite-pill {
+      font-family: var(--font-mono); font-size: 10px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 4px;
+      padding: 2px 6px; cursor: pointer;
+    }
+    .cite-pill:hover { background: var(--accent); color: #082f49; }
+
+    .chat-form {
+      padding: 8px 10px; border-top: 1px solid var(--border);
+      display: flex; gap: 6px; background: rgba(15, 23, 42, 0.85); flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1; background: rgba(30, 41, 59, 0.9); color: var(--text-primary);
+      border: 1px solid var(--border-strong); border-radius: 7px;
+      padding: 8px 10px; font-size: 12.5px; outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-send {
+      background: var(--accent); color: #082f49; font-weight: 800;
+      border: none; border-radius: 7px; padding: 0 14px; font-size: 12px; cursor: pointer;
+    }
+    .chat-send:hover { filter: brightness(1.1); }
+
+    /* Footer Disclaimer */
+    #app-footer {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-h);
+      background: rgba(11, 18, 32, 0.96); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; font-size: 11px; color: var(--text-secondary); z-index: 40;
+      gap: 10px;
+    }
+    #disclaimer-text {
+      color: #fde68a; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 1100px) {
+      .kpi-strip { display: none; }
+      :root { --left-w: 264px; --right-w: 380px; }
+    }
+    @media (max-width: 860px) {
+      .mobile-toggles { display: flex; }
+      #left-panel {
+        width: min(88vw, 310px);
+        transform: translateX(calc(-100% - 20px));
+      }
+      #left-panel.open { transform: translateX(0); }
+      #right-panel {
+        width: min(94vw, 420px);
+        transform: translateX(calc(100% + 20px));
+      }
+      #right-panel.open { transform: translateX(0); }
+      #cam-bar { left: 10px; }
+      #app-footer { font-size: 10px; }
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="loader-overlay">
+    <div class="spinner"></div>
+    <div id="loader-status" style="font-size:13px;color:#cbd5e1;font-weight:600;">Loading BD ADV033 3D Model &amp; Quantities...</div>
+  </div>
+
+  <!-- Top Header -->
+  <header id="app-header">
+    <div class="brand">
+      <span class="brand-badge">HKIS QSD CPD</span>
+      <div class="brand-text">
+        <div class="brand-title" id="hdr-project">Loading project...</div>
+        <div class="brand-sub" id="hdr-sub">Daily AI for Quantity Surveyors: Tools, RAG &amp; Agents · Single Source of Truth 3D Viewer</div>
+      </div>
+    </div>
+
+    <div class="kpi-strip" id="kpi-strip"></div>
+
+    <div class="mobile-toggles">
+      <button class="btn-icon" id="btn-mob-ctrl">Controls</button>
+      <button class="btn-icon" id="btn-mob-data">Data &amp; AI</button>
+    </div>
+  </header>
+
+  <!-- 3D Canvas Container -->
+  <div id="viewport"></div>
+  <div id="hover-tip"></div>
+
+  <!-- Quick Camera Controls -->
+  <div id="cam-bar">
+    <button class="cam-btn" data-cam="iso">3D Iso</button>
+    <button class="cam-btn" data-cam="front">Elevation</button>
+    <button class="cam-btn" data-cam="top">Top Plan</button>
+    <button class="cam-btn" data-cam="core">Inspect Core</button>
+    <button class="cam-btn" data-cam="reset">Reset</button>
+  </div>
+
+  <!-- Left Panel: 3D Controls -->
+  <aside class="side-panel" id="left-panel">
+    <div class="panel-head">
+      <span class="panel-title">3D Controls &amp; BD Layers</span>
+      <button class="btn-icon" id="btn-reset-layers" style="padding:3px 7px;font-size:10.5px;">Reset</button>
+    </div>
+    <div class="panel-scroll">
+      <!-- Exterior Wall Ghosting -->
+      <div class="ctrl-section">
+        <div class="ctrl-label">
+          <span>Exterior Envelope Walls</span>
+          <span class="ctrl-val" id="wall-mode-val">Ghost 22%</span>
+        </div>
+        <div class="seg-group" id="wall-seg">
+          <button class="seg-btn" data-wall="solid">Solid</button>
+          <button class="seg-btn active" data-wall="ghost">Ghost 22%</button>
+          <button class="seg-btn" data-wall="hide">Hide</button>
+        </div>
+        <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px;">
+          Isolated via <code>material.clone()</code> — floors &amp; core opacity remain unaffected.
+        </div>
+      </div>
+
+      <!-- Horizontal Cut Slider -->
+      <div class="ctrl-section">
+        <div class="ctrl-label">
+          <span>Horizontal Cut Plane</span>
+          <span class="ctrl-val" id="cut-val">OFF</span>
+        </div>
+        <input type="range" id="cut-slider" step="0.5" />
+        <div class="slider-sub">
+          <span id="cut-min-lbl">B2/F</span>
+          <span id="cut-level-lbl">Full Height</span>
+          <span id="cut-max-lbl">Top Roof</span>
+        </div>
+      </div>
+
+      <!-- Exploded Floor View Slider -->
+      <div class="ctrl-section">
+        <div class="ctrl-label">
+          <span>Exploded Floor View</span>
+          <span class="ctrl-val" id="explode-val">0.0×</span>
+        </div>
+        <input type="range" id="explode-slider" min="0" max="2.4" step="0.1" value="0" />
+        <div class="slider-sub">
+          <span>Assembled</span>
+          <span>Separates Floors</span>
+          <span>2.4×</span>
+        </div>
+      </div>
+
+      <!-- Collection Toggles -->
+      <div class="ctrl-section">
+        <div class="ctrl-label">
+          <span>Building Collections</span>
+          <span class="ctrl-val" id="col-count-val"></span>
+        </div>
+        <div class="toggle-list" id="collection-toggles"></div>
+      </div>
+
+      <!-- BD A001 GFA Category Legend / Filter -->
+      <div class="ctrl-section">
+        <div class="ctrl-label">
+          <span>BD A001 GFA Colour Legend</span>
+        </div>
+        <div class="toggle-list" id="gfa-toggles"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Panel: Breakdown Table + AI Chatbot -->
+  <aside class="side-panel" id="right-panel">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="breakdown">GFA Breakdown &amp; QA</button>
+      <button class="tab-btn" data-tab="chat">AI QS Chatbot (RAG)</button>
+    </div>
+
+    <!-- TAB 1: Breakdown & Inspector -->
+    <section class="tab-pane active" id="tab-breakdown">
+      <div id="inspector-card">
+        <div style="font-size:11.5px;color:var(--text-secondary);">
+          Click any 3D building element or table row below to inspect geometry, BD C041 reconciliation &amp; QA notes.
+        </div>
+      </div>
+
+      <div class="table-tools">
+        <input type="text" class="search-input" id="table-search" placeholder="Filter by ID, level, GFA category or sheet..." />
+        <button class="chip-filter" id="btn-qa-only" title="Show elements with QA/QC variance notes">QA Notes</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="q-table">
+          <thead>
+            <tr>
+              <th>ID / Level</th>
+              <th>GFA Category</th>
+              <th>W×D×H (m)</th>
+              <th class="num">Model (m²)</th>
+              <th class="num">BD C041 (m²)</th>
+              <th>Source / QA</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-summary-bar" id="table-summary-bar"></div>
+    </section>
+
+    <!-- TAB 2: AI QS Chatbot -->
+    <section class="tab-pane" id="tab-chat">
+      <div class="chat-header-info">
+        <span>Read-only · Cite-or-Abstain strictly from <code>quantities.json</code></span>
+        <span class="mode-pill" id="chat-mode-pill">Zero-API Static RAG</span>
+      </div>
+
+      <div class="quick-chips" id="quick-chips"></div>
+
+      <div id="chat-messages"></div>
+
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask about GFA, C041 variance, levels, core... (中/EN)" />
+        <button type="submit" class="chat-send">Ask</button>
+      </form>
+    </section>
+  </aside>
+
+  <!-- Persistent Disclaimer Footer -->
+  <footer id="app-footer">
+    <span id="disclaimer-text">Publicly available BD sample drawing (ADV033_Appendix_A04.pdf) used for educational CPD demonstration only.</span>
+    <span id="footer-meta" style="white-space:nowrap;color:var(--text-muted);"></span>
+  </footer>
+
+  <!-- Optional inline payloads injected ONLY when building standalone_backup.html -->
+  <!-- __STANDALONE_PAYLOAD__ -->
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // =========================================================================
+    // 1. DATA & MODEL LOADER (Supports live fetch OR Base64 standalone backup)
+    // =========================================================================
+    async function loadProjectData() {
+      const embeddedJson = document.getElementById('embedded-quantities');
+      if (embeddedJson && embeddedJson.textContent.trim()) {
+        return JSON.parse(embeddedJson.textContent);
+      }
+      const res = await fetch('./quantities.json');
+      if (!res.ok) throw new Error(`Failed to fetch quantities.json (${res.status})`);
+      return res.json();
+    }
+
+    async function loadGLBModel(loader) {
+      const embeddedGlb = document.getElementById('embedded-glb');
+      if (embeddedGlb && embeddedGlb.textContent.trim()) {
+        const b64 = embeddedGlb.textContent.replace(/\s+/g, '');
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        return new Promise((resolve, reject) => loader.parse(bytes.buffer, '', resolve, reject));
+      }
+      return new Promise((resolve, reject) => loader.load('./model.glb', resolve, undefined, reject));
+    }
+
+    // =========================================================================
+    // 2. STATIC ZERO-API CLIENT-SIDE RAG QUERY ENGINE + PLUGGABLE LLM ADAPTER
+    // =========================================================================
+    const fmt = (n, dec = 2) => (n === null || n === undefined || Number.isNaN(n))
+      ? '—'
+      : Number(n).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+    class StaticQuantitiesEngine {
+      constructor(data) {
+        this.data = data;
+        this.elements = data.elements || [];
+        this.summary = data.summary || {};
+        this.meta = data.metadata || {};
+        this.byId = new Map(this.elements.map(e => [e.id, e]));
+      }
+
+      answer(rawQuery) {
+        const q = (rawQuery || '').trim();
+        const ql = q.toLowerCase();
+        if (!q) return null;
+
+        // 1) Direct element ID or specific floor match (e.g., "Tower_12F_Domestic", "12/F", "12F", "B2/F", "B1", "UR1F", "Main_Roof")
+        const directId = this.elements.find(e => ql.includes(e.id.toLowerCase()));
+        if (directId) return this.formatSingleElement(directId);
+
+        // Floor number query like "12/F", "12f", "3/F", "22樓" (exclude range queries like "4/F-22/F")
+        const isRange = /(\d+\s*\/?\s*f|樓).{0,5}([-–~至到to]).{0,5}(\d+\s*\/?\s*f|樓)/i.test(q);
+        const floorMatch = !isRange && q.match(/(?:^|[\s,(（])(b2|b1|g|ur1|ur2|r|t\.?p\.?|\d{1,2})\s*(?:\/?\s*f|樓)(?:$|[\s,?)）？。])/i);
+        if (floorMatch && !/(non-?domestic|非住宅|variance|差異|對比|rrf|會所|clubhouse|core|核心|lift|升降機)/i.test(q)) {
+          const token = floorMatch[1].toUpperCase().replace('.', '');
+          let norm = token;
+          if (token === 'TP') norm = 'T.P.';
+          else if (/^\d+$/.test(token)) norm = `${parseInt(token, 10)}/F`;
+          else norm = `${token}/F`;
+          const matches = this.elements.filter(e => e.level.toUpperCase() === norm.toUpperCase());
+          if (matches.length === 1) return this.formatSingleElement(matches[0]);
+          if (matches.length > 1) return this.formatMultiElements(`Elements at Level <strong>${norm}</strong>`, matches);
+        }
+
+        // 2) Model vs Official BD C041 Variance / Discrepancy / QA
+        if (/(variance|discrepanc|reconcil|c041|差異|對比|誤差|核對|qa|qc|typo|transposition)/i.test(q)) {
+          const s = this.summary;
+          const domVar = s.domestic_model_gfa_m2 - s.domestic_c041_gfa_m2;
+          const ndVar = s.nondomestic_model_gfa_m2 - s.nondomestic_c041_gfa_m2;
+          const t4 = this.byId.get('Tower_04F_Domestic');
+          const pgf = this.byId.get('Podium_GF_NonDomestic');
+          const rrf = this.byId.get('Podium_2F_RRF_Concession');
+          const lift = this.byId.get('Core_Lift_Shaft');
+          return {
+            abstain: false,
+            html: `<strong>3D Model vs. Official BD C041 Reconciliation (QA/QC):</strong>
+              <ul>
+                <li><strong>Total Accountable GFA:</strong> Model <strong>${fmt(s.total_model_gfa_m2, 3)} m²</strong> vs. BD C041 <strong>${fmt(s.official_c041_gfa_m2, 3)} m²</strong> (Variance: <strong>${s.variance_m2 >= 0 ? '+' : ''}${fmt(s.variance_m2, 3)} m² / ${s.variance_pct >= 0 ? '+' : ''}${fmt(s.variance_pct, 2)}%</strong>).</li>
+                <li><strong>Domestic GFA:</strong> Model ${fmt(s.domestic_model_gfa_m2, 3)} m² vs. C041 ${fmt(s.domestic_c041_gfa_m2, 3)} m² (${domVar >= 0 ? '+' : ''}${fmt(domVar, 3)} m²). Raw tower floor (${fmt(t4?.model_area_m2, 2)} m²) exceeds C041 (${fmt(t4?.official_c041_area_m2, 3)} m²) due to internal pipe ducts/E&amp;M/NSPF deductions, while C041 adds G/F–2/F domestic lobbies (${fmt(s.domestic_c041_podium_lobbies_m2.GF + s.domestic_c041_podium_lobbies_m2['1F'] + s.domestic_c041_podium_lobbies_m2['2F'], 3)} m²) and deducts ${fmt(s.domestic_lift_exemption_c041_m2, 3)} m² PNAP APP-89 lift shaft exemption.</li>
+                <li><strong>Non-Domestic GFA:</strong> Model ${fmt(s.nondomestic_model_gfa_m2, 3)} m² vs. C041 ${fmt(s.nondomestic_c041_gfa_m2, 3)} m² (${ndVar >= 0 ? '+' : ''}${fmt(ndVar, 3)} m²) because raw G/F &amp; 1/F podium extrusions retain L&amp;U ramps, essential plant rooms &amp; lobbies.</li>
+                <li><strong>HITL Audit Note:</strong> ${s.c041_audit_note}</li>
+              </ul>`,
+            citations: [t4, pgf, rrf, lift].filter(Boolean).map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 3) Typical Floor / Tower Domestic GFA (4/F-22/F or 3/F-22/F)
+        if (/(typical|標準層|住宅|domestic|4\/f|3\/f|22\/f|tower|flat|unit|單位)/i.test(q) && !/(non-?domestic|非住宅|rrf|會所|clubhouse)/i.test(q)) {
+          const s = this.summary;
+          const t3 = this.byId.get('Tower_03F_Domestic');
+          const t4 = this.byId.get('Tower_04F_Domestic');
+          const t22 = this.byId.get('Tower_22F_Domestic');
+          const d = t4?.dimensions_m || {};
+          return {
+            abstain: false,
+            html: `<strong>Typical Residential Tower Floor GFA (標準層樓面面積):</strong>
+              <ul>
+                <li><strong>4/F–22/F (19 Typical Storeys per A012):</strong> Model <strong>${fmt(s.tower_4f_22f_19storeys_model_m2, 3)} m²</strong> vs. BD C041 <strong>${fmt(s.tower_4f_22f_19storeys_c041_m2, 3)} m²</strong> (${fmt(t4.official_c041_area_m2, 3)} m²/floor).</li>
+                <li><strong>3/F–22/F (All ${this.meta.residential_storeys} Residential Storeys per C041):</strong> Model <strong>${fmt(s.tower_3f_22f_20storeys_model_m2, 3)} m²</strong> vs. BD C041 <strong>${fmt(s.tower_3f_22f_20storeys_c041_m2, 3)} m²</strong> (${this.meta.units_per_floor} units/floor × ${this.meta.residential_storeys} storeys = <strong>${this.meta.total_units} units</strong>).</li>
+                <li><strong>Per-Floor Geometry:</strong> ${fmt(d.width, 3)} m × ${fmt(d.depth, 3)} m × ${fmt(d.height, 3)} m storey height; Model net slab = <strong>${fmt(t4.model_area_m2, 3)} m²</strong>, Volume = ${fmt(t4.model_volume_m3, 2)} m³.</li>
+                <li><strong>Actual Total Domestic GFA (C041):</strong> <strong>${fmt(s.domestic_c041_gfa_m2, 3)} m²</strong> (including G/F–2/F lobbies minus ${fmt(s.domestic_lift_exemption_c041_m2, 3)} m² lift shaft exemption).</li>
+              </ul>`,
+            citations: [t3, t4, t22].filter(Boolean).map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 4) Non-Domestic GFA Floors
+        if (/(non-?domestic|非住宅|retail|商場|商店|podium|基座)/i.test(q) && !/(rrf|會所|clubhouse|5%|transfer|轉換)/i.test(q)) {
+          const ndEls = this.elements.filter(e => e.gfa_category === 'Accountable Non-Domestic GFA' && e.counts_toward_gfa);
+          const s = this.summary;
+          const items = ndEls.map(e =>
+            `<li><strong>${e.level} (${e.id}):</strong> Model ${fmt(e.model_area_m2, 3)} m² vs. BD C041 <strong>${fmt(e.official_c041_area_m2, 3)} m²</strong> (${fmt(e.dimensions_m.width, 2)}×${fmt(e.dimensions_m.depth, 2)}×${fmt(e.dimensions_m.height, 2)} m)</li>`
+          ).join('');
+          return {
+            abstain: false,
+            html: `<strong>Accountable Non-Domestic GFA Floors (非住宅樓面):</strong>
+              <ul>${items}</ul>
+              <div style="margin-top:4px;"><strong>Total Non-Domestic GFA:</strong> Model ${fmt(s.nondomestic_model_gfa_m2, 3)} m² vs. Official BD C041 <strong>${fmt(s.nondomestic_c041_gfa_m2, 3)} m²</strong> (Plot Ratio ${fmt(s.plot_ratio_nondomestic, 3)}).</div>`,
+            citations: ndEls.map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 5) 2/F RRF / Clubhouse 5% Cap
+        if (/(rrf|recreation|clubhouse|會所|康樂|5%|concession|豁免|10%)/i.test(q) && !/(lift|升降機|core|核心|balcon|露台)/i.test(q)) {
+          const rrfEx = this.byId.get('Podium_2F_RRF_Concession');
+          const rrfNd = this.byId.get('Podium_2F_NonDomestic');
+          const s = this.summary;
+          return {
+            abstain: false,
+            html: `<strong>2/F Resident's Recreational Facilities (RRF 會所) &amp; 10% GFA Cap:</strong>
+              <ul>
+                <li><strong>5% Domestic Cap (PNAP APP-151 Item 15):</strong> Actual Domestic GFA (${fmt(s.domestic_c041_gfa_m2, 3)} m²) × 5% = <strong>${fmt(rrfEx.official_c041_area_m2, 3)} m²</strong> exempted (Model zone: ${fmt(rrfEx.model_area_m2, 3)} m²).</li>
+                <li><strong>Excess Accountable Non-Domestic GFA:</strong> Built RRF (${fmt(rrfEx.official_c041_area_m2 + rrfNd.official_c041_area_m2, 3)} m² across 1/F &amp; 2/F) − ${fmt(rrfEx.official_c041_area_m2, 3)} m² = <strong>${fmt(rrfNd.official_c041_area_m2, 3)} m²</strong> spills over into Accountable Non-Domestic GFA.</li>
+                <li><strong>Overall 10% Concession Cap (C042):</strong> Domestic concessions = <strong>${fmt(s.disregarded_10cap_domestic_c042_m2, 3)} m² (${fmt(s.disregarded_10cap_domestic_pct, 3)}% &lt; 10%)</strong>; Non-Domestic = ${fmt(s.disregarded_10cap_nondomestic_c042_m2, 3)} m² (${fmt(s.disregarded_10cap_nondomestic_pct, 3)}%).</li>
+              </ul>`,
+            citations: [rrfEx, rrfNd].filter(Boolean).map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 6) Core / Lift Shaft / Staircase / Refuse Room
+        if (/(core|lift|elevator|stair|refuse|rsmrc|核心|升降機|電梯|樓梯|垃圾)/i.test(q)) {
+          const coreEls = this.elements.filter(e => e.collection === '04_Core');
+          const items = coreEls.map(e => {
+            const d = e.dimensions_m;
+            return `<li><strong>${e.id}</strong> (${e.level}): <strong>${fmt(d.width, 3)} × ${fmt(d.depth, 3)} × ${fmt(d.height, 3)} m</strong> (${fmt(e.elevation_mpd.bottom, 2)} to +${fmt(e.elevation_mpd.top, 2)} mPD) · Footprint ${fmt(e.model_area_m2, 3)} m² · Vol ${fmt(e.model_volume_m3, 1)} m³.</li>`;
+          }).join('');
+          const lift = this.byId.get('Core_Lift_Shaft');
+          return {
+            abstain: false,
+            html: `<strong>Vertical Core Dimensions &amp; BD Concessions (核心筒尺寸):</strong>
+              <ul>${items}</ul>
+              <div style="margin-top:4px;"><strong>PNAP APP-89 Lift Concession:</strong> ${lift.qa_note}</div>`,
+            citations: coreEls.map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 7) Basement / Carpark
+        if (/(basement|carpark|parking|b1|b2|地庫|停車場)/i.test(q)) {
+          const baseEls = this.elements.filter(e => e.collection === '01_Basement');
+          return this.formatMultiElements('Basement Levels (地庫 B2/F–B1/F)', baseEls);
+        }
+
+        // 8) Transfer Plate
+        if (/(transfer|t\.p\.|轉換層|轉換板)/i.test(q)) {
+          return this.formatSingleElement(this.byId.get('Podium_3F_Transfer'));
+        }
+
+        // 9) Roof / Building Height / Levels / Elevation
+        if (/(roof|height|mpd|msl|ur1|ur2|天台|高度|層高|水平)/i.test(q)) {
+          const roofEls = this.elements.filter(e => e.collection === '05_Roof');
+          const items = roofEls.map(e =>
+            `<li><strong>${e.id}</strong> (${e.level}): +${fmt(e.elevation_mpd.bottom, 2)} to +${fmt(e.elevation_mpd.top, 2)} mPD (H = ${fmt(e.dimensions_m.height, 2)} m) · Model ${fmt(e.model_area_m2, 2)} m² · C042 Plant ${fmt(e.official_c041_area_m2, 3)} m².</li>`
+          ).join('');
+          return {
+            abstain: false,
+            html: `<strong>Building Height &amp; Roof Levels (建築高度與天台):</strong>
+              <ul>
+                <li><strong>Statutory Building Height (BO):</strong> <strong>${fmt(this.meta.building_height_m, 2)} m</strong> (+${fmt(this.meta.main_roof_mpd, 2)} mPD Main Roof − +${fmt(this.meta.site_boundary_m.msl_mpd, 2)} mPD Mean Street Level).</li>
+                <li><strong>Top Roof (UR2/F):</strong> +${fmt(this.meta.top_roof_ur2f_mpd, 2)} mPD.</li>
+                ${items}
+              </ul>`,
+            citations: roofEls.map(e => ({ id: e.id, sheet: e.source_sheet }))
+          };
+        }
+
+        // 10) Balconies / Utility Platforms / Facade / Envelope
+        if (/(balcon|utility|up|facade|envelope|curtain|露台|工作平台|外牆|幕牆)/i.test(q)) {
+          const envEls = this.elements.filter(e => e.is_exterior_wall);
+          return this.formatMultiElements('Exterior Envelopes &amp; Balcony/UP Concessions', envEls);
+        }
+
+        // 11) Site Area / Plot Ratio / Site Coverage / Summary
+        if (/(site|plot ratio|coverage|summary|total|overview|地盤|地積比|覆蓋率|總覽|總面積|gfa)/i.test(q)) {
+          const s = this.summary;
+          return {
+            abstain: false,
+            html: `<strong>Project GFA &amp; Development Summary (${this.meta.lot}):</strong>
+              <ul>
+                <li><strong>Site Area:</strong> ${fmt(this.meta.site_area_m2, 3)} m² (${fmt(this.meta.site_boundary_m.width_ew, 2)} m × ${fmt(this.meta.site_boundary_m.depth_ns, 2)} m)</li>
+                <li><strong>Total Accountable GFA:</strong> Model <strong>${fmt(s.total_model_gfa_m2, 3)} m²</strong> vs. BD C041 <strong>${fmt(s.official_c041_gfa_m2, 3)} m²</strong> (Variance ${s.variance_pct >= 0 ? '+' : ''}${fmt(s.variance_pct, 2)}%)</li>
+                <li><strong>Plot Ratio (C041):</strong> Domestic ${fmt(s.plot_ratio_domestic, 3)} + Non-Domestic ${fmt(s.plot_ratio_nondomestic, 3)} = <strong>${fmt(s.plot_ratio_total, 3)}</strong></li>
+                <li><strong>Site Coverage (C041):</strong> Domestic ${fmt(s.site_coverage_domestic_pct, 3)}% · Non-Domestic ${fmt(s.site_coverage_nondomestic_pct, 2)}%</li>
+                <li><strong>Disregarded GFA (C042):</strong> No-Cap ${fmt(s.disregarded_nocap_c042_m2, 3)} m² · 10%-Cap Domestic ${fmt(s.disregarded_10cap_domestic_c042_m2, 3)} m² (${fmt(s.disregarded_10cap_domestic_pct, 3)}%)</li>
+              </ul>`,
+            citations: [
+              { id: 'Tower_04F_Domestic', sheet: 'A012 / C041' },
+              { id: 'Podium_GF_NonDomestic', sheet: 'A005 / C041' },
+              { id: 'B2_Carpark', sheet: 'A003 / C042' }
+            ]
+          };
+        }
+
+        // Strict Cite-or-Abstain Refusal for Out-of-Scope Queries
+        return {
+          abstain: true,
+          html: `<strong>無法回答此問題 / Out of Scope (Cite-or-Abstain):</strong><br/>
+            This read-only CPD assistant answers <em>strictly</em> from verified 3D geometry and BD schedule records inside <code>quantities.json</code> (${this.meta.source_drawing}).<br/>
+            本示範助手僅根據已核實的 <code>quantities.json</code> 數據作答，不會猜測或編造圖則以外的資訊（如造價、單價、鋼筋量、合約條款或天氣等）。請試試點擊上方預設問題，或查詢樓層面積、C041 差異、核心筒尺寸及 GFA 豁免項目。`,
+          citations: []
+        };
+      }
+
+      formatSingleElement(e) {
+        if (!e) return null;
+        const d = e.dimensions_m;
+        const cStr = e.official_c041_area_m2 !== null ? `${fmt(e.official_c041_area_m2, 3)} m²` : 'N/A (Envelope)';
+        const varStr = e.official_c041_area_m2 !== null
+          ? ` (${e.model_area_m2 - e.official_c041_area_m2 >= 0 ? '+' : ''}${fmt(e.model_area_m2 - e.official_c041_area_m2, 3)} m²)`
+          : '';
+        return {
+          abstain: false,
+          html: `<strong>${e.name}</strong> (<code>${e.id}</code> · ${e.level}):
+            <ul>
+              <li><strong>GFA Category:</strong> ${e.gfa_category}</li>
+              <li><strong>Dimensions (W×D×H):</strong> ${fmt(d.width, 3)} × ${fmt(d.depth, 3)} × ${fmt(d.height, 3)} m (${e.elevation_mpd.bottom >= 0 ? '+' : ''}${fmt(e.elevation_mpd.bottom, 2)} to +${fmt(e.elevation_mpd.top, 2)} mPD)</li>
+              <li><strong>Model Area / Volume:</strong> <strong>${fmt(e.model_area_m2, 3)} m²</strong> · ${fmt(e.model_volume_m3, 2)} m³</li>
+              <li><strong>BD C041/C042 Reference:</strong> <strong>${cStr}</strong>${varStr}</li>
+              <li><strong>QA/QC Note:</strong> ${e.qa_note}</li>
+            </ul>`,
+          citations: [{ id: e.id, sheet: e.source_sheet }]
+        };
+      }
+
+      formatMultiElements(title, list) {
+        const items = list.map(e => {
+          const d = e.dimensions_m;
+          const cStr = e.official_c041_area_m2 !== null ? `${fmt(e.official_c041_area_m2, 3)} m²` : 'N/A';
+          return `<li><strong>${e.id}</strong> (${e.level}): ${fmt(d.width, 2)}×${fmt(d.depth, 2)}×${fmt(d.height, 2)} m · Model <strong>${fmt(e.model_area_m2, 3)} m²</strong> · BD C041/C042: <strong>${cStr}</strong><br/><span style="color:#94a3b8;font-size:11px;">${e.qa_note}</span></li>`;
+        }).join('');
+        return {
+          abstain: false,
+          html: `<strong>${title}:</strong><ul>${items}</ul>`,
+          citations: list.map(e => ({ id: e.id, sheet: e.source_sheet }))
+        };
+      }
+    }
+
+    // Pluggable Chatbot Adapter (Static zero-API by default; ready for optional live LLM endpoint)
+    class QSChatAdapter {
+      constructor(quantitiesData) {
+        this.mode = 'static'; // Switch to 'live_llm' + set endpointUrl for stage demos
+        this.endpointUrl = null;
+        this.staticEngine = new StaticQuantitiesEngine(quantitiesData);
+        this.toolSchemas = [
+          { name: 'get_summary', description: 'Return verified project metadata and C041 GFA summary totals' },
+          { name: 'get_element_by_id', description: 'Return exact dimensions, area, volume, C041 figure & QA note for an element ID' },
+          { name: 'filter_elements', description: 'Filter elements by collection, level, or gfa_category' }
+        ];
+      }
+
+      async ask(query) {
+        if (this.mode === 'live_llm' && this.endpointUrl) {
+          const res = await fetch(this.endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query, tools: this.toolSchemas, context_summary: this.staticEngine.summary })
+          });
+          if (res.ok) return res.json();
+        }
+        return this.staticEngine.answer(query);
+      }
+    }
+
+    // =========================================================================
+    // 3. MAIN APPLICATION INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      const loaderEl = document.getElementById('loader-overlay');
+      const statusEl = document.getElementById('loader-status');
+
+      try {
+        statusEl.textContent = 'Loading quantities.json (Single Source of Truth)...';
+        const qData = await loadProjectData();
+        const elementsById = new Map(qData.elements.map(e => [e.id, e]));
+        const meta = qData.metadata;
+        const summary = qData.summary;
+
+        // Hydrate Header, KPIs & Persistent Disclaimer strictly from quantities.json
+        document.getElementById('hdr-project').textContent = meta.project;
+        document.getElementById('hdr-sub').textContent = `${meta.lot} · BD Ref ${meta.bd_ref} · Source: ${meta.source_drawing} (${meta.source_date})`;
+        document.getElementById('disclaimer-text').textContent = meta.disclaimer;
+        document.getElementById('footer-meta').textContent = `${summary.element_count} Semantic Meshes · 1:1 SSOT`;
+
+        const kpiStrip = document.getElementById('kpi-strip');
+        kpiStrip.innerHTML = `
+          <div class="kpi-pill">
+            <span class="kpi-label">Model Accountable GFA</span>
+            <span class="kpi-val accent">${fmt(summary.total_model_gfa_m2, 1)} m²</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Official BD C041 GFA</span>
+            <span class="kpi-val">${fmt(summary.official_c041_gfa_m2, 1)} m²</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">QA/QC Variance</span>
+            <span class="kpi-val warn">${summary.variance_m2 >= 0 ? '+' : ''}${fmt(summary.variance_m2, 1)} m² (${summary.variance_pct >= 0 ? '+' : ''}${fmt(summary.variance_pct, 2)}%)</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Height / Units</span>
+            <span class="kpi-val">${fmt(meta.building_height_m, 2)} m · ${meta.total_units} Flats</span>
+          </div>
+        `;
+
+        // Three.js Scene Setup
+        const container = document.getElementById('viewport');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.5, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.localClippingEnabled = true;
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.maxDistance = 320;
+        controls.minDistance = 8;
+
+        // Studio Architectural Lighting
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
+        const hemi = new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.65);
+        hemi.position.set(0, 120, 0);
+        scene.add(hemi);
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.35);
+        sun.position.set(75, 130, 85);
+        scene.add(sun);
+        const fill = new THREE.DirectionalLight(0x93c5fd, 0.50);
+        fill.position.set(-80, 60, -70);
+        scene.add(fill);
+
+        // Horizontal Clipping Plane (THREE.Plane(0, -1, 0, y) clips above y)
+        const minElev = Math.min(...qData.elements.map(e => e.elevation_mpd.bottom));
+        const maxElev = Math.max(...qData.elements.map(e => e.elevation_mpd.top));
+        const clipMax = Math.ceil(maxElev + 2);
+        const clipMin = Math.floor(minElev - 1);
+        const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), clipMax);
+
+        // Procedural Mean Street Level (+4.95 mPD) Grid & BD Site Boundary (hydrated from metadata)
+        const mslY = meta.site_boundary_m.msl_mpd;
+        const siteW = meta.site_boundary_m.width_ew;
+        const siteD = meta.site_boundary_m.depth_ns;
+
+        const gridHelper = new THREE.GridHelper(110, 22, 0x475569, 0x1e293b);
+        gridHelper.position.y = mslY;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.45;
+        scene.add(gridHelper);
+
+        const sbPts = [
+          new THREE.Vector3(-siteW / 2, mslY + 0.05, -siteD / 2),
+          new THREE.Vector3( siteW / 2, mslY + 0.05, -siteD / 2),
+          new THREE.Vector3( siteW / 2, mslY + 0.05,  siteD / 2),
+          new THREE.Vector3(-siteW / 2, mslY + 0.05,  siteD / 2),
+          new THREE.Vector3(-siteW / 2, mslY + 0.05, -siteD / 2),
+        ];
+        const sbGeo = new THREE.BufferGeometry().setFromPoints(sbPts);
+        const sbLine = new THREE.Line(sbGeo, new THREE.LineDashedMaterial({ color: 0xf472b6, dashSize: 1.5, gapSize: 0.8 }));
+        sbLine.computeLineDistances();
+        scene.add(sbLine);
+
+        // Load GLB Model
+        statusEl.textContent = 'Loading model.glb (3D Geometry)...';
+        const gltfLoader = new GLTFLoader();
+        const gltf = await loadGLBModel(gltfLoader);
+        const modelRoot = gltf.scene;
+        scene.add(modelRoot);
+
+        // State Registries
+        const meshMap = new Map();        // id -> THREE.Mesh
+        const basePosY = new Map();       // id -> original local y
+        const explodeRank = new Map();    // id -> vertical floor rank for exploded view
+        const enabledCollections = new Set();
+        const enabledCategories = new Set();
+        let wallMode = 'ghost';           // 'solid' | 'ghost' | 'hide'
+        let selectedId = null;
+        let hoveredId = null;
+        let explodeFactor = 0;
+
+        // Compute deterministic vertical rank per element for clean Exploded Floor View
+        const sortedForExplode = [...qData.elements].sort((a, b) => a.elevation_mpd.bottom - b.elevation_mpd.bottom);
+        let floorTier = 0;
+        let lastZ = null;
+        for (const el of sortedForExplode) {
+          if (el.collection === '04_Core' || el.is_exterior_wall) {
+            explodeRank.set(el.id, 0);
+          } else {
+            if (lastZ === null || Math.abs(el.elevation_mpd.bottom - lastZ) > 0.5) {
+              floorTier += 1;
+              lastZ = el.elevation_mpd.bottom;
+            }
+            explodeRank.set(el.id, floorTier - 4); // Pivot near G/F
+          }
+        }
+
+        // Traverse GLB meshes, clone materials for strict isolation, add crisp architectural edge outlines
+        const edgeMatDefault = new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.34, clippingPlanes: [clipPlane] });
+        const edgeMatEnvelope = new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.30, clippingPlanes: [clipPlane] });
+
+        modelRoot.traverse(child => {
+          if (!child.isMesh) return;
+          const id = child.name;
+          const el = elementsById.get(id);
+          if (!el) return;
+
+          // Strict material.clone() isolation per mesh
+          const clonedMat = child.material.clone();
+          clonedMat.clippingPlanes = [clipPlane];
+          clonedMat.clipShadows = true;
+          clonedMat.side = THREE.DoubleSide; // Prevents hollow visual artifacts when horizontally sliced
+          clonedMat.emissive = new THREE.Color(0x000000);
+          clonedMat.emissiveIntensity = 0;
+          child.material = clonedMat;
+
+          child.userData.elementId = id;
+          child.userData.baseColor = clonedMat.color.clone();
+
+          // Architectural crisp edge overlay
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(child.geometry, 28),
+            el.is_exterior_wall ? edgeMatEnvelope.clone() : edgeMatDefault.clone()
+          );
+          edges.raycast = () => {}; // Never intercept raycaster clicks
+          child.add(edges);
+          child.userData.edgeLine = edges;
+
+          meshMap.set(id, child);
+          basePosY.set(id, child.position.y);
+          enabledCollections.add(el.collection);
+          enabledCategories.add(el.gfa_category);
+        });
+
+        // Apply initial visibility + wall mode (Ghost 22%)
+        function applyVisibilityAndWallMode() {
+          for (const el of qData.elements) {
+            const mesh = meshMap.get(el.id);
+            if (!mesh) continue;
+            const layerVisible = enabledCollections.has(el.collection) && enabledCategories.has(el.gfa_category);
+
+            if (el.is_exterior_wall) {
+              const hiddenByExplode = explodeFactor > 0.05 && el.id === 'Facade_Tower_Envelope';
+              if (!layerVisible || wallMode === 'hide' || hiddenByExplode) {
+                mesh.visible = false;
+              } else {
+                mesh.visible = true;
+                const isGhost = (wallMode === 'ghost');
+                mesh.material.transparent = isGhost;
+                mesh.material.opacity = isGhost ? 0.22 : 1.0;
+                mesh.material.depthWrite = !isGhost;
+                mesh.material.needsUpdate = true;
+                if (mesh.userData.edgeLine) {
+                  mesh.userData.edgeLine.material.opacity = isGhost ? 0.22 : 0.40;
+                }
+              }
+            } else {
+              // Floor plates, Core, Basement, Roof: NEVER altered by wall ghosting toggle!
+              mesh.visible = layerVisible;
+              mesh.material.transparent = false;
+              mesh.material.opacity = 1.0;
+              mesh.material.depthWrite = true;
+            }
+          }
+        }
+        applyVisibilityAndWallMode();
+
+        // Camera Framing Helper
+        const modelBox = new THREE.Box3().setFromObject(modelRoot);
+        const modelCenter = modelBox.getCenter(new THREE.Vector3());
+        const modelSize = modelBox.getSize(new THREE.Vector3());
+        const maxDim = Math.max(modelSize.x, modelSize.y, modelSize.z);
+
+        let camAnim = null;
+        function animateCameraTo(pos, target, durationMs = 550) {
+          camAnim = {
+            startPos: camera.position.clone(),
+            endPos: pos.clone(),
+            startTarget: controls.target.clone(),
+            endTarget: target.clone(),
+            startTime: performance.now(),
+            duration: durationMs
+          };
+        }
+
+        function setCameraPreset(preset, instant = false) {
+          const c = modelCenter.clone();
+          let p;
+          if (preset === 'front') p = new THREE.Vector3(c.x, c.y + 4, c.z + maxDim * 1.45);
+          else if (preset === 'top') p = new THREE.Vector3(c.x, c.y + maxDim * 1.65, c.z + 0.1);
+          else if (preset === 'core') {
+            const coreMesh = meshMap.get('Core_Lift_Shaft');
+            if (coreMesh) {
+              const cb = new THREE.Box3().setFromObject(coreMesh);
+              const cc = cb.getCenter(new THREE.Vector3());
+              p = new THREE.Vector3(cc.x + 36, cc.y + 24, cc.z + 36);
+              if (instant) { camera.position.copy(p); controls.target.copy(cc); controls.update(); }
+              else animateCameraTo(p, cc);
+              return;
+            }
+          }
+          else p = new THREE.Vector3(c.x + maxDim * 0.92, c.y + maxDim * 0.58, c.z + maxDim * 1.02);
+
+          if (instant) {
+            camera.position.copy(p);
+            controls.target.copy(c);
+            controls.update();
+          } else {
+            animateCameraTo(p, c);
+          }
+        }
+        setCameraPreset('iso', true);
+
+        // =========================================================================
+        // 4. BUILD LEFT PANEL CONTROLS (Strictly hydrated from quantities.json)
+        // =========================================================================
+        // Wall Ghosting Buttons
+        document.querySelectorAll('#wall-seg .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            wallMode = btn.dataset.wall;
+            document.querySelectorAll('#wall-seg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            document.getElementById('wall-mode-val').textContent =
+              wallMode === 'solid' ? 'Solid (100%)' : wallMode === 'ghost' ? 'Ghost 22%' : 'Hidden';
+            applyVisibilityAndWallMode();
+          });
+        });
+
+        // Horizontal Cut Slider
+        const cutSlider = document.getElementById('cut-slider');
+        const cutVal = document.getElementById('cut-val');
+        const cutLevelLbl = document.getElementById('cut-level-lbl');
+        cutSlider.min = clipMin;
+        cutSlider.max = clipMax;
+        cutSlider.value = clipMax;
+        document.getElementById('cut-min-lbl').textContent = `${clipMin} mPD`;
+        document.getElementById('cut-max-lbl').textContent = `+${clipMax} mPD`;
+
+        function describeElevation(y) {
+          if (y >= maxElev) return 'Full Height';
+          const hit = qData.elements.find(e => !e.is_exterior_wall && e.collection !== '04_Core' && y >= e.elevation_mpd.bottom && y <= e.elevation_mpd.top);
+          return hit ? `Slicing ${hit.level}` : `${y >= 0 ? '+' : ''}${y.toFixed(1)} mPD`;
+        }
+        cutSlider.addEventListener('input', () => {
+          const y = parseFloat(cutSlider.value);
+          clipPlane.constant = y;
+          cutVal.textContent = y >= clipMax - 0.1 ? 'OFF' : `${y >= 0 ? '+' : ''}${y.toFixed(1)} mPD`;
+          cutLevelLbl.textContent = describeElevation(y);
+        });
+
+        // Exploded Floor View Slider
+        const explodeSlider = document.getElementById('explode-slider');
+        const explodeVal = document.getElementById('explode-val');
+        explodeSlider.addEventListener('input', () => {
+          explodeFactor = parseFloat(explodeSlider.value);
+          explodeVal.textContent = `${explodeFactor.toFixed(1)}×`;
+          for (const [id, mesh] of meshMap.entries()) {
+            const rank = explodeRank.get(id) || 0;
+            mesh.position.y = (basePosY.get(id) || 0) + rank * explodeFactor * 1.4;
+          }
+          applyVisibilityAndWallMode();
+        });
+
+        // Collection Layer Toggles
+        const colCounts = {};
+        qData.elements.forEach(e => { colCounts[e.collection] = (colCounts[e.collection] || 0) + 1; });
+        const colListEl = document.getElementById('collection-toggles');
+        document.getElementById('col-count-val').textContent = `${Object.keys(colCounts).length} Groups`;
+        const colLabels = {
+          '01_Basement': '01 Basement (B2/F–B1/F)',
+          '02_Podium': '02 Podium (G/F–T.P.)',
+          '03_Tower_Typical': '03 Residential Tower (3/F–22/F)',
+          '04_Core': '04 Vertical Core (Lifts / Stairs)',
+          '05_Roof': '05 Roof & Plant (R/F–UR2/F)'
+        };
+        Object.keys(colCounts).forEach(col => {
+          const row = document.createElement('label');
+          row.className = 'toggle-row';
+          row.innerHTML = `<input type="checkbox" checked data-col="${col}" /><span class="toggle-name">${colLabels[col] || col}</span><span class="toggle-count">${colCounts[col]}</span>`;
+          row.querySelector('input').addEventListener('change', ev => {
+            if (ev.target.checked) enabledCollections.add(col); else enabledCollections.delete(col);
+            applyVisibilityAndWallMode();
+          });
+          colListEl.appendChild(row);
+        });
+
+        // BD A001 GFA Category Toggles
+        const catCounts = {};
+        qData.elements.forEach(e => { catCounts[e.gfa_category] = (catCounts[e.gfa_category] || 0) + 1; });
+        const gfaListEl = document.getElementById('gfa-toggles');
+        qData.bd_colour_legend.forEach(item => {
+          const count = catCounts[item.category] || 0;
+          const row = document.createElement('label');
+          row.className = 'toggle-row';
+          row.innerHTML = `<input type="checkbox" checked data-cat="${item.category}" /><span class="swatch" style="background:${item.hex}"></span><span class="toggle-name">${item.category}</span><span class="toggle-count">${count}</span>`;
+          row.querySelector('input').addEventListener('change', ev => {
+            if (ev.target.checked) enabledCategories.add(item.category); else enabledCategories.delete(item.category);
+            applyVisibilityAndWallMode();
+          });
+          gfaListEl.appendChild(row);
+        });
+
+        // Reset Controls Button
+        document.getElementById('btn-reset-layers').addEventListener('click', () => {
+          colListEl.querySelectorAll('input').forEach(cb => { cb.checked = true; enabledCollections.add(cb.dataset.col); });
+          gfaListEl.querySelectorAll('input').forEach(cb => { cb.checked = true; enabledCategories.add(cb.dataset.cat); });
+          wallMode = 'ghost';
+          document.querySelectorAll('#wall-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.wall === 'ghost'));
+          document.getElementById('wall-mode-val').textContent = 'Ghost 22%';
+          cutSlider.value = clipMax; clipPlane.constant = clipMax; cutVal.textContent = 'OFF'; cutLevelLbl.textContent = 'Full Height';
+          explodeSlider.value = 0; explodeFactor = 0; explodeVal.textContent = '0.0×';
+          for (const [id, mesh] of meshMap.entries()) mesh.position.y = basePosY.get(id) || 0;
+          applyVisibilityAndWallMode();
+          setCameraPreset('iso');
+        });
+
+        // Camera Bar Buttons
+        document.querySelectorAll('#cam-bar .cam-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.cam;
+            setCameraPreset(p === 'reset' ? 'iso' : p);
+          });
+        });
+
+        // =========================================================================
+        // 5. BIDIRECTIONAL SELECTION, INSPECTOR & BREAKDOWN TABLE
+        // =========================================================================
+        const tbody = document.getElementById('breakdown-tbody');
+        const inspectorCard = document.getElementById('inspector-card');
+        const tableSearch = document.getElementById('table-search');
+        const btnQaOnly = document.getElementById('btn-qa-only');
+        let qaOnly = false;
+        const rowMap = new Map();
+
+        function rgbCss(rgb) { return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`; }
+
+        function renderTable() {
+          const term = (tableSearch.value || '').trim().toLowerCase();
+          tbody.innerHTML = '';
+          rowMap.clear();
+
+          for (const el of qData.elements) {
+            const hasQa = /qa\/qc/i.test(el.qa_note);
+            if (qaOnly && !hasQa) continue;
+            if (term) {
+              const hay = `${el.id} ${el.name} ${el.level} ${el.collection} ${el.gfa_category} ${el.source_sheet} ${el.qa_note}`.toLowerCase();
+              if (!hay.includes(term)) continue;
+            }
+
+            const tr = document.createElement('tr');
+            tr.dataset.id = el.id;
+            if (el.id === selectedId) tr.classList.add('selected');
+
+            const d = el.dimensions_m;
+            const c041 = el.official_c041_area_m2 !== null ? fmt(el.official_c041_area_m2, 2) : '—';
+            const shortCat = el.gfa_category
+              .replace('Accountable ', '')
+              .replace('Disregarded GFA ', 'Disreg. ')
+              .replace('(Not Subject to 10% Cap)', '(No Cap)')
+              .replace('(Subject to 10% Cap)', '(10% Cap)')
+              .replace('Non-GFA Architectural Envelope', 'Envelope');
+
+            tr.innerHTML = `
+              <td><div class="cell-id">${el.id}</div><div class="cell-lvl">${el.level}</div></td>
+              <td><span class="cat-dot" style="background:${rgbCss(el.bd_rgb)}"></span>${shortCat}</td>
+              <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${fmt(d.width, 1)}×${fmt(d.depth, 1)}×${fmt(d.height, 1)}</td>
+              <td class="num"><strong>${fmt(el.model_area_m2, 1)}</strong></td>
+              <td class="num">${c041}</td>
+              <td>
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);">${el.source_sheet}</div>
+                ${hasQa ? '<span class="qa-flag">QA/QC Note</span>' : ''}
+              </td>
+            `;
+            tr.addEventListener('click', () => selectElement(el.id, { focusCamera: true, switchToBreakdown: false }));
+            tbody.appendChild(tr);
+            rowMap.set(el.id, tr);
+          }
+        }
+        renderTable();
+
+        document.getElementById('table-summary-bar').innerHTML = `
+          <span><strong>Accountable GFA:</strong> Model <span style="color:var(--accent);font-weight:700;">${fmt(summary.total_model_gfa_m2, 2)} m²</span></span>
+          <span>BD C041: <strong>${fmt(summary.official_c041_gfa_m2, 2)} m²</strong> (<span style="color:var(--warn);font-weight:700;">${summary.variance_pct >= 0 ? '+' : ''}${fmt(summary.variance_pct, 2)}%</span>)</span>
+        `;
+
+        tableSearch.addEventListener('input', renderTable);
+        btnQaOnly.addEventListener('click', () => {
+          qaOnly = !qaOnly;
+          btnQaOnly.classList.toggle('active', qaOnly);
+          renderTable();
+        });
+
+        function renderInspector(el) {
+          if (!el) return;
+          const d = el.dimensions_m;
+          const c041Str = el.official_c041_area_m2 !== null ? `${fmt(el.official_c041_area_m2, 3)} m²` : 'N/A';
+          const diff = el.official_c041_area_m2 !== null ? (el.model_area_m2 - el.official_c041_area_m2) : null;
+          const diffStr = diff !== null ? `${diff >= 0 ? '+' : ''}${fmt(diff, 2)} m²` : 'Envelope';
+          inspectorCard.innerHTML = `
+            <div class="insp-top">
+              <div>
+                <div class="insp-id">${el.id} · ${el.level}</div>
+                <div class="insp-name">${el.name}</div>
+              </div>
+              <span class="insp-badge"><span class="swatch" style="background:${rgbCss(el.bd_rgb)}"></span>${el.source_sheet}</span>
+            </div>
+            <div class="insp-grid">
+              <div class="insp-stat"><div class="insp-stat-k">W × D × H (m)</div><div class="insp-stat-v">${fmt(d.width, 2)}×${fmt(d.depth, 2)}×${fmt(d.height, 2)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Model Area / Vol</div><div class="insp-stat-v" style="color:var(--accent);">${fmt(el.model_area_m2, 2)} m²</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">BD C041 / Var</div><div class="insp-stat-v">${c041Str} <span style="font-size:10px;color:var(--warn);">(${diffStr})</span></div></div>
+            </div>
+            <div class="insp-qa"><strong>QA/QC &amp; Datum (${el.elevation_mpd.bottom >= 0 ? '+' : ''}${fmt(el.elevation_mpd.bottom, 2)} to +${fmt(el.elevation_mpd.top, 2)} mPD · Vol ${fmt(el.model_volume_m3, 1)} m³):</strong> ${el.qa_note}</div>
+          `;
+        }
+
+        function updateHighlightStates() {
+          for (const [id, mesh] of meshMap.entries()) {
+            const isSel = id === selectedId;
+            const isHov = id === hoveredId && !isSel;
+            if (isSel) {
+              mesh.material.emissive.setHex(0x38bdf8);
+              mesh.material.emissiveIntensity = 0.55;
+            } else if (isHov) {
+              mesh.material.emissive.setHex(0xfef08a);
+              mesh.material.emissiveIntensity = 0.25;
+            } else {
+              mesh.material.emissive.setHex(0x000000);
+              mesh.material.emissiveIntensity = 0;
+            }
+          }
+        }
+
+        function switchRightTab(tabName) {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+        }
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchRightTab(btn.dataset.tab));
+        });
+
+        function selectElement(id, opts = {}) {
+          const el = elementsById.get(id);
+          const mesh = meshMap.get(id);
+          if (!el || !mesh) return;
+
+          selectedId = id;
+          updateHighlightStates();
+          renderInspector(el);
+
+          if (opts.switchToBreakdown) switchRightTab('breakdown');
+
+          // Highlight & scroll matching table row
+          tbody.querySelectorAll('tr.selected').forEach(r => r.classList.remove('selected'));
+          let tr = rowMap.get(id);
+          if (!tr) {
+            tableSearch.value = '';
+            qaOnly = false;
+            btnQaOnly.classList.remove('active');
+            renderTable();
+            tr = rowMap.get(id);
+          }
+          if (tr) {
+            tr.classList.add('selected');
+            tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          if (opts.focusCamera) {
+            // Ensure selected element is visible if its collection was hidden
+            if (!mesh.visible) {
+              enabledCollections.add(el.collection);
+              enabledCategories.add(el.gfa_category);
+              applyVisibilityAndWallMode();
+            }
+            const box = new THREE.Box3().setFromObject(mesh);
+            const center = box.getCenter(new THREE.Vector3());
+            const sz = box.getSize(new THREE.Vector3());
+            const dist = Math.max(24, Math.max(sz.x, sz.y, sz.z) * 1.45);
+            const dir = camera.position.clone().sub(controls.target).normalize();
+            if (dir.lengthSq() < 0.01) dir.set(0.7, 0.45, 0.7).normalize();
+            animateCameraTo(center.clone().addScaledVector(dir, dist), center);
+          }
+        }
+
+        // Raycasting (Click & Hover) — smart pass-through when Exterior Envelope is Ghosted 22%
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        const hoverTip = document.getElementById('hover-tip');
+        let ptrDownPos = { x: 0, y: 0 };
+
+        function pickElementAt(clientX, clientY) {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+
+          const targets = Array.from(meshMap.values()).filter(m => m.visible);
+          const hits = raycaster.intersectObjects(targets, false)
+            .filter(h => clipPlane.distanceToPoint(h.point) >= -0.05);
+
+          if (!hits.length) return null;
+          // In Ghost (22%) mode, prefer picking interior GFA floors/core right through the translucent envelope
+          if (wallMode === 'ghost') {
+            const innerHit = hits.find(h => {
+              const el = elementsById.get(h.object.userData.elementId);
+              return el && !el.is_exterior_wall;
+            });
+            if (innerHit) return innerHit.object.userData.elementId;
+          }
+          return hits[0].object.userData.elementId;
+        }
+
+        renderer.domElement.addEventListener('pointerdown', ev => {
+          ptrDownPos = { x: ev.clientX, y: ev.clientY };
+        });
+        renderer.domElement.addEventListener('pointerup', ev => {
+          if (Math.hypot(ev.clientX - ptrDownPos.x, ev.clientY - ptrDownPos.y) > 5) return;
+          const hitId = pickElementAt(ev.clientX, ev.clientY);
+          if (hitId) {
+            selectElement(hitId, { focusCamera: false, switchToBreakdown: true });
+            if (window.innerWidth <= 860) document.getElementById('right-panel').classList.add('open');
+          }
+        });
+        renderer.domElement.addEventListener('pointermove', ev => {
+          if (ev.pointerType === 'touch') return;
+          const hitId = pickElementAt(ev.clientX, ev.clientY);
+          if (hitId !== hoveredId) {
+            hoveredId = hitId;
+            updateHighlightStates();
+            renderer.domElement.style.cursor = hitId ? 'pointer' : 'grab';
+          }
+          if (hitId) {
+            const el = elementsById.get(hitId);
+            hoverTip.style.display = 'block';
+            hoverTip.style.left = `${Math.min(window.innerWidth - 270, ev.clientX + 14)}px`;
+            hoverTip.style.top = `${Math.min(window.innerHeight - 90, ev.clientY + 14)}px`;
+            hoverTip.innerHTML = `<div class="ht-id">${el.id} (${el.level})</div><div class="ht-meta">Model: ${fmt(el.model_area_m2, 2)} m² · BD C041: ${el.official_c041_area_m2 !== null ? fmt(el.official_c041_area_m2, 2) + ' m²' : '—'}</div>`;
+          } else {
+            hoverTip.style.display = 'none';
+          }
+        });
+        renderer.domElement.addEventListener('pointerleave', () => {
+          hoveredId = null; updateHighlightStates(); hoverTip.style.display = 'none';
+        });
+
+        // =========================================================================
+        // 6. AI QS CHATBOT UI (Zero-API Static RAG + Clickable 3D Citations)
+        // =========================================================================
+        const chatAdapter = new QSChatAdapter(qData);
+        window.QSChatAdapter = chatAdapter; // Exposed cleanly for optional live LLM endpoint hookup
+
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const quickChipsEl = document.getElementById('quick-chips');
+
+        const quickPrompts = [
+          '標準層 (4/F–22/F) 總樓面面積係幾多？',
+          '模型面積同官方 C041 有咩差異？',
+          '邊啲樓層屬於 Non-Domestic GFA？',
+          'Show lift core dimensions & height',
+          '2/F 會所 (RRF) 5% 上限點計？'
+        ];
+
+        function appendMessage(role, html, citations = [], isRefusal = false) {
+          const div = document.createElement('div');
+          div.className = `msg ${role}${isRefusal ? ' refusal' : ''}`;
+          let citeHtml = '';
+          if (citations && citations.length) {
+            const pills = citations.map(c =>
+              `<button class="cite-pill" data-cite-id="${c.id}" title="Click to focus 3D element">${c.id} · ${c.sheet}</button>`
+            ).join('');
+            citeHtml = `<div class="cite-wrap"><span class="cite-label">Cited:</span>${pills}</div>`;
+          }
+          div.innerHTML = `<div class="msg-body">${html}</div>${citeHtml}`;
+          div.querySelectorAll('.cite-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+              selectElement(pill.dataset.citeId, { focusCamera: true, switchToBreakdown: false });
+            });
+          });
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function handleChatQuery(text) {
+          const q = text.trim();
+          if (!q) return;
+          appendMessage('user', q.replace(/</g, '&lt;'));
+          const resp = await chatAdapter.ask(q);
+          if (resp) appendMessage('bot', resp.html, resp.citations, resp.abstain);
+        }
+
+        quickPrompts.forEach(prompt => {
+          const btn = document.createElement('button');
+          btn.className = 'q-chip';
+          btn.textContent = prompt;
+          btn.addEventListener('click', () => handleChatQuery(prompt));
+          quickChipsEl.appendChild(btn);
+        });
+
+        document.getElementById('chat-form').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const val = chatInput.value;
+          chatInput.value = '';
+          handleChatQuery(val);
+        });
+
+        // Welcome greeting in chatbox (grounded in metadata)
+        appendMessage(
+          'bot',
+          `歡迎使用 <strong>HKIS QSD CPD AI QS 查詢助手</strong>！所有回答均嚴格引用 <code>quantities.json</code>（源自 Blender 3D 幾何及屋宇署 <code>${meta.source_drawing}</code>），每項答案皆附有可點擊的 3D 元件 ID 及圖紙編號。超出數據範圍的問題會主動拒絕回答。`,
+          [{ id: 'Tower_04F_Domestic', sheet: 'A012 / C041' }]
+        );
+
+        // Mobile Drawer Toggles
+        const leftPanel = document.getElementById('left-panel');
+        const rightPanel = document.getElementById('right-panel');
+        document.getElementById('btn-mob-ctrl').addEventListener('click', () => {
+          rightPanel.classList.remove('open');
+          leftPanel.classList.toggle('open');
+        });
+        document.getElementById('btn-mob-data').addEventListener('click', () => {
+          leftPanel.classList.remove('open');
+          rightPanel.classList.toggle('open');
+        });
+
+        // Resize Handler
+        window.addEventListener('resize', () => {
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        // Pre-select Tower_04F_Domestic so inspector immediately showcases BD QA/QC
+        selectElement('Tower_04F_Domestic', { focusCamera: false, switchToBreakdown: false });
+
+        // Render Loop
+        function animate(now) {
+          requestAnimationFrame(animate);
+          if (camAnim) {
+            const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+            const ease = 1 - Math.pow(1 - t, 3);
+            camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+            controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+            if (t >= 1) camAnim = null;
+          }
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+
+        // Hide loader cleanly
+        loaderEl.classList.add('hidden');
+        setTimeout(() => loaderEl.remove(), 400);
+
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `Error: ${err.message}`;
+        statusEl.style.color = '#f87171';
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
