@@ -1,0 +1,5693 @@
+{
+  "metadata": {
+    "version": "v2.0 Architectural Room-by-Room + 2D Reverse-Lookup",
+    "project": "BD Sample GBP — Proposed 20-Storey Residential Building over 3-Storey Podium at TKO",
+    "lot": "T.K.O.T.L. 39, SS. 6 S.Q.R.P.",
+    "bd_ref": "2/1234/18",
+    "bim_ref": "2-1234-18-A21-01",
+    "source_drawing": "ADV033_Appendix_A04.pdf",
+    "source_date": "2023-02-14",
+    "unit": "m",
+    "datum": "Hong Kong Principal Datum (mPD), Mean Street Level (MSL) = +4.950 mPD",
+    "site_area_m2": 2507.73,
+    "site_boundary_m": {
+      "width_ew": 67.211,
+      "depth_ns": 37.314,
+      "msl_mpd": 4.95
+    },
+    "building_height_m": 75.05,
+    "main_roof_mpd": 80.0,
+    "top_roof_ur2f_mpd": 87.35,
+    "total_units": 240,
+    "units_per_floor": 12,
+    "residential_storeys": 20,
+    "underlay_transform": {
+      "cx": -2.0,
+      "cy": 0.0,
+      "angle_deg": -40.0,
+      "z_mpd": 23.0,
+      "width_u": 46.0,
+      "depth_v": 20.0,
+      "texture": "./drawings/A012_underlay.png"
+    },
+    "drawings": {
+      "A012": {
+        "title": "A012 Typical Floor Plan (4/F–22/F)",
+        "path": "./drawings/A012.png"
+      },
+      "A033": {
+        "title": "A033 Tower Sections 3-3 & 4-4",
+        "path": "./drawings/A033.png"
+      },
+      "C041": {
+        "title": "C041 GFA & Plot Ratio Calculations",
+        "path": "./drawings/C041.png"
+      },
+      "C042": {
+        "title": "C042 GFA Concessions Schedule",
+        "path": "./drawings/C042.png"
+      },
+      "A031": {
+        "title": "A031 Podium Section 1-1",
+        "path": "./drawings/A031.png"
+      },
+      "A032": {
+        "title": "A032 Podium Section 2-2",
+        "path": "./drawings/A032.png"
+      },
+      "A001": {
+        "title": "A001 Site Plan & BD RGB Legend",
+        "path": "./drawings/A001.png"
+      }
+    },
+    "disclaimer": "Publicly available BD sample drawing (ADV033_Appendix_A04.pdf) used for educational CPD demonstration only."
+  },
+  "summary": {
+    "a012_room_count": 86,
+    "a012_domestic_net_rooms_m2": 297.162,
+    "a012_c041_ufs_domestic_per_floor_m2": 300.138,
+    "a012_c041_gfa_domestic_per_floor_m2": 498.749,
+    "a012_slab_gross_footprint_m2": 497.1,
+    "a012_10cap_zones_m2": 32.248,
+    "a012_nocap_zones_m2": 33.057,
+    "tower_4f_22f_19storeys_c041_m2": 9476.231,
+    "tower_3f_22f_20storeys_c041_m2": 9974.98,
+    "total_model_gfa_m2": 14418.53,
+    "official_c041_gfa_m2": 14413.062,
+    "variance_m2": 5.468,
+    "variance_pct": 0.04,
+    "domestic_c041_gfa_m2": 10263.453,
+    "domestic_c041_before_lift_exemption_m2": 10299.852,
+    "domestic_lift_exemption_c041_m2": 36.399,
+    "domestic_c041_podium_lobbies_m2": {
+      "GF": 70.943,
+      "1F": 23.055,
+      "2F": 230.874
+    },
+    "nondomestic_c041_gfa_m2": 4149.609,
+    "rrf_built_total_m2": 679.208,
+    "rrf_exempt_5pct_m2": 513.173,
+    "rrf_excess_nondomestic_m2": 166.035,
+    "disregarded_nocap_c042_m2": 5408.729,
+    "disregarded_10cap_domestic_c042_m2": 893.844,
+    "disregarded_10cap_domestic_pct": 8.709,
+    "disregarded_10cap_nondomestic_c042_m2": 35.454,
+    "disregarded_10cap_nondomestic_pct": 0.854,
+    "plot_ratio_domestic": 4.093,
+    "plot_ratio_nondomestic": 1.654,
+    "plot_ratio_total": 5.747,
+    "site_coverage_domestic_pct": 27.338,
+    "site_coverage_nondomestic_pct": 73.27,
+    "c041_audit_note": "C041 TPO summary prints 14,413.602 m² (0.540 m² transposition typo vs 10,263.453 + 4,149.609 = 14,413.062 m²). A012 net wall-to-wall room sum (297.16 m²) reconciles within 1.0% of C041 UFS (300.138 m²/floor), while gross slab + walls/balcony deductions reconcile to C041 GFA (498.749 m²/floor)."
+  },
+  "bd_colour_legend": [
+    {
+      "category": "Accountable Domestic GFA",
+      "rgb": [
+        255,
+        164,
+        25
+      ],
+      "hex": "#FFA419",
+      "source": "A001"
+    },
+    {
+      "category": "Accountable Non-Domestic GFA",
+      "rgb": [
+        227,
+        100,
+        102
+      ],
+      "hex": "#E36466",
+      "source": "A001"
+    },
+    {
+      "category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "rgb": [
+        222,
+        184,
+        135
+      ],
+      "hex": "#DEB887",
+      "source": "A001"
+    },
+    {
+      "category": "Disregarded GFA (Subject to 10% Cap)",
+      "rgb": [
+        30,
+        144,
+        255
+      ],
+      "hex": "#1E90FF",
+      "source": "A001"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "A012_Core_ACPlat",
+      "name": "Core — A/C Platform (Minor Projection)",
+      "owner": "Core",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.56,
+        "depth": 0.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.536,
+      "model_volume_m3": 4.61,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.29265,
+        0.502,
+        0.02659,
+        0.03713
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.29265,
+          0.502,
+          0.02659,
+          0.03713
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_ACPlat_2",
+      "name": "Core — A/C Platform (Minor Projection)",
+      "owner": "Core",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.12,
+        "depth": 0.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.23,
+      "model_volume_m3": 3.69,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.40238,
+        0.44775,
+        0.02255,
+        0.03189
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.40238,
+          0.44775,
+          0.02255,
+          0.03189
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_ACPlat_3",
+      "name": "Core — A/C Platform (Minor Projection)",
+      "owner": "Core",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.12,
+        "depth": 0.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.23,
+      "model_volume_m3": 3.69,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.38387,
+        0.42157,
+        0.02255,
+        0.03189
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.38387,
+          0.42157,
+          0.02255,
+          0.03189
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_ELR",
+      "name": "Core — Electrical Room",
+      "owner": "Core",
+      "room_type": "ELR",
+      "raw_label": "ELR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 3.0,
+        "depth": 2.24,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.592,
+      "model_volume_m3": 13.78,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 2.1/2.2 (Mandatory/Essential Plant)",
+      "qa_note": "C042 Item 2.1/2.2 (Mandatory/Essential Plant). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.30039,
+        0.46202,
+        0.0377,
+        0.05235
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.30039,
+          0.46202,
+          0.0377,
+          0.05235
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_LiftLobby",
+      "name": "Core — Lift Lobby & Common Corridor",
+      "owner": "Core",
+      "room_type": "LiftLobby",
+      "raw_label": "LIFT LOBBY",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 11.36,
+        "depth": 3.68,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 15.882,
+      "model_volume_m3": 47.64,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.35425,
+        0.47535,
+        0.10703,
+        0.15136
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.35425,
+          0.47535,
+          0.10703,
+          0.15136
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_Lift_L1",
+      "name": "Core — Lift Shaft L1 (Fireman's & Accessible Lift)",
+      "owner": "Core",
+      "room_type": "Lift_L1",
+      "raw_label": "L1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 3.0,
+        "depth": 2.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.25,
+      "model_volume_m3": 12.75,
+      "official_c041_area_m2": 4.725,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C041 / C042 Item 18 (PNAP APP-89 Lift Shaft)",
+      "qa_note": "PNAP APP-89 Lift Concession (Item 18): Total domestic lift shafts across 23 storeys = 293.895 m² (2.85%); only excess above 2.5% (36.399 m²) is exempted from Domestic GFA.",
+      "bbox_norm": [
+        0.3603,
+        0.43204,
+        0.03669,
+        0.04379
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.3603,
+          0.43204,
+          0.03669,
+          0.04379
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.14,
+          0.27,
+          0.14
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_Lift_L2",
+      "name": "Core — Lift Shaft L2",
+      "owner": "Core",
+      "room_type": "Lift_L2",
+      "raw_label": "L2",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 2.48,
+        "depth": 2.4,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.046,
+      "model_volume_m3": 12.14,
+      "official_c041_area_m2": 4.41,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C041 / C042 Item 18 (PNAP APP-89 Lift Shaft)",
+      "qa_note": "PNAP APP-89 Lift Concession (Item 18): Total domestic lift shafts across 23 storeys = 293.895 m² (2.85%); only excess above 2.5% (36.399 m²) is exempted from Domestic GFA.",
+      "bbox_norm": [
+        0.3364,
+        0.48487,
+        0.02962,
+        0.05569
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.3364,
+          0.48487,
+          0.02962,
+          0.05569
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.14,
+          0.27,
+          0.14
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_Lift_L3",
+      "name": "Core — Lift Shaft L3",
+      "owner": "Core",
+      "room_type": "Lift_L3",
+      "raw_label": "L3",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 2.08,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 3.913,
+      "model_volume_m3": 11.74,
+      "official_c041_area_m2": 4.41,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C041 / C042 Item 18 (PNAP APP-89 Lift Shaft)",
+      "qa_note": "PNAP APP-89 Lift Concession (Item 18): Total domestic lift shafts across 23 storeys = 293.895 m² (2.85%); only excess above 2.5% (36.399 m²) is exempted from Domestic GFA.",
+      "bbox_norm": [
+        0.35491,
+        0.52057,
+        0.03299,
+        0.04617
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.35491,
+          0.52057,
+          0.03299,
+          0.04617
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.14,
+          0.27,
+          0.14
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 1.64,
+        "depth": 1.44,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.458,
+      "model_volume_m3": 4.37,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.31352,
+        0.38349,
+        0.01885,
+        0.02713
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.31352,
+          0.38349,
+          0.01885,
+          0.02713
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct_2",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.0,
+        "depth": 1.44,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.849,
+      "model_volume_m3": 5.55,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.27818,
+        0.36016,
+        0.0212,
+        0.03332
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.27818,
+          0.36016,
+          0.0212,
+          0.03332
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct_3",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.44,
+        "depth": 0.72,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.816,
+      "model_volume_m3": 2.45,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.4054,
+        0.55484,
+        0.02457,
+        0.02618
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.4054,
+          0.55484,
+          0.02457,
+          0.02618
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct_4",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 1.76,
+        "depth": 1.4,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.515,
+      "model_volume_m3": 4.55,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.43267,
+        0.55104,
+        0.01952,
+        0.02761
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.43267,
+          0.55104,
+          0.01952,
+          0.02761
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct_5",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.76,
+        "depth": 2.12,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 2.594,
+      "model_volume_m3": 7.78,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.44478,
+        0.60292,
+        0.03231,
+        0.04046
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.44478,
+          0.60292,
+          0.03231,
+          0.04046
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_PipeDuct_6",
+      "name": "Core — Pipe Duct",
+      "owner": "Core",
+      "room_type": "PipeDuct",
+      "raw_label": "PD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.88,
+        "depth": 1.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 3.765,
+      "model_volume_m3": 11.29,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 21 (Pipe Duct)",
+      "qa_note": "C042 Item 21 (Pipe Duct). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.33338,
+        0.44584,
+        0.02659,
+        0.0514
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.33338,
+          0.44584,
+          0.02659,
+          0.0514
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_RSMRC",
+      "name": "Core — Refuse Storage & Material Recovery Room",
+      "owner": "Core",
+      "room_type": "RSMRC",
+      "raw_label": "RSMRC",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.04,
+        "depth": 1.56,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 3.101,
+      "model_volume_m3": 9.3,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 2.1/2.2 (Mandatory/Essential Plant)",
+      "qa_note": "Mandatory feature (B(P)R Item 2.1): Disregarded from GFA (no cap). Building actual RS&MRC chamber = 35.835 m² (> 20.814 m² required per C041).",
+      "bbox_norm": [
+        0.3879,
+        0.46013,
+        0.02962,
+        0.04284
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.3879,
+          0.46013,
+          0.02962,
+          0.04284
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.58,
+          0.27,
+          0.15
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_Stair_ST01",
+      "name": "Core — Exit Staircase ST-01 (18 Risers)",
+      "owner": "Core",
+      "room_type": "Stair_ST01",
+      "raw_label": "ST-01",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 4.48,
+        "depth": 3.2,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 7.453,
+      "model_volume_m3": 22.36,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.34145,
+        0.54817,
+        0.05251,
+        0.06521
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.34145,
+          0.54817,
+          0.05251,
+          0.06521
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_Stair_ST02",
+      "name": "Core — Exit Staircase ST-02 (18 Risers)",
+      "owner": "Core",
+      "room_type": "Stair_ST02",
+      "raw_label": "ST-02",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 4.52,
+        "depth": 3.72,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 7.674,
+      "model_volume_m3": 23.02,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.31419,
+        0.49772,
+        0.0377,
+        0.089
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.31419,
+          0.49772,
+          0.0377,
+          0.089
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_TLD",
+      "name": "Core — Telecom & Broadcasting Duct",
+      "owner": "Core",
+      "room_type": "TLD",
+      "raw_label": "TLD",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 1.28,
+        "depth": 0.72,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.845,
+      "model_volume_m3": 2.53,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 2.1/2.2 (Mandatory/Essential Plant)",
+      "qa_note": "C042 Item 2.1/2.2 (Mandatory/Essential Plant). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.32799,
+        0.44727,
+        0.01683,
+        0.01951
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.32799,
+          0.44727,
+          0.01683,
+          0.01951
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_WMC",
+      "name": "Core — Water Meter Cabinet",
+      "owner": "Core",
+      "room_type": "WMC",
+      "raw_label": "WMC",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.52,
+        "depth": 0.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.636,
+      "model_volume_m3": 1.91,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 2.1/2.2 (Mandatory/Essential Plant)",
+      "qa_note": "C042 Item 2.1/2.2 (Mandatory/Essential Plant). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.31419,
+        0.41728,
+        0.02154,
+        0.03189
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.31419,
+          0.41728,
+          0.02154,
+          0.03189
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Core_WMC_2",
+      "name": "Core — Water Meter Cabinet",
+      "owner": "Core",
+      "room_type": "WMC",
+      "raw_label": "WMC",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 4.36,
+        "depth": 1.2,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 3.218,
+      "model_volume_m3": 9.65,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 2.1/2.2 (Mandatory/Essential Plant)",
+      "qa_note": "C042 Item 2.1/2.2 (Mandatory/Essential Plant). Excluded from Accountable Domestic GFA (498.749 m²/floor); explains variance between raw floor outline and statutory GFA.",
+      "bbox_norm": [
+        0.36401,
+        0.47012,
+        0.04039,
+        0.05188
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.36401,
+          0.47012,
+          0.04039,
+          0.05188
+        ],
+        "A033": [
+          0.1,
+          0.08,
+          0.14,
+          0.86
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_ACPlat",
+      "name": "Flat01 — A/C Platform (Minor Projection)",
+      "owner": "Flat01",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 1.52,
+        "depth": 0.56,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.851,
+      "model_volume_m3": 2.55,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.2139,
+        0.25164,
+        0.0175,
+        0.02475
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.2139,
+          0.25164,
+          0.0175,
+          0.02475
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_BR1",
+      "name": "Flat01 — Bedroom 1",
+      "owner": "Flat01",
+      "room_type": "BR1",
+      "raw_label": "BR1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.24,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.697,
+      "model_volume_m3": 14.09,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.25227,
+        0.19167,
+        0.03602,
+        0.05473
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.25227,
+          0.19167,
+          0.03602,
+          0.05473
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_BR2",
+      "name": "Flat01 — Bedroom 2",
+      "owner": "Flat01",
+      "room_type": "BR2",
+      "raw_label": "BR2",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.0,
+        "depth": 2.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 5.198,
+      "model_volume_m3": 15.6,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.26001,
+        0.21595,
+        0.04578,
+        0.0495
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.26001,
+          0.21595,
+          0.04578,
+          0.0495
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_Balcony",
+      "name": "Flat01 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat01",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.12,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.204,
+      "model_volume_m3": 3.61,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.32397,
+        0.2407,
+        0.01952,
+        0.02761
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.32397,
+          0.2407,
+          0.01952,
+          0.02761
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_Bath1",
+      "name": "Flat01 — Bathroom 1 (Waterproof)",
+      "owner": "Flat01",
+      "room_type": "Bath1",
+      "raw_label": "*BATH 1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.407,
+        "depth": 1.348,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.889,
+      "model_volume_m3": 5.67,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.24655,
+        0.25057,
+        0.02318,
+        0.03264
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.24655,
+          0.25057,
+          0.02318,
+          0.03264
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_Kitchen",
+      "name": "Flat01 — Enclosed Kitchen",
+      "owner": "Flat01",
+      "room_type": "Kitchen",
+      "raw_label": "KIT",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.2,
+        "depth": 0.72,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.57,
+      "model_volume_m3": 4.71,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.23376,
+        0.27972,
+        0.02457,
+        0.03427
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.23376,
+          0.27972,
+          0.02457,
+          0.03427
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_LivDin",
+      "name": "Flat01 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat01",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.4,
+        "depth": 5.4,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 15.215,
+      "model_volume_m3": 45.65,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.25766,
+        0.24165,
+        0.07304,
+        0.09471
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.25766,
+          0.24165,
+          0.07304,
+          0.09471
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_MBR",
+      "name": "Flat01 — Master Bedroom",
+      "owner": "Flat01",
+      "room_type": "MBR",
+      "raw_label": "MBR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.72,
+        "depth": 2.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.485,
+      "model_volume_m3": 13.45,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.21121,
+        0.20024,
+        0.04073,
+        0.05331
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.21121,
+          0.20024,
+          0.04073,
+          0.05331
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_MasterBath",
+      "name": "Flat01 — Master Bathroom (Waterproof)",
+      "owner": "Flat01",
+      "room_type": "MasterBath",
+      "raw_label": "*M BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.402,
+        "depth": 1.348,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.88,
+      "model_volume_m3": 5.64,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.23415,
+        0.23304,
+        0.02308,
+        0.03264
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.23415,
+          0.23304,
+          0.02308,
+          0.03264
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_UtilityPlat",
+      "name": "Flat01 — Utility Platform (JPN2 50% Exempted)",
+      "owner": "Flat01",
+      "room_type": "UtilityPlat",
+      "raw_label": "UP",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 2.64,
+        "depth": 2.32,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 2.59,
+      "model_volume_m3": 7.77,
+      "official_c041_area_m2": 1.5,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 12 (Utility Platform 50% Exempt)",
+      "qa_note": "C042 Item 12 (Utility Platform 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.23376,
+        0.18596,
+        0.02794,
+        0.05045
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.23376,
+          0.18596,
+          0.02794,
+          0.05045
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat01_UtilityRm",
+      "name": "Flat01 — Utility Room",
+      "owner": "Flat01",
+      "room_type": "UtilityRm",
+      "raw_label": "UTR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.0,
+        "depth": 0.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.663,
+      "model_volume_m3": 4.99,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.25362,
+        0.26973,
+        0.0239,
+        0.03332
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.25362,
+          0.26973,
+          0.0239,
+          0.03332
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat02_BR",
+      "name": "Flat02 — Bedroom",
+      "owner": "Flat02",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.44,
+        "depth": 2.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 5.267,
+      "model_volume_m3": 15.8,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.33608,
+        0.30448,
+        0.03366,
+        0.06473
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.33608,
+          0.30448,
+          0.03366,
+          0.06473
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat02_Balcony",
+      "name": "Flat02 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat02",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.12,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.203,
+      "model_volume_m3": 3.61,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.33676,
+        0.25879,
+        0.01952,
+        0.02761
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.33676,
+          0.25879,
+          0.01952,
+          0.02761
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat02_Bath",
+      "name": "Flat02 — Bathroom (Waterproof)",
+      "owner": "Flat02",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.749,
+        "depth": 1.3,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 2.071,
+      "model_volume_m3": 6.21,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.31559,
+        0.35547,
+        0.0256,
+        0.03364
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.31559,
+          0.35547,
+          0.0256,
+          0.03364
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat02_LivDin",
+      "name": "Flat02 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat02",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.8,
+        "depth": 3.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 15.001,
+      "model_volume_m3": 45.0,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.29232,
+        0.2745,
+        0.05857,
+        0.1009
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.29232,
+          0.2745,
+          0.05857,
+          0.1009
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat03_BR",
+      "name": "Flat03 — Bedroom",
+      "owner": "Flat03",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.44,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 5.187,
+      "model_volume_m3": 15.56,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.37545,
+        0.36018,
+        0.03332,
+        0.06425
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.37545,
+          0.36018,
+          0.03332,
+          0.06425
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat03_Balcony",
+      "name": "Flat03 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat03",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 0.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.068,
+      "model_volume_m3": 3.2,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.37714,
+        0.31448,
+        0.01717,
+        0.0257
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.37714,
+          0.31448,
+          0.01717,
+          0.0257
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat03_Bath",
+      "name": "Flat03 — Bathroom (Waterproof)",
+      "owner": "Flat03",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.383,
+        "depth": 1.348,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.856,
+      "model_volume_m3": 5.57,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.35631,
+        0.4112,
+        0.02298,
+        0.03235
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.35631,
+          0.4112,
+          0.02298,
+          0.03235
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat03_LivDin",
+      "name": "Flat03 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat03",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.68,
+        "depth": 3.68,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 14.149,
+      "model_volume_m3": 42.45,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.33271,
+        0.33257,
+        0.05756,
+        0.1009
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.33271,
+          0.33257,
+          0.05756,
+          0.1009
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat04_BR",
+      "name": "Flat04 — Bedroom",
+      "owner": "Flat04",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.56,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.594,
+      "model_volume_m3": 13.78,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.43031,
+        0.44443,
+        0.03803,
+        0.04284
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.43031,
+          0.44443,
+          0.03803,
+          0.04284
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat04_Balcony",
+      "name": "Flat04 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat04",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 0.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.051,
+      "model_volume_m3": 3.15,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.48282,
+        0.4649,
+        0.01784,
+        0.02427
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.48282,
+          0.4649,
+          0.01784,
+          0.02427
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat04_Bath",
+      "name": "Flat04 — Bathroom (Waterproof)",
+      "owner": "Flat04",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.378,
+        "depth": 1.354,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.856,
+      "model_volume_m3": 5.57,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.40933,
+        0.48617,
+        0.02298,
+        0.03235
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.40933,
+          0.48617,
+          0.02298,
+          0.03235
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat04_LivDin",
+      "name": "Flat04 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat04",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.68,
+        "depth": 4.24,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 14.661,
+      "model_volume_m3": 43.98,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.41651,
+        0.47061,
+        0.07136,
+        0.07996
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.41651,
+          0.47061,
+          0.07136,
+          0.07996
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat05_BR",
+      "name": "Flat05 — Bedroom",
+      "owner": "Flat05",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.6,
+        "depth": 2.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.739,
+      "model_volume_m3": 14.22,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.46902,
+        0.49964,
+        0.03871,
+        0.04331
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.46902,
+          0.49964,
+          0.03871,
+          0.04331
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat05_Balcony",
+      "name": "Flat05 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat05",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.12,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.204,
+      "model_volume_m3": 3.61,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.52052,
+        0.51869,
+        0.01952,
+        0.02761
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.52052,
+          0.51869,
+          0.01952,
+          0.02761
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat05_Bath",
+      "name": "Flat05 — Bathroom (Waterproof)",
+      "owner": "Flat05",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.755,
+        "depth": 1.306,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 2.085,
+      "model_volume_m3": 6.25,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.44784,
+        0.53991,
+        0.02379,
+        0.03635
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.44784,
+          0.53991,
+          0.02379,
+          0.03635
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat05_LivDin",
+      "name": "Flat05 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat05",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.72,
+        "depth": 4.44,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 15.355,
+      "model_volume_m3": 46.07,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.45757,
+        0.5263,
+        0.07136,
+        0.08139
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.45757,
+          0.5263,
+          0.07136,
+          0.08139
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_ACPlat",
+      "name": "Flat06 — A/C Platform (Minor Projection)",
+      "owner": "Flat06",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 1.52,
+        "depth": 0.56,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.851,
+      "model_volume_m3": 2.55,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.52758,
+        0.69526,
+        0.0175,
+        0.02475
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.52758,
+          0.69526,
+          0.0175,
+          0.02475
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_BR1",
+      "name": "Flat06 — Bedroom 1",
+      "owner": "Flat06",
+      "room_type": "BR1",
+      "raw_label": "BR1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.24,
+        "depth": 2.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 5.69,
+      "model_volume_m3": 17.07,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.54205,
+        0.61483,
+        0.04544,
+        0.04997
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.54205,
+          0.61483,
+          0.04544,
+          0.04997
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_BR2",
+      "name": "Flat06 — Bedroom 2",
+      "owner": "Flat06",
+      "room_type": "BR2",
+      "raw_label": "BR2",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.6,
+        "depth": 1.92,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.338,
+      "model_volume_m3": 13.02,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.53532,
+        0.59008,
+        0.03501,
+        0.04712
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.53532,
+          0.59008,
+          0.03501,
+          0.04712
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_Balcony",
+      "name": "Flat06 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat06",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.12,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.184,
+      "model_volume_m3": 3.55,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.53364,
+        0.53677,
+        0.01919,
+        0.02713
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.53364,
+          0.53677,
+          0.01919,
+          0.02713
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_Bath1",
+      "name": "Flat06 — Bathroom 1 (Waterproof)",
+      "owner": "Flat06",
+      "room_type": "Bath1",
+      "raw_label": "*BATH 1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.402,
+        "depth": 1.354,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.889,
+      "model_volume_m3": 5.67,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.52273,
+        0.64111,
+        0.02318,
+        0.03264
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.52273,
+          0.64111,
+          0.02318,
+          0.03264
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_Kitchen",
+      "name": "Flat06 — Enclosed Kitchen",
+      "owner": "Flat06",
+      "room_type": "Kitchen",
+      "raw_label": "KIT",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.2,
+        "depth": 0.72,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.526,
+      "model_volume_m3": 4.58,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.50065,
+        0.65766,
+        0.02457,
+        0.03379
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.50065,
+          0.65766,
+          0.02457,
+          0.03379
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_LivDin",
+      "name": "Flat06 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat06",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.4,
+        "depth": 4.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 15.17,
+      "model_volume_m3": 45.51,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.48517,
+        0.55486,
+        0.06698,
+        0.09376
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.48517,
+          0.55486,
+          0.06698,
+          0.09376
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_MBR",
+      "name": "Flat06 — Master Bedroom",
+      "owner": "Flat06",
+      "room_type": "MBR",
+      "raw_label": "MBR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.0,
+        "depth": 2.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.805,
+      "model_volume_m3": 14.41,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.5434,
+        0.66433,
+        0.03299,
+        0.0595
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.5434,
+          0.66433,
+          0.03299,
+          0.0595
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_MasterBath",
+      "name": "Flat06 — Master Bathroom (Waterproof)",
+      "owner": "Flat06",
+      "room_type": "MasterBath",
+      "raw_label": "*M BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.402,
+        "depth": 1.354,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.897,
+      "model_volume_m3": 5.69,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.53513,
+        0.65864,
+        0.02318,
+        0.03278
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.53513,
+          0.65864,
+          0.02318,
+          0.03278
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_UtilityPlat",
+      "name": "Flat06 — Utility Platform (JPN2 50% Exempted)",
+      "owner": "Flat06",
+      "room_type": "UtilityPlat",
+      "raw_label": "UP",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 2.48,
+        "depth": 2.36,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 2.393,
+      "model_volume_m3": 7.18,
+      "official_c041_area_m2": 1.5,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 12 (Utility Platform 50% Exempt)",
+      "qa_note": "C042 Item 12 (Utility Platform 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.56191,
+        0.65244,
+        0.02962,
+        0.04664
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.56191,
+          0.65244,
+          0.02962,
+          0.04664
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat06_UtilityRm",
+      "name": "Flat06 — Utility Room",
+      "owner": "Flat06",
+      "room_type": "UtilityRm",
+      "raw_label": "UTR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.0,
+        "depth": 0.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.663,
+      "model_volume_m3": 4.99,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.50873,
+        0.63006,
+        0.02356,
+        0.03379
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.50873,
+          0.63006,
+          0.02356,
+          0.03379
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_ACPlat",
+      "name": "Flat07 — A/C Platform (Minor Projection)",
+      "owner": "Flat07",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.56,
+        "depth": 0.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.485,
+      "model_volume_m3": 4.45,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.17182,
+        0.30541,
+        0.02625,
+        0.03713
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.17182,
+          0.30541,
+          0.02625,
+          0.03713
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_BR1",
+      "name": "Flat07 — Bedroom 1",
+      "owner": "Flat07",
+      "room_type": "BR1",
+      "raw_label": "BR1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.96,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.265,
+      "model_volume_m3": 12.79,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.19101,
+        0.32493,
+        0.03501,
+        0.05188
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.19101,
+          0.32493,
+          0.03501,
+          0.05188
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_Balcony",
+      "name": "Flat07 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat07",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.098,
+      "model_volume_m3": 3.3,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.19706,
+        0.40442,
+        0.0175,
+        0.0257
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.19706,
+          0.40442,
+          0.0175,
+          0.0257
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_Bath",
+      "name": "Flat07 — Bathroom (Waterproof)",
+      "owner": "Flat07",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.401,
+        "depth": 1.354,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.889,
+      "model_volume_m3": 5.67,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.21651,
+        0.2996,
+        0.02308,
+        0.03278
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.21651,
+          0.2996,
+          0.02308,
+          0.03278
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_LivDin",
+      "name": "Flat07 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat07",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.08,
+        "depth": 3.16,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 12.002,
+      "model_volume_m3": 36.0,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.20211,
+        0.32065,
+        0.05116,
+        0.09566
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.20211,
+          0.32065,
+          0.05116,
+          0.09566
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_MBR",
+      "name": "Flat07 — Master Bedroom",
+      "owner": "Flat07",
+      "room_type": "MBR",
+      "raw_label": "MBR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.48,
+        "depth": 2.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 6.658,
+      "model_volume_m3": 19.98,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.17822,
+        0.2702,
+        0.0414,
+        0.06283
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.17822,
+          0.2702,
+          0.0414,
+          0.06283
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat07_UtilityPlat",
+      "name": "Flat07 — Utility Platform (JPN2 50% Exempted)",
+      "owner": "Flat07",
+      "room_type": "UtilityPlat",
+      "raw_label": "UP",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.12,
+        "depth": 0.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.77,
+      "model_volume_m3": 2.31,
+      "official_c041_area_m2": 1.5,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 12 (Utility Platform 50% Exempt)",
+      "qa_note": "C042 Item 12 (Utility Platform 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.18192,
+        0.25592,
+        0.01548,
+        0.02189
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.18192,
+          0.25592,
+          0.01548,
+          0.02189
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat08_Balcony",
+      "name": "Flat08 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat08",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 0.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.068,
+      "model_volume_m3": 3.2,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.2085,
+        0.43583,
+        0.01818,
+        0.02427
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.2085,
+          0.43583,
+          0.01818,
+          0.02427
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat08_Bath",
+      "name": "Flat08 — Bathroom (Waterproof)",
+      "owner": "Flat08",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.24,
+        "depth": 0.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.645,
+      "model_volume_m3": 1.93,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.27212,
+        0.38206,
+        0.01481,
+        0.02094
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.27212,
+          0.38206,
+          0.01481,
+          0.02094
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat08_LivDin",
+      "name": "Flat08 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat08",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.36,
+        "depth": 2.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 11.514,
+      "model_volume_m3": 34.54,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.22029,
+        0.37015,
+        0.05352,
+        0.09138
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.22029,
+          0.37015,
+          0.05352,
+          0.09138
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat09_BR",
+      "name": "Flat09 — Bedroom",
+      "owner": "Flat09",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.6,
+        "depth": 2.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.134,
+      "model_volume_m3": 12.4,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.26942,
+        0.46916,
+        0.03871,
+        0.03998
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.26942,
+          0.46916,
+          0.03871,
+          0.03998
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat09_Balcony",
+      "name": "Flat09 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat09",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.088,
+      "model_volume_m3": 3.26,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.23913,
+        0.46534,
+        0.01851,
+        0.02427
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.23913,
+          0.46534,
+          0.01851,
+          0.02427
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat09_Bath",
+      "name": "Flat09 — Bathroom (Waterproof)",
+      "owner": "Flat09",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.24,
+        "depth": 0.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.645,
+      "model_volume_m3": 1.93,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.3115,
+        0.43775,
+        0.01481,
+        0.02094
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.3115,
+          0.43775,
+          0.01481,
+          0.02094
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat09_LivDin",
+      "name": "Flat09 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat09",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 4.52,
+        "depth": 3.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 11.721,
+      "model_volume_m3": 35.16,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.24957,
+        0.41157,
+        0.06261,
+        0.07092
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.24957,
+          0.41157,
+          0.06261,
+          0.07092
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat10_BR",
+      "name": "Flat10 — Bedroom",
+      "owner": "Flat10",
+      "room_type": "BR",
+      "raw_label": "BR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.6,
+        "depth": 2.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.074,
+      "model_volume_m3": 12.22,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.36299,
+        0.58673,
+        0.02794,
+        0.05473
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.36299,
+          0.58673,
+          0.02794,
+          0.05473
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat10_Balcony",
+      "name": "Flat10 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat10",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.116,
+      "model_volume_m3": 3.35,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.37679,
+        0.65812,
+        0.0175,
+        0.02618
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.37679,
+          0.65812,
+          0.0175,
+          0.02618
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat10_Bath",
+      "name": "Flat10 — Bathroom (Waterproof)",
+      "owner": "Flat10",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.24,
+        "depth": 0.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.645,
+      "model_volume_m3": 1.93,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.39867,
+        0.56103,
+        0.01481,
+        0.02094
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.39867,
+          0.56103,
+          0.01481,
+          0.02094
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat10_LivDin",
+      "name": "Flat10 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat10",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 4.64,
+        "depth": 3.68,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 11.882,
+      "model_volume_m3": 35.65,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.38184,
+        0.57959,
+        0.04914,
+        0.09043
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.38184,
+          0.57959,
+          0.04914,
+          0.09043
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat11_Balcony",
+      "name": "Flat11 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat11",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.088,
+      "model_volume_m3": 3.26,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.39765,
+        0.70191,
+        0.01717,
+        0.02618
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.39765,
+          0.70191,
+          0.01717,
+          0.02618
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat11_Bath",
+      "name": "Flat11 — Bathroom (Waterproof)",
+      "owner": "Flat11",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.24,
+        "depth": 0.52,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.645,
+      "model_volume_m3": 1.93,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.43805,
+        0.61672,
+        0.01481,
+        0.02094
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.43805,
+          0.61672,
+          0.01481,
+          0.02094
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat11_LivDin",
+      "name": "Flat11 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat11",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 5.32,
+        "depth": 2.84,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 11.266,
+      "model_volume_m3": 33.8,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.39664,
+        0.63862,
+        0.06362,
+        0.07234
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.39664,
+          0.63862,
+          0.06362,
+          0.07234
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_ACPlat",
+      "name": "Flat12 — A/C Platform (Minor Projection)",
+      "owner": "Flat12",
+      "room_type": "ACPlat",
+      "raw_label": "ACPF",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 2.56,
+        "depth": 0.6,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.485,
+      "model_volume_m3": 4.45,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 28 (Minor Projection / ACPF)",
+      "qa_note": "Disregarded GFA (No Cap) under C042 Item 28 (Minor projection / A/C platform; 279.129 m² total across 4/F–22/F).",
+      "bbox_norm": [
+        0.48079,
+        0.74238,
+        0.02625,
+        0.03713
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.48079,
+          0.74238,
+          0.02625,
+          0.03713
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_BR1",
+      "name": "Flat12 — Bedroom 1",
+      "owner": "Flat12",
+      "room_type": "BR1",
+      "raw_label": "BR1",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 2.92,
+        "depth": 1.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 4.482,
+      "model_volume_m3": 13.44,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.45655,
+        0.70097,
+        0.03635,
+        0.0514
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.45655,
+          0.70097,
+          0.03635,
+          0.0514
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_Balcony",
+      "name": "Flat12 — Balcony (JPN1 50% Exempted)",
+      "owner": "Flat12",
+      "room_type": "Balcony",
+      "raw_label": "BAL",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.2,
+        "depth": 1.0,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.116,
+      "model_volume_m3": 3.35,
+      "official_c041_area_m2": 2.0,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 5 (Balcony 50% Exempt)",
+      "qa_note": "C042 Item 5 (Balcony 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.41886,
+        0.71905,
+        0.01851,
+        0.02475
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.41886,
+          0.71905,
+          0.01851,
+          0.02475
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_Bath",
+      "name": "Flat12 — Bathroom (Waterproof)",
+      "owner": "Flat12",
+      "room_type": "Bath",
+      "raw_label": "*BATH",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 1.401,
+        "depth": 1.354,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 1.889,
+      "model_volume_m3": 5.67,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.48806,
+        0.68358,
+        0.02308,
+        0.03278
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.48806,
+          0.68358,
+          0.02308,
+          0.03278
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_LivDin",
+      "name": "Flat12 — Living / Dining (w/ Open Kitchen where applicable)",
+      "owner": "Flat12",
+      "room_type": "LivDin",
+      "raw_label": "LIV / DIN",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 4.52,
+        "depth": 2.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 10.762,
+      "model_volume_m3": 32.28,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.42862,
+        0.6648,
+        0.06227,
+        0.0733
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.42862,
+          0.6648,
+          0.06227,
+          0.0733
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_MBR",
+      "name": "Flat12 — Master Bedroom",
+      "owner": "Flat12",
+      "room_type": "MBR",
+      "raw_label": "MBR",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 3.48,
+        "depth": 2.64,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 6.639,
+      "model_volume_m3": 19.92,
+      "official_c041_area_m2": null,
+      "source_sheet": "A012 / A033 / C041",
+      "c_ref": "A012 / C041 (498.749 m² Typical Domestic GFA)",
+      "qa_note": "Net clear interior room area measured wall-to-wall from A012 CAD vectors. Included inside C041 Typical Domestic GFA (498.749 m²/floor gross, 300.138 m² UFS, 12 flats/floor).",
+      "bbox_norm": [
+        0.48718,
+        0.71144,
+        0.04443,
+        0.05854
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.48718,
+          0.71144,
+          0.04443,
+          0.05854
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "A012_Flat12_UtilityPlat",
+      "name": "Flat12 — Utility Platform (JPN2 50% Exempted)",
+      "owner": "Flat12",
+      "room_type": "UtilityPlat",
+      "raw_label": "UP",
+      "level": "4/F (Typ. 4/F–22/F)",
+      "collection": "04_A012_RoomZones",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 1.12,
+        "depth": 0.96,
+        "height": 3.0
+      },
+      "elevation_mpd": {
+        "bottom": 23.0,
+        "top": 26.0
+      },
+      "model_area_m2": 0.798,
+      "model_volume_m3": 2.39,
+      "official_c041_area_m2": 1.5,
+      "source_sheet": "A012 / C042",
+      "c_ref": "C042 Item 12 (Utility Platform 50% Exempt)",
+      "qa_note": "C042 Item 12 (Utility Platform 50% Exempt). Across 20 storeys (3/F–22/F): Balconies = 240.000 m² & Utility Platforms = 60.000 m² exempted under PNAP APP-151 10% cap (total domestic cap used: 8.709%).",
+      "bbox_norm": [
+        0.52656,
+        0.74286,
+        0.01548,
+        0.02237
+      ],
+      "drawings_bbox": {
+        "A012": [
+          0.52656,
+          0.74286,
+          0.01548,
+          0.02237
+        ],
+        "A033": [
+          0.09,
+          0.74,
+          0.77,
+          0.14
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    }
+  ],
+  "building_elements": [
+    {
+      "id": "Building_Tower_Typical_20F",
+      "name": "Residential Tower (3/F–22/F, 20 Storeys × 12 Flats)",
+      "level": "3/F–22/F",
+      "gfa_category": "Accountable Domestic GFA",
+      "bd_rgb": [
+        255,
+        164,
+        25
+      ],
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 60.0
+      },
+      "model_area_m2": 9942.0,
+      "official_c041_area_m2": 9974.98,
+      "source_sheet": "A012 / A033 / C041",
+      "qa_note": "20 residential storeys (3/F–22/F, 240 flats). C041 Domestic GFA = 498.749 × 20 = 9,974.980 m² (+ G/F–2/F domestic lobbies 324.872 m² − 36.399 m² PNAP APP-89 lift exemption = 10,263.453 m²). 4/F–22/F (19 typical floors on A012) = 9,476.231 m².",
+      "drawings_bbox": {
+        "A012": [
+          0.14,
+          0.13,
+          0.56,
+          0.68
+        ],
+        "A033": [
+          0.09,
+          0.21,
+          0.77,
+          0.67
+        ],
+        "C041": [
+          0.02,
+          0.03,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "Building_Podium_Retail",
+      "name": "Podium & B1/F Retail & Arcade (B1/F, G/F, 1/F)",
+      "level": "B1/F–1/F",
+      "gfa_category": "Accountable Non-Domestic GFA",
+      "bd_rgb": [
+        227,
+        100,
+        102
+      ],
+      "dimensions_m": {
+        "width": 51.6,
+        "depth": 36.4,
+        "height": 14.15
+      },
+      "model_area_m2": 4476.53,
+      "official_c041_area_m2": 3983.574,
+      "source_sheet": "A031 / A032 / C041",
+      "qa_note": "C041 Non-Domestic Retail: B1/F 875.406 + G/F 1,415.101 + 1/F 1,693.067 = 3,983.574 m². Raw podium plate (~1,837 m²/F) includes G/F L&U ramp (179.92 m²), essential plant, & domestic lobbies.",
+      "drawings_bbox": {
+        "A031": [
+          0.22,
+          0.42,
+          0.56,
+          0.34
+        ],
+        "A032": [
+          0.16,
+          0.42,
+          0.68,
+          0.34
+        ],
+        "C041": [
+          0.02,
+          0.29,
+          0.27,
+          0.1
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "Building_Podium_2F_RRF",
+      "name": "2/F Clubhouse (RRF) & Landscaped Podium Garden",
+      "level": "2/F",
+      "gfa_category": "Disregarded GFA (Subject to 10% Cap)",
+      "bd_rgb": [
+        30,
+        144,
+        255
+      ],
+      "dimensions_m": {
+        "width": 36.5,
+        "depth": 23.0,
+        "height": 4.05
+      },
+      "model_area_m2": 802.205,
+      "official_c041_area_m2": 513.173,
+      "source_sheet": "A031 / C041 / C042",
+      "qa_note": "QA/QC 5% RRF Cap (Item 15): Built RRF = 679.208 m² (1/F 31.431 + 2/F 647.777). 5% of Actual Domestic GFA (513.173 m²) is exempted; excess 166.035 m² becomes Accountable Non-Domestic GFA (total Non-Domestic = 4,149.609 m²).",
+      "drawings_bbox": {
+        "A031": [
+          0.4,
+          0.32,
+          0.36,
+          0.12
+        ],
+        "C041": [
+          0.02,
+          0.39,
+          0.27,
+          0.12
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "Building_Basement_Carpark",
+      "name": "Basement B2/F & B1/F Carpark & Plant",
+      "level": "B2/F–B1/F",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 56.88,
+        "depth": 36.0,
+        "height": 8.3
+      },
+      "model_area_m2": 3162.53,
+      "official_c041_area_m2": 2860.414,
+      "source_sheet": "A031 / A032 / C042",
+      "qa_note": "Disregarded under B(P)R Reg 23(3)(b) Item 1: B2/F Carpark 1,900.881 + B1/F Carpark 959.533 = 2,860.414 m² (+ G/F L&U 179.920 = 3,040.334 m² total Item 1).",
+      "drawings_bbox": {
+        "A031": [
+          0.22,
+          0.62,
+          0.56,
+          0.16
+        ],
+        "A032": [
+          0.16,
+          0.62,
+          0.68,
+          0.16
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    },
+    {
+      "id": "Building_Roof_Crown",
+      "name": "Main Roof (+80.00 mPD) & Louvred UR1F/UR2F Plant (+87.35 mPD)",
+      "level": "R/F–UR2/F",
+      "gfa_category": "Disregarded GFA (Not Subject to 10% Cap)",
+      "bd_rgb": [
+        222,
+        184,
+        135
+      ],
+      "dimensions_m": {
+        "width": 42.125,
+        "depth": 12.925,
+        "height": 7.35
+      },
+      "model_area_m2": 497.1,
+      "official_c041_area_m2": 155.148,
+      "source_sheet": "A033 / C041 / C042",
+      "qa_note": "Statutory Building Height = 80.00 Main Roof − 4.95 MSL = 75.05 m (C041). C042 Mandatory Plant Room Item 2.1: RF 108.492 + UR1F 46.656 = 155.148 m².",
+      "drawings_bbox": {
+        "A033": [
+          0.1,
+          0.08,
+          0.75,
+          0.18
+        ],
+        "C041": [
+          0.29,
+          0.03,
+          0.3,
+          0.15
+        ],
+        "C042": [
+          0.5,
+          0.03,
+          0.36,
+          0.48
+        ]
+      }
+    }
+  ]
+}
