@@ -2,14 +2,14 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HKIS QSD CPD Demo v3 — HK QS Consultant-Grade ArchSD BIM QTO, MODBQ 2022 &amp; Rotated 2D CAD Sync</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HKIS QSD CPD Demo v3 — Visual Bulk Dims, Mobile-First ArchSD BIM QTO &amp; Vertex AI Ready</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b365d'/><text x='16' y='22' text-anchor='middle' fill='%2338bdf8' font-size='15' font-family='sans-serif' font-weight='bold'>v3</text></svg>" />
   <style>
     :root {
       --bg-sky-top: #dce5f0;
       --bg-sky-bot: #f4f6f9;
-      --panel-bg: rgba(255, 255, 255, 0.94);
+      --panel-bg: rgba(255, 255, 255, 0.96);
       --card-bg: #f8fafc;
       --border: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
@@ -26,15 +26,16 @@
       --ok-bg: #d1fae5;
       --navy: #1b365d;
       --header-h: 56px;
-      --footer-h: 32px;
-      --left-w: 276px;
-      --right-w: 486px;
-      --radius: 11px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.11);
+      --footer-h: 30px;
+      --mob-nav-h: 56px;
+      --left-w: 268px;
+      --right-w: 516px;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
       --font-sans: "Inter", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bot) 68%, #e5e9ef 100%);
@@ -45,82 +46,94 @@
     /* Header */
     #app-header {
       position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px; gap: 10px; z-index: 45;
+      padding: 0 12px; gap: 10px; z-index: 45;
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-badge {
       background: linear-gradient(135deg, #1b365d, #0f172a);
-      color: #fff; font-weight: 800; font-size: 10.2px; letter-spacing: 0.03em;
-      padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+      color: #fff; font-weight: 800; font-size: 10px; letter-spacing: 0.03em;
+      padding: 4px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
     }
-    .brand-v2 { background: #0284c7; color: #fff; font-weight: 800; font-size: 9.5px; padding: 1px 6px; border-radius: 99px; margin-left: 5px; }
+    .brand-v2 { background: #0284c7; color: #fff; font-weight: 800; font-size: 9px; padding: 1px 6px; border-radius: 99px; margin-left: 5px; }
     .brand-text { min-width: 0; }
-    .brand-title { font-weight: 700; font-size: 12.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 10.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-weight: 800; font-size: 12.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.2px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .kpi-strip { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .kpi-pill { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; text-align: right; }
-    .kpi-label { font-size: 9.3px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
-    .kpi-val { font-size: 11.8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .kpi-val { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .kpi-val.accent { color: var(--accent-dark); }
     .kpi-val.warn { color: var(--warn); }
 
-    .mobile-toggles { display: none; gap: 5px; flex-shrink: 0; }
     .btn-pill {
       background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 7px;
-      padding: 5px 9px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+      padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
     }
     .btn-pill:hover, .btn-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
 
     #viewport { position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 1; }
-    #viewport canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #viewport canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+
+    /* In-3D Floating Dimension Labels */
+    #dim-labels-layer { position: fixed; inset: 0; pointer-events: none; z-index: 18; overflow: hidden; }
+    .dim-3d-label {
+      position: absolute; transform: translate(-50%, -100%);
+      background: rgba(15, 23, 42, 0.90); color: #fff; border: 1px solid rgba(56, 189, 248, 0.8);
+      border-radius: 6px; padding: 2px 6px; font-family: var(--font-mono); font-size: 9.2px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); line-height: 1.25;
+    }
+    .dim-3d-label span.sub { color: #7dd3fc; font-weight: 600; display: block; font-size: 8.6px; }
 
     /* Hero Floating Mode Bar */
     #mode-bar {
       position: fixed; top: calc(var(--header-h) + 10px); left: 50%; transform: translateX(-50%);
       z-index: 30; display: flex; align-items: center; gap: 4px;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong); border-radius: 99px;
       padding: 4px; box-shadow: var(--shadow); max-width: calc(100vw - 20px);
+      overflow-x: auto; scrollbar-width: none;
     }
+    #mode-bar::-webkit-scrollbar { display: none; }
     .mode-btn {
       background: transparent; color: var(--text-sub); border: none; border-radius: 99px;
-      padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      padding: 6px 11px; font-size: 11.2px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .mode-btn:hover { color: var(--text-main); background: rgba(15, 23, 42, 0.05); }
     .mode-btn.active { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(27, 54, 93, 0.25); }
     .mode-btn.gfa-on { background: #ea580c; color: #fff; }
+    .mode-btn.dims-on { background: #047857; color: #fff; }
 
-    /* Active Chatbot 3D Highlight Banner */
+    /* Active 3D Highlight Banner */
     #hl-banner {
-      position: fixed; top: calc(var(--header-h) + 54px); left: 50%; transform: translateX(-50%);
+      position: fixed; top: calc(var(--header-h) + 52px); left: 50%; transform: translateX(-50%);
       z-index: 29; display: none; align-items: center; gap: 8px;
       background: #0284c7; color: #fff; border-radius: 99px;
-      padding: 5px 12px; font-size: 11.5px; font-weight: 700;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+      padding: 4px 11px; font-size: 11px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35); max-width: calc(100vw - 20px); white-space: nowrap;
     }
     #hl-banner.show { display: inline-flex; }
-    #hl-clear { background: rgba(255,255,255,0.22); color: #fff; border: none; border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
-    #hl-clear:hover { background: rgba(255,255,255,0.36); }
+    #hl-clear { background: rgba(255,255,255,0.24); color: #fff; border: none; border-radius: 99px; padding: 2px 8px; font-size: 10.2px; font-weight: 800; cursor: pointer; }
+    #hl-clear:hover { background: rgba(255,255,255,0.38); }
 
     #cam-bar {
       position: fixed; left: calc(var(--left-w) + 14px); bottom: calc(var(--footer-h) + 12px);
       z-index: 20; display: flex; gap: 5px; flex-wrap: wrap;
     }
     .cam-btn {
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
       color: var(--text-main); border: 1px solid var(--border-strong);
-      border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 7px; padding: 5px 9px; font-size: 10.8px; font-weight: 700; cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
     .cam-btn:hover { border-color: var(--accent); color: var(--accent-dark); background: #fff; }
 
     #loader-overlay {
-      position: fixed; inset: 0; z-index: 100; background: rgba(244, 246, 249, 0.96);
+      position: fixed; inset: 0; z-index: 120; background: rgba(244, 246, 249, 0.97);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
       transition: opacity 0.3s ease;
     }
@@ -131,85 +144,116 @@
     #hover-tip {
       position: fixed; pointer-events: none; z-index: 40;
       background: rgba(15, 23, 42, 0.95); color: #f8fafc; border-radius: 7px; padding: 6px 10px;
-      font-size: 11px; box-shadow: 0 8px 20px rgba(15,23,42,0.28); display: none; max-width: 280px;
+      font-size: 11px; box-shadow: 0 8px 20px rgba(15,23,42,0.28); display: none; max-width: 295px;
     }
     #hover-tip .ht-id { font-family: var(--font-mono); font-weight: 700; color: #38bdf8; }
     #hover-tip .ht-meta { color: #cbd5e1; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    /* Side Panels */
+    /* Desktop Side Panels */
     .side-panel {
       position: fixed; top: calc(var(--header-h) + 10px); bottom: calc(var(--footer-h) + 10px);
       background: var(--panel-bg); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: var(--radius);
       display: flex; flex-direction: column; overflow: hidden;
-      z-index: 25; box-shadow: var(--shadow); transition: transform 0.25s ease;
+      z-index: 25; box-shadow: var(--shadow);
     }
     #left-panel { left: 10px; width: var(--left-w); }
     #right-panel { right: 10px; width: var(--right-w); }
 
+    /* Mobile Grabber (hidden on desktop) */
+    .mob-sheet-grabber { display: none; }
+    #mob-nav { display: none; }
+
     .panel-head {
       padding: 8px 11px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(248, 250, 252, 0.9); flex-shrink: 0;
+      background: rgba(248, 250, 252, 0.95); flex-shrink: 0;
     }
-    .panel-title { font-weight: 800; font-size: 11.8px; }
-    .panel-scroll { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; }
+    .panel-title { font-weight: 800; font-size: 11.6px; }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; -webkit-overflow-scrolling: touch; }
 
     .ctrl-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; }
-    .ctrl-label { font-size: 10.2px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .ctrl-val { font-family: var(--font-mono); color: var(--accent-dark); font-size: 10.8px; text-transform: none; }
+    .ctrl-label { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .ctrl-val { font-family: var(--font-mono); color: var(--accent-dark); font-size: 10.6px; text-transform: none; }
 
     .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .seg-btn { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .seg-btn { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 4px; font-size: 10.8px; font-weight: 700; cursor: pointer; }
     .seg-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px; }
-    .slider-sub { display: flex; justify-content: space-between; font-size: 9.8px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; }
+    .slider-sub { display: flex; justify-content: space-between; font-size: 9.6px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
     .toggle-list { display: flex; flex-direction: column; gap: 3px; }
-    .toggle-row { display: flex; align-items: center; gap: 7px; padding: 3px 5px; border-radius: 6px; cursor: pointer; font-size: 11.2px; }
+    .toggle-row { display: flex; align-items: center; gap: 7px; padding: 4px 5px; border-radius: 6px; cursor: pointer; font-size: 11px; }
     .toggle-row:hover { background: rgba(15, 23, 42, 0.05); }
     .toggle-row input { accent-color: var(--accent); cursor: pointer; }
     .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(15,23,42,0.2); }
 
-    /* Right Panel 4 Tabs */
+    /* Right Panel 5 Tabs */
     .tab-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
-      padding: 6px 8px; border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      padding: 5px 6px; border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0;
     }
-    .tab-btn { background: transparent; color: var(--text-sub); border: 1px solid transparent; border-radius: 7px; padding: 6px 3px; font-size: 10.8px; font-weight: 800; cursor: pointer; }
-    .tab-btn.active { background: #fff; color: var(--accent-dark); border-color: rgba(2,132,199,0.35); box-shadow: 0 1px 4px rgba(15,23,42,0.06); }
+    .tab-btn {
+      background: transparent; color: var(--text-sub); border: 1px solid transparent; border-radius: 7px;
+      padding: 6px 2px; font-size: 10.3px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: #fff; color: var(--accent-dark); border-color: rgba(2,132,199,0.38); box-shadow: 0 1px 4px rgba(15,23,42,0.07); }
     .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
     .tab-pane.active { display: flex; }
 
-    /* Chatbot Pane (Default Active Tab for Instant QTO Demo!) */
+    /* Chatbot Pane + Vertex AI Engine Switcher */
     .chat-header-info {
-      padding: 6px 10px; border-bottom: 1px solid var(--border); background: #f8fafc;
-      font-size: 10.5px; color: var(--text-sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
+      padding: 6px 9px; border-bottom: 1px solid var(--border); background: #f8fafc;
+      font-size: 10.3px; color: var(--text-sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
     }
-    .mode-pill { font-size: 9.6px; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
-    .quick-chips { padding: 7px 9px; display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0; }
-    .q-chip { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 99px; padding: 4px 8px; font-size: 10.6px; font-weight: 700; cursor: pointer; }
+    .mode-pill {
+      font-size: 9.6px; font-weight: 800; color: var(--ok); background: var(--ok-bg);
+      border: 1px solid rgba(4,120,87,0.3); padding: 3px 8px; border-radius: 99px; white-space: nowrap; cursor: pointer;
+    }
+    .mode-pill.vertex { color: #1d4ed8; background: #dbeafe; border-color: rgba(29,78,216,0.35); }
+    #vertex-cfg-drawer {
+      display: none; padding: 8px 10px; background: #eff6ff; border-bottom: 1px solid #bfdbfe;
+      font-size: 10.6px; flex-direction: column; gap: 6px; flex-shrink: 0;
+    }
+    #vertex-cfg-drawer.open { display: flex; }
+    .vx-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .vx-btn {
+      background: #fff; color: var(--text-main); border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 4px 8px; font-size: 10.3px; font-weight: 700; cursor: pointer;
+    }
+    .vx-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .vx-url { flex: 1; min-width: 170px; border: 1px solid #93c5fd; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-family: var(--font-mono); background: #fff; }
+    #vertex-status { font-size: 10px; font-weight: 700; color: #1e40af; }
+
+    .quick-chips {
+      padding: 6px 8px; display: flex; flex-wrap: wrap; gap: 4px;
+      border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0;
+    }
+    .q-chip {
+      background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-strong);
+      border-radius: 99px; padding: 5px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
     .q-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
-    #chat-messages { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; background: #f8fafc; }
-    .msg { max-width: 98%; padding: 9px 10px; border-radius: 10px; line-height: 1.44; font-size: 11.6px; word-break: break-word; }
+    #chat-messages { flex: 1; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; -webkit-overflow-scrolling: touch; }
+    .msg { max-width: 98%; padding: 9px 10px; border-radius: 10px; line-height: 1.44; font-size: 11.5px; word-break: break-word; }
     .msg.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; max-width: 88%; }
     .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border-strong); color: var(--text-main); border-bottom-left-radius: 3px; width: 100%; }
     .msg.bot.refusal { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
+    .fallback-note { margin-top: 5px; font-size: 9.8px; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 3px 6px; }
+    .vertex-badge { display: inline-block; font-size: 9px; font-weight: 800; color: #1d4ed8; background: #dbeafe; border-radius: 4px; padding: 1px 5px; margin-bottom: 4px; }
 
-    /* Embedded Chatbot Itemized Table */
     .chat-tbl-wrap { max-height: 210px; overflow: auto; margin: 7px 0; border: 1px solid var(--border); border-radius: 6px; }
-    table.chat-tbl { width: 100%; border-collapse: collapse; font-size: 10.3px; }
-    table.chat-tbl th { position: sticky; top: 0; background: #1b365d; color: #fff; padding: 4px 5px; text-align: left; font-size: 9.5px; }
+    table.chat-tbl { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+    table.chat-tbl th { position: sticky; top: 0; background: #1b365d; color: #fff; padding: 4px 5px; text-align: left; font-size: 9.3px; }
     table.chat-tbl th.num, table.chat-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.chat-tbl td { padding: 4px 5px; border-bottom: 1px solid var(--border); }
     table.chat-tbl tr.c-row { cursor: pointer; }
     table.chat-tbl tr.c-row:hover { background: var(--accent-soft); }
     table.chat-tbl tr.c-tot td { background: #e8eef5; font-weight: 800; border-top: 1.5px solid #1b365d; }
 
-    /* Chatbot Action Bar (Excel Download / Jump BQ / Open Diagram) */
     .chat-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
     .act-btn {
       background: #0f172a; color: #fff; border: none; border-radius: 6px;
-      padding: 4px 8px; font-size: 10.3px; font-weight: 700; cursor: pointer;
+      padding: 6px 9px; font-size: 10.3px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
     }
     .act-btn.excel { background: #047857; }
@@ -217,34 +261,74 @@
     .act-btn.diag { background: #0284c7; }
     .act-btn:hover { filter: brightness(1.12); }
 
-    .cite-wrap { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-    .cite-pill { font-family: var(--font-mono); font-size: 9.6px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid rgba(2,132,199,0.32); border-radius: 4px; padding: 2px 6px; cursor: pointer; }
-    .cite-pill:hover { background: var(--accent); color: #fff; }
     .chat-form { padding: 7px 9px; border-top: 1px solid var(--border); display: flex; gap: 5px; background: #fff; flex-shrink: 0; }
-    .chat-input { flex: 1; border: 1px solid var(--border-strong); border-radius: 7px; padding: 7px 9px; font-size: 12px; outline: none; }
-    .chat-send { background: var(--accent); color: #fff; font-weight: 800; border: none; border-radius: 7px; padding: 0 13px; font-size: 12px; cursor: pointer; }
+    .chat-input { flex: 1; border: 1px solid var(--border-strong); border-radius: 7px; padding: 7px 10px; font-size: 12.5px; outline: none; }
+    .chat-send { background: var(--accent); color: #fff; font-weight: 800; border: none; border-radius: 7px; padding: 0 14px; font-size: 12px; cursor: pointer; min-width: 54px; }
+
+    /* BULK DIMS (Picture + Dimension Explorer) */
+    .bulk-filters {
+      display: flex; gap: 4px; padding: 6px 8px; overflow-x: auto; scrollbar-width: none;
+      border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0;
+    }
+    .bulk-filters::-webkit-scrollbar { display: none; }
+    .bulk-pill {
+      background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 99px;
+      padding: 5px 10px; font-size: 10.4px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .bulk-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    #bulk-content { flex: 1; overflow-y: auto; padding: 9px; display: flex; flex-direction: column; gap: 8px; background: #f1f5f9; -webkit-overflow-scrolling: touch; }
+    .bulk-pic-card { background: #fff; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .bulk-pic-head {
+      padding: 7px 10px; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; flex-wrap: wrap;
+    }
+    .bulk-pic-head .sub { font-size: 9.8px; color: #bae6fd; font-weight: 600; font-family: var(--font-mono); }
+    .bulk-svg-wrap { padding: 8px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .bulk-svg-wrap svg { width: 100%; height: auto; max-height: 225px; display: block; }
+    .bulk-svg-wrap svg polygon.bp-rm { cursor: pointer; transition: filter 0.12s; }
+    .bulk-svg-wrap svg polygon.bp-rm:hover { filter: brightness(0.9); stroke-width: 0.08; }
+    .bulk-preview-img { width: 100%; display: block; cursor: pointer; max-height: 210px; object-fit: cover; object-position: top; }
+    .dim-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 7px; }
+    .dim-card {
+      background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 9px;
+      cursor: pointer; transition: border-color 0.12s, box-shadow 0.12s;
+    }
+    .dim-card:hover { border-color: var(--accent); box-shadow: 0 3px 10px rgba(2,132,199,0.14); }
+    .dim-card.selected { border-color: #dc2626; background: #fef2f2; }
+    .dim-card-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; margin-bottom: 3px; }
+    .dim-card-title { font-weight: 800; font-size: 11px; color: var(--navy); }
+    .dim-card-qty { font-family: var(--font-mono); font-weight: 800; font-size: 11px; color: var(--accent-dark); white-space: nowrap; }
+    .dim-chips { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0; }
+    .d-chip { background: #e2e8f0; color: #0f172a; font-family: var(--font-mono); font-size: 9.4px; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
+    .d-chip.green { background: #d1fae5; color: #065f46; }
+    .d-chip.amber { background: #fef3c7; color: #92400e; }
+    .dim-card-expr { font-size: 9.6px; color: var(--text-sub); line-height: 1.32; font-family: var(--font-mono); }
 
     /* Inspector + 2D Drawing Reverse-Lookup */
     #inspector-card { padding: 8px 10px; border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0; }
     .insp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-    .insp-id { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent-dark); }
-    .insp-name { font-size: 12px; font-weight: 700; margin-top: 1px; }
-    .insp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 9.8px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); background: var(--card-bg); white-space: nowrap; }
-    .insp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
-    .insp-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
-    .insp-stat-k { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
-    .insp-stat-v { font-size: 11.4px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
-    .insp-qa { margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: var(--warn-bg); border-left: 3px solid var(--warn-border); font-size: 10.6px; line-height: 1.38; color: #78350f; }
+    .insp-id { font-family: var(--font-mono); font-size: 10.6px; font-weight: 800; color: var(--accent-dark); word-break: break-all; }
+    .insp-name { font-size: 11.4px; font-weight: 700; margin-top: 1px; }
+    .insp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 9.6px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); background: var(--card-bg); white-space: nowrap; flex-shrink: 0; }
+    .insp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .insp-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 5px; }
+    .insp-stat-k { font-size: 8.8px; color: var(--text-muted); font-weight: 700; }
+    .insp-stat-v { font-size: 10.6px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .insp-qa { margin-top: 5px; padding: 5px 8px; border-radius: 6px; background: var(--warn-bg); border-left: 3px solid var(--warn-border); font-size: 10px; line-height: 1.35; color: #78350f; }
 
-    .drawing-toolbar { padding: 6px 9px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
-    .sheet-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-    .sheet-tab { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 5px; padding: 3px 7px; font-size: 10.2px; font-weight: 700; cursor: pointer; }
+    .drawing-toolbar { padding: 5px 8px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .sheet-tabs { display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+    .sheet-tabs::-webkit-scrollbar { display: none; }
+    .sheet-tab { background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong); border-radius: 5px; padding: 4px 7px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .sheet-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sheet-tab.dims { border-color: #047857; color: #047857; }
+    .sheet-tab.dims.active { background: #047857; color: #fff; }
     .sheet-tab.archsd { border-color: #0284c7; color: #0369a1; }
     .sheet-tab.archsd.active { background: #0284c7; color: #fff; }
-    .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10.3px; }
-    .z-btn { background: #fff; border: 1px solid var(--border-strong); border-radius: 5px; padding: 2px 7px; font-size: 10.2px; font-weight: 700; cursor: pointer; }
-    #drawing-viewport { flex: 1; position: relative; overflow: hidden; background: #e2e8f0; cursor: grab; touch-action: none; min-height: 210px; }
+    .sheet-tab.has-hit::after { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #dc2626; margin-left: 4px; vertical-align: middle; }
+    .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10px; }
+    .z-btn { background: #fff; border: 1px solid var(--border-strong); border-radius: 5px; padding: 3px 8px; font-size: 10.2px; font-weight: 700; cursor: pointer; }
+    #drawing-viewport { flex: 1; position: relative; overflow: hidden; background: #e2e8f0; cursor: grab; touch-action: none; min-height: 180px; }
     #drawing-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; user-select: none; }
     #drawing-img { display: block; width: 100%; height: auto; pointer-events: none; }
     #drawing-bbox {
@@ -252,57 +336,121 @@
       box-shadow: 0 0 0 2px rgba(255,255,255,0.88), 0 0 14px rgba(220,38,38,0.55);
       border-radius: 3px; pointer-events: none; display: none;
     }
-    #drawing-pin { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff; font-family: var(--font-mono); font-size: 9.2px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+    #drawing-pin { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff; font-family: var(--font-mono); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
     #drawing-poly-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
     #drawing-poly-svg polygon.poly-hit { fill: transparent; stroke: rgba(2,132,199,0); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: auto; cursor: pointer; transition: fill 0.12s ease, stroke 0.12s ease; }
-    #drawing-poly-svg polygon.poly-hit:hover { fill: rgba(2,132,199,0.20); stroke: #0284c7; stroke-width: 2.2; }
-    #drawing-poly-svg polygon.poly-selected { fill: rgba(220,38,38,0.22); stroke: #dc2626; stroke-width: 2.8; vector-effect: non-scaling-stroke; pointer-events: none; filter: drop-shadow(0 0 6px rgba(220,38,38,0.55)); }
-    #drawing-poly-pin { position: absolute; transform: translate(-50%, -128%); background: #dc2626; color: #fff; font-family: var(--font-mono); font-size: 9.4px; font-weight: 800; padding: 2px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; display: none; z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,0.32); }
-    .sheet-tab.has-hit::after { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #dc2626; margin-left: 4px; vertical-align: middle; }
+    #drawing-poly-svg polygon.poly-hit:hover { fill: rgba(2,132,199,0.22); stroke: #0284c7; stroke-width: 2.2; }
+    #drawing-poly-svg polygon.poly-selected { fill: rgba(220,38,38,0.24); stroke: #dc2626; stroke-width: 2.8; vector-effect: non-scaling-stroke; pointer-events: none; filter: drop-shadow(0 0 6px rgba(220,38,38,0.55)); }
+    #drawing-poly-pin { position: absolute; transform: translate(-50%, -128%); background: #dc2626; color: #fff; font-family: var(--font-mono); font-size: 9.2px; font-weight: 800; padding: 2px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; display: none; z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,0.32); }
 
     /* Table & BQ Tabs */
     .table-tools { padding: 7px 9px; display: flex; gap: 5px; border-bottom: 1px solid var(--border); background: #f8fafc; flex-shrink: 0; }
-    .search-input, .select-input { background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 7px; font-size: 11.2px; outline: none; }
+    .search-input, .select-input { background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 6px; padding: 5px 7px; font-size: 11px; outline: none; }
     .search-input { flex: 1; }
-    .table-wrap { flex: 1; overflow: auto; background: #fff; }
-    table.q-table { width: 100%; border-collapse: collapse; font-size: 10.8px; }
-    table.q-table thead th { position: sticky; top: 0; z-index: 2; background: #f1f5f9; color: var(--text-sub); text-align: left; padding: 6px; font-size: 9.8px; font-weight: 800; text-transform: uppercase; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+    .table-wrap { flex: 1; overflow: auto; background: #fff; -webkit-overflow-scrolling: touch; }
+    table.q-table { width: 100%; border-collapse: collapse; font-size: 10.4px; }
+    table.q-table thead th { position: sticky; top: 0; z-index: 2; background: #f1f5f9; color: var(--text-sub); text-align: left; padding: 6px 5px; font-size: 9.2px; font-weight: 800; text-transform: uppercase; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
     table.q-table th.num, table.q-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.q-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; }
     table.q-table tbody tr:hover { background: var(--accent-soft); }
     table.q-table tbody tr.selected { background: rgba(2,132,199,0.16); box-shadow: inset 3px 0 0 var(--accent); }
-    table.q-table tbody td { padding: 5px 6px; vertical-align: top; }
-    .bq-card { margin: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #fff; }
-    .bq-head { background: var(--navy); color: #fff; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 11.3px; cursor: pointer; }
+    table.q-table tbody td { padding: 5px; vertical-align: top; }
+    .bq-card { margin: 8px 9px; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #fff; }
+    .bq-head { background: var(--navy); color: #fff; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 11px; cursor: pointer; gap: 6px; }
     .bq-head.active-trade { background: #0284c7; }
-    .table-summary-bar { padding: 7px 10px; border-top: 1px solid var(--border-strong); background: #f8fafc; font-size: 10.6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
+    .table-summary-bar { padding: 6px 10px; border-top: 1px solid var(--border-strong); background: #f8fafc; font-size: 10.4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
 
-    /* Modal (QA Renders & ArchSD Original Book Diagrams) */
+    /* Modal */
     .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,0.74); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-bg.open { display: flex; }
-    .modal-box { background: #fff; border-radius: 12px; max-width: 960px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-    .qa-grid { padding: 12px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 980px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .qa-grid { padding: 12px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
     .qa-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #f8fafc; }
     .qa-card img { width: 100%; display: block; }
-    .qa-cap { padding: 6px 9px; font-size: 11px; font-weight: 700; }
+    .qa-cap { padding: 6px 9px; font-size: 10.8px; font-weight: 700; }
 
     #app-footer {
       position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-h);
       background: rgba(255,255,255,0.95); border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-      font-size: 10.5px; color: var(--text-sub); z-index: 45; gap: 8px;
+      font-size: 10px; color: var(--text-sub); z-index: 45; gap: 8px;
     }
     #disclaimer-text { color: #92400e; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    @media (max-width: 1180px) { .kpi-strip { display: none; } :root { --left-w: 250px; --right-w: 420px; } }
-    @media (max-width: 880px) {
-      .mobile-toggles { display: flex; }
-      #left-panel { width: min(88vw, 310px); transform: translateX(calc(-100% - 20px)); }
-      #left-panel.open { transform: translateX(0); }
-      #right-panel { width: min(96vw, 460px); transform: translateX(calc(100% + 20px)); }
-      #right-panel.open { transform: translateX(0); }
-      #cam-bar { left: 10px; bottom: calc(var(--footer-h) + 8px); }
-      .mode-btn { padding: 5px 8px; font-size: 10.4px; }
+    @media (max-width: 1220px) { .kpi-strip { display: none; } :root { --left-w: 245px; --right-w: 440px; } }
+
+    /* =====================================================================
+       MOBILE-FIRST SPLIT-SCREEN BOTTOM SHEET UX (<= 900px: Phones / QR Demo)
+       ===================================================================== */
+    @media (max-width: 900px) {
+      :root { --header-h: 50px; }
+      #app-footer { display: none; }
+      #cam-bar { display: none; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 11.4px; }
+      #viewport { top: var(--header-h); bottom: calc(var(--mob-nav-h) + env(safe-area-inset-bottom)); }
+      #mode-bar { top: calc(var(--header-h) + 7px); padding: 3px; max-width: calc(100vw - 12px); }
+      .mode-btn { padding: 6px 10px; font-size: 10.6px; }
+      #hl-banner { top: calc(var(--header-h) + 46px); font-size: 10.4px; padding: 3px 9px; }
+
+      .side-panel {
+        left: 0 !important; right: 0 !important; top: auto !important;
+        width: 100vw !important; border-radius: 16px 16px 0 0;
+        bottom: calc(var(--mob-nav-h) + env(safe-area-inset-bottom)) !important;
+        border-left: none; border-right: none; border-bottom: none;
+        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+        transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease;
+        z-index: 38;
+      }
+      .side-panel.mob-hidden { transform: translateY(115%); pointer-events: none; }
+      .side-panel.mob-peek { height: 48px; }
+      .side-panel.mob-half { height: 46vh; }
+      .side-panel.mob-full { height: calc(81vh - env(safe-area-inset-bottom)); }
+      .side-panel.mob-peek > :not(.mob-sheet-grabber) { display: none !important; }
+
+      .mob-sheet-grabber {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 6px 12px; background: #f8fafc; border-bottom: 1px solid var(--border);
+        flex-shrink: 0; gap: 6px; touch-action: none; user-select: none; min-height: 46px;
+      }
+      .grab-pill-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: 1; }
+      .grab-handle { width: 38px; height: 4px; background: #94a3b8; border-radius: 99px; }
+      .grab-title { font-size: 11px; font-weight: 800; color: var(--navy); }
+      .snap-btns { display: flex; gap: 4px; }
+      .snap-btn {
+        background: #fff; color: var(--text-sub); border: 1px solid var(--border-strong);
+        border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; min-height: 32px;
+      }
+      .snap-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+      #left-panel .panel-head { display: none; }
+      .tab-bar { display: flex; overflow-x: auto; scrollbar-width: none; padding: 4px 6px; }
+      .tab-bar::-webkit-scrollbar { display: none; }
+      .tab-btn { flex: 1; min-width: 68px; font-size: 10.2px; padding: 7px 4px; }
+
+      /* Prevent iOS Safari zoom on input focus */
+      .chat-input, .search-input, .select-input, .vx-url { font-size: 16px !important; }
+      .quick-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .quick-chips::-webkit-scrollbar { display: none; }
+      .q-chip { flex-shrink: 0; padding: 6px 10px; font-size: 11px; }
+      .dim-card-grid { grid-template-columns: 1fr; }
+      .insp-grid { grid-template-columns: repeat(2, 1fr); }
+
+      #mob-nav {
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0;
+        height: calc(var(--mob-nav-h) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-strong); z-index: 50;
+      }
+      .mnav-btn {
+        background: transparent; border: none; color: var(--text-sub);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        font-size: 9.8px; font-weight: 800; min-height: 44px; cursor: pointer;
+      }
+      .mnav-btn .ico { font-size: 15px; line-height: 1; }
+      .mnav-btn.active { color: var(--accent-dark); background: rgba(2,132,199,0.08); }
     }
   </style>
 
@@ -318,51 +466,57 @@
 <body>
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;">Loading v3 Draco BIM Model &amp; Audited ArchSD QTO...</div>
+    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;text-align:center;padding:0 20px;">Loading v3 Draco BIM Model &amp; Bulk Dimension Data...</div>
   </div>
 
   <header id="app-header">
     <div class="brand">
-      <span class="brand-badge">HKIS QSD CPD<span class="brand-v2">v3.0 · 10/10 QA</span></span>
+      <span class="brand-badge">HKIS QSD CPD<span class="brand-v2">v3 · Bulk Dims</span></span>
       <div class="brand-text">
         <div class="brand-title" id="hdr-project">Loading project...</div>
-        <div class="brand-sub" id="hdr-sub">ArchSD BIM Guide v3.1 + MODBQ 2022 · 1-to-1 QTO &amp; 2D Reverse-Lookup</div>
+        <div class="brand-sub" id="hdr-sub">ArchSD BIM Guide v3.1 + MODBQ 2022 · Visual Picture + Dimension Check</div>
       </div>
     </div>
     <div class="kpi-strip" id="kpi-strip"></div>
-    <div class="mobile-toggles">
-      <button class="btn-pill" id="btn-mob-ctrl">Controls</button>
-      <button class="btn-pill" id="btn-mob-data">AI / BQ / 2D</button>
-    </div>
   </header>
 
   <div id="mode-bar">
     <button class="mode-btn active" id="btn-mode-full">Full Building</button>
-    <button class="mode-btn" id="btn-mode-a012">Open Typical Floor (A012)</button>
+    <button class="mode-btn" id="btn-mode-a012">4/F Room-by-Room</button>
     <button class="mode-btn" id="btn-mode-gfa">GFA Overlay: OFF</button>
+    <button class="mode-btn dims-on" id="btn-mode-dims">3D Dims: AUTO</button>
   </div>
 
   <div id="hl-banner">
     <span id="hl-text">Highlighted 0 meshes</span>
-    <button id="hl-clear">Clear Highlight / Reset View</button>
+    <button id="hl-clear">Clear / Reset</button>
   </div>
 
   <div id="viewport"></div>
+  <div id="dim-labels-layer"></div>
   <div id="hover-tip"></div>
 
   <div id="cam-bar">
     <button class="cam-btn" data-cam="iso">Exterior Iso</button>
     <button class="cam-btn" data-cam="a012_top">A012 Top Plan</button>
-    <button class="cam-btn" data-cam="flats">Flats 1–3 Close-Up</button>
+    <button class="cam-btn" data-cam="flats">Flats 1–3</button>
     <button class="cam-btn" data-cam="core">Core &amp; Stairs</button>
-    <button class="cam-btn" id="btn-open-qa">QA Renders</button>
+    <button class="cam-btn" id="btn-open-qa">QA Plates</button>
   </div>
 
-  <!-- Left Panel -->
-  <aside class="side-panel" id="left-panel">
+  <!-- Left Panel (3D Controls) -->
+  <aside class="side-panel mob-hidden mob-half" id="left-panel">
+    <div class="mob-sheet-grabber" data-sheet="left">
+      <div class="grab-pill-wrap"><div class="grab-handle"></div><div class="grab-title">3D Layers &amp; Underlay Controls</div></div>
+      <div class="snap-btns">
+        <button class="snap-btn" data-snap="peek">Peek</button>
+        <button class="snap-btn active" data-snap="half">Split 3D</button>
+        <button class="snap-btn" data-snap="full">Full</button>
+      </div>
+    </div>
     <div class="panel-head">
       <span class="panel-title">ArchSD 3D Controls</span>
-      <button class="btn-pill" id="btn-reset-all" style="padding:3px 7px;font-size:10.2px;">Reset</button>
+      <button class="btn-pill" id="btn-reset-all" style="padding:3px 7px;font-size:10px;">Reset</button>
     </div>
     <div class="panel-scroll">
       <div class="ctrl-section">
@@ -399,46 +553,75 @@
       <div class="ctrl-section">
         <div class="ctrl-label"><span>Excel QS Deliverables</span></div>
         <div style="display:flex;flex-direction:column;gap:5px;">
-          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Download Tower_Measurement_Sheet.xlsx</a>
-          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>Download Tower_BQ.xlsx (MODBQ 2022)</a>
+          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Tower_Measurement_Sheet.xlsx (w/ Diagrams)</a>
+          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>Tower_BQ.xlsx (MODBQ 2022)</a>
+          <button class="act-btn diag" id="btn-open-qa-mob" type="button">View 6-Zone QA Plates</button>
         </div>
       </div>
     </div>
   </aside>
 
-  <!-- Right Panel: AI Chatbot + 2D Reverse-Lookup + Breakdown + MODBQ 2022 -->
-  <aside class="side-panel" id="right-panel">
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="chat">AI QTO Chat</button>
-      <button class="tab-btn" data-tab="inspector">2D &amp; ArchSD</button>
-      <button class="tab-btn" data-tab="table">QTO Table</button>
-      <button class="tab-btn" data-tab="bq">MODBQ 2022</button>
+  <!-- Right Panel (5 Tabs: AI Chat | Bulk Dims | 2D & ArchSD | MODBQ 2022 | Dim Sheet) -->
+  <aside class="side-panel mob-half" id="right-panel">
+    <div class="mob-sheet-grabber" data-sheet="right">
+      <div class="grab-pill-wrap"><div class="grab-handle"></div><div class="grab-title" id="mob-sheet-title">Bulk Dims · AI · 2D CAD</div></div>
+      <div class="snap-btns">
+        <button class="snap-btn" data-snap="peek">Peek</button>
+        <button class="snap-btn active" data-snap="half">Split 3D</button>
+        <button class="snap-btn" data-snap="full">Full</button>
+      </div>
     </div>
 
-    <!-- TAB 1: AI QS QTO Chatbot -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="chat">AI Chat</button>
+      <button class="tab-btn" data-tab="bulk">Bulk Dims</button>
+      <button class="tab-btn" data-tab="inspector">2D &amp; ArchSD</button>
+      <button class="tab-btn" data-tab="bq">MODBQ</button>
+      <button class="tab-btn" data-tab="table">Dim Sheet</button>
+    </div>
+
+    <!-- TAB 1: AI QS QTO Chatbot + Vertex AI Switcher -->
     <section class="tab-pane active" id="tab-chat">
       <div class="chat-header-info">
-        <span>3D Highlight + ArchSD Cl./Page + Filtered Excel</span>
-        <span class="mode-pill" id="chat-mode-pill">Zero-API ArchSD RAG</span>
+        <span>3D Highlight + ArchSD Ref + Filtered Excel</span>
+        <button class="mode-pill" id="chat-mode-pill" type="button">Static RAG ▾</button>
+      </div>
+      <div id="vertex-cfg-drawer">
+        <div class="vx-row">
+          <strong style="color:#1e3a8a;">AI Backend Engine:</strong>
+          <button class="vx-btn active" id="vx-btn-static" type="button">Zero-Cost Static</button>
+          <button class="vx-btn" id="vx-btn-live" type="button">Vertex AI (Cloud Run)</button>
+        </div>
+        <div class="vx-row">
+          <input type="url" class="vx-url" id="vertex-url-input" placeholder="https://hkis-cpd-qto-vertex-xxx.a.run.app" />
+          <button class="vx-btn active" id="vx-btn-test" type="button">Test /health</button>
+        </div>
+        <div id="vertex-status">Static mode active (0 API cost for QR-code CPD attendees). Paste Cloud Run URL or use ?api=... to enable live Vertex AI.</div>
       </div>
       <div class="quick-chips" id="quick-chips"></div>
       <div id="chat-messages"></div>
       <form class="chat-form" id="chat-form" autocomplete="off">
-        <input type="text" class="chat-input" id="chat-input" placeholder="e.g. floor finishes in typical floor / Flat 1 / MODBQ.6 / C041..." />
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask: Flat 1 dims / floor finishes / MODBQ.6..." />
         <button type="submit" class="chat-send">Ask</button>
       </form>
     </section>
 
-    <!-- TAB 2: Element Inspector + Zoomable 2D BD Drawing & ArchSD Book Diagram -->
+    <!-- TAB 2: Visual "Picture + Dimension" Bulk-Check Explorer -->
+    <section class="tab-pane" id="tab-bulk">
+      <div class="bulk-filters" id="bulk-filters"></div>
+      <div id="bulk-content"></div>
+    </section>
+
+    <!-- TAB 3: Element Inspector + Zoomable 2D BD Drawing (incl. Annotated Dim Plans!) -->
     <section class="tab-pane" id="tab-inspector">
       <div id="inspector-card">
-        <div style="font-size:11.2px;color:var(--text-sub);">Click any 3D mesh, chatbot citation, or table row to inspect ArchSD SMM4 formulas, BD drawing red highlight box, and original ArchSD book diagram.</div>
+        <div style="font-size:11px;color:var(--text-sub);">Tap any 3D element, Bulk-Dim card, or 2D room polygon to inspect explicit <strong>L × W × H</strong> dimensions &amp; ArchSD citations.</div>
       </div>
       <div class="drawing-toolbar">
         <div class="sheet-tabs" id="sheet-tabs"></div>
         <div class="zoom-row">
-          <span id="drawing-sheet-title" style="font-weight:800;">A012 Typical Floor Plan</span>
-          <div style="display:flex;gap:3px;">
+          <span id="drawing-sheet-title" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">A012 Annotated Dims</span>
+          <div style="display:flex;gap:3px;flex-shrink:0;">
             <button class="z-btn" id="btn-d-focus">Focus</button>
             <button class="z-btn" id="btn-d-fit">Fit</button>
             <button class="z-btn" id="btn-d-zin">+</button>
@@ -448,7 +631,7 @@
       </div>
       <div id="drawing-viewport">
         <div id="drawing-stage">
-          <img id="drawing-img" alt="Original BD Sheet or ArchSD Book Diagram" />
+          <img id="drawing-img" alt="Original or Annotated BD Drawing" />
           <svg id="drawing-poly-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
           <div id="drawing-poly-pin"></div>
           <div id="drawing-bbox"><div id="drawing-pin"></div></div>
@@ -456,18 +639,30 @@
       </div>
     </section>
 
-    <!-- TAB 3: Itemized QTO Breakdown Table -->
+    <!-- TAB 4: Live ArchSD Model BoQ 2022 Trade Bills -->
+    <section class="tab-pane" id="tab-bq">
+      <div class="table-tools" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <span style="font-weight:800;font-size:11px;color:var(--navy);">MODBQ 2022 (60 Items)</span>
+        <div style="display:flex;gap:4px;">
+          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Dim Sheet .xlsx</a>
+          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>BQ .xlsx</a>
+        </div>
+      </div>
+      <div class="table-wrap" id="bq-container" style="background:#f8fafc;padding-bottom:10px;"></div>
+    </section>
+
+    <!-- TAB 5: Itemized 4-Column Taking-Off Dim Sheet -->
     <section class="tab-pane" id="tab-table">
       <div class="table-tools">
-        <input type="text" class="search-input" id="table-search" placeholder="Search mesh_id, room, clause, MODBQ..." />
+        <input type="text" class="search-input" id="table-search" placeholder="Search room, mesh_id, Flat01, MODBQ..." />
         <select class="select-input" id="trade-filter"></select>
       </div>
       <div class="table-wrap">
         <table class="q-table">
           <thead>
             <tr>
-              <th>Mesh ID / Level</th>
-              <th>MODBQ / Clause</th>
+              <th>Element / Level</th>
+              <th>Dimensions (L × W × H)</th>
               <th class="num">Qty/F</th>
               <th class="num">Total</th>
               <th>Unit</th>
@@ -478,21 +673,18 @@
       </div>
       <div class="table-summary-bar" id="table-summary-bar"></div>
     </section>
-
-    <!-- TAB 4: Live ArchSD Model BoQ 2022 Trade Summary -->
-    <section class="tab-pane" id="tab-bq">
-      <div class="table-tools" style="justify-content:space-between;align-items:center;">
-        <span style="font-weight:800;font-size:11.5px;color:var(--navy);">ArchSD Model BoQ 2022 Trade Bills</span>
-        <div style="display:flex;gap:5px;">
-          <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Dim Paper .xlsx</a>
-          <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>Full BQ .xlsx</a>
-        </div>
-      </div>
-      <div class="table-wrap" id="bq-container" style="background:#f8fafc;padding-bottom:10px;"></div>
-    </section>
   </aside>
 
-  <!-- QA Renders Modal (6-Zone HK QS Consultant QA Audit Plates) -->
+  <!-- Mobile Bottom Navigation Bar (5 Large >=44px Tap Targets) -->
+  <nav id="mob-nav" aria-label="Mobile Navigation">
+    <button class="mnav-btn active" data-mnav="chat"><span class="ico">💬</span><span>AI Chat</span></button>
+    <button class="mnav-btn" data-mnav="bulk"><span class="ico">📐</span><span>Bulk Dims</span></button>
+    <button class="mnav-btn" data-mnav="inspector"><span class="ico">🗺️</span><span>2D Plan</span></button>
+    <button class="mnav-btn" data-mnav="bq"><span class="ico">📊</span><span>MODBQ</span></button>
+    <button class="mnav-btn" data-mnav="layers"><span class="ico">🧱</span><span>3D Layers</span></button>
+  </nav>
+
+  <!-- QA Renders Modal -->
   <div class="modal-bg" id="qa-modal">
     <div class="modal-box">
       <div class="panel-head">
@@ -500,12 +692,12 @@
         <button class="btn-pill" id="btn-close-qa">Close</button>
       </div>
       <div class="qa-grid">
-        <div class="qa-card"><a href="./qa/QA_Zone1_Core_ScissorStairs_Lifts.png" target="_blank"><img src="./qa/QA_Zone1_Core_ScissorStairs_Lifts.png" loading="lazy" alt="Zone 1 Core & Scissor Stairs" /></a><div class="qa-cap">Zone 1 — Central Core, ST-01/ST-02 Scissor Stairs, D4 Fire Doors &amp; Lifts L1–L3</div></div>
-        <div class="qa-card"><a href="./qa/QA_Zone2_NW_Suites_Flats_01_07.png" target="_blank"><img src="./qa/QA_Zone2_NW_Suites_Flats_01_07.png" loading="lazy" alt="Zone 2 NW Suites" /></a><div class="qa-cap">Zone 2 — NW Suites (Flats 1 &amp; 7: Enclosed KIT, MBR/BR Doors &amp; Lintels)</div></div>
-        <div class="qa-card"><a href="./qa/QA_Zone3_North_Mid_Flats_02_03.png" target="_blank"><img src="./qa/QA_Zone3_North_Mid_Flats_02_03.png" loading="lazy" alt="Zone 3 North-Mid" /></a><div class="qa-cap">Zone 3 — North-Mid Units (Flats 2 &amp; 3 + Pipe Ducts &amp; Balconies)</div></div>
-        <div class="qa-card"><a href="./qa/QA_Zone4_South_Mid_Flats_08_09_10_11.png" target="_blank"><img src="./qa/QA_Zone4_South_Mid_Flats_08_09_10_11.png" loading="lazy" alt="Zone 4 South-Mid" /></a><div class="qa-cap">Zone 4 — South-Mid Units (Flats 8–11 + WMC / TLD / PD Cabinets)</div></div>
-        <div class="qa-card"><a href="./qa/QA_Zone5_SE_Suites_Flats_04_05_06_12.png" target="_blank"><img src="./qa/QA_Zone5_SE_Suites_Flats_04_05_06_12.png" loading="lazy" alt="Zone 5 SE Suites" /></a><div class="qa-cap">Zone 5 — SE Wing Suites (Flats 4, 5, 6 &amp; 12 — Corner Windows &amp; Balustrades)</div></div>
-        <div class="qa-card"><a href="./qa/QA_Zone6_Exterior_Facade_Windows_Balconies.png" target="_blank"><img src="./qa/QA_Zone6_Exterior_Facade_Windows_Balconies.png" loading="lazy" alt="Zone 6 Exterior Facade vs A021" /></a><div class="qa-cap">Zone 6 — Exterior Facade Parity (3/F–22/F) vs. Statutory BD Elevation A (A021)</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone1_Core_ScissorStairs_Lifts.png" target="_blank"><img src="./qa/QA_Zone1_Core_ScissorStairs_Lifts.png" loading="lazy" alt="Zone 1 Core & Scissor Stairs" /></a><div class="qa-cap">Zone 1 — Central Core, ST-01/ST-02 Scissor Stairs &amp; D4 Fire Doors</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone2_NW_Suites_Flats_01_07.png" target="_blank"><img src="./qa/QA_Zone2_NW_Suites_Flats_01_07.png" loading="lazy" alt="Zone 2 NW Suites" /></a><div class="qa-cap">Zone 2 — NW Suites (Flats 1 &amp; 7: Doors &amp; Lintels)</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone3_North_Mid_Flats_02_03.png" target="_blank"><img src="./qa/QA_Zone3_North_Mid_Flats_02_03.png" loading="lazy" alt="Zone 3 North-Mid" /></a><div class="qa-cap">Zone 3 — North-Mid Units (Flats 2 &amp; 3 + Balconies)</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone4_South_Mid_Flats_08_09_10_11.png" target="_blank"><img src="./qa/QA_Zone4_South_Mid_Flats_08_09_10_11.png" loading="lazy" alt="Zone 4 South-Mid" /></a><div class="qa-cap">Zone 4 — South-Mid Units (Flats 8–11 + Cabinets)</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone5_SE_Suites_Flats_04_05_06_12.png" target="_blank"><img src="./qa/QA_Zone5_SE_Suites_Flats_04_05_06_12.png" loading="lazy" alt="Zone 5 SE Suites" /></a><div class="qa-cap">Zone 5 — SE Wing Suites (Flats 4, 5, 6 &amp; 12)</div></div>
+        <div class="qa-card"><a href="./qa/QA_Zone6_Exterior_Facade_Windows_Balconies.png" target="_blank"><img src="./qa/QA_Zone6_Exterior_Facade_Windows_Balconies.png" loading="lazy" alt="Zone 6 Exterior Facade vs A021" /></a><div class="qa-cap">Zone 6 — Exterior Facade Parity vs. BD Elevation A (A021)</div></div>
       </div>
     </div>
   </div>
@@ -524,33 +716,35 @@
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const fmt = (n, d = 2) => (n === null || n === undefined || Number.isNaN(n))
+    const fmt = (n, d = 2) => (n === null || n === undefined || Number.isNaN(Number(n)))
       ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const isMobile = () => window.innerWidth <= 900;
 
     const MODBQ_TITLES = {
-      'MODBQ.6':  'Bill 6 — Concrete Works (SMM4)',
+      'MODBQ.6':  'Bill 6 — Concrete & Formwork (SMM4)',
       'MODBQ.7':  'Bill 7 — Brickwork & Blockwork',
       'MODBQ.12': 'Bill 12 — Wood Works & Doors',
       'MODBQ.14': 'Bill 14 — Steel & Metal Works',
       'MODBQ.15': 'Bill 15 — Plastering & Paving (Finishes)',
       'MODBQ.18': 'Bill 18 — Glazing',
       'MODBQ.19': 'Bill 19 — Painting',
-      'MODBQ.20': 'Bill 20 — Landscaping',
     };
 
     // =========================================================================
-    // 1. PURE-JS FILTERED EXCEL (.xls SpreadsheetML with Live Excel Formulas!)
-    //    Works 100% client-side with ZERO external CDN or backend (even offline!)
+    // 1. PURE-JS FILTERED EXCEL (.xls SpreadsheetML w/ Explicit Dimensions!)
     // =========================================================================
     function downloadFilteredExcel(title, rows, filename) {
+      const headers = ['Element UID','3D Mesh ID','MODBQ','Level','Timesing','Dim L / Area','Dim W','Dim H / Thk','Adj / +Thresh','Shape Basis','Qty/Floor','Total Qty (Formula)','Unit','ArchSD Clause & Page','Explicit Dim Expr / Drawing Ref'];
       const xmlRows = [
-        `<Row ss:StyleID="Title"><Cell ss:MergeAcross="9"><Data ss:Type="String">${esc(title)} — ArchSD BIM Guide v3.1 QTO Breakdown</Data></Cell></Row>`,
-        `<Row ss:StyleID="Head">` +
-          ['Element UID','3D Mesh ID','MODBQ','Level','Timesing','Qty/Floor','Total Qty (Formula)','Unit','ArchSD Clause & Page','Formula / Drawing Ref']
-            .map(h => `<Cell><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + `</Row>`
+        `<Row ss:StyleID="Title"><Cell ss:MergeAcross="14"><Data ss:Type="String">${esc(title)} — ArchSD BIM Guide v3.1 Bulk Dim Check</Data></Cell></Row>`,
+        `<Row ss:StyleID="Head">` + headers.map(h => `<Cell><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + `</Row>`
       ];
       rows.forEach(e => {
+        const db = e.dim_breakdown || {};
+        const nCell = (v) => (v === null || v === undefined || Number.isNaN(Number(v)))
+          ? `<Cell><Data ss:Type="String"></Data></Cell>`
+          : `<Cell ss:StyleID="Num"><Data ss:Type="Number">${Number(v)}</Data></Cell>`;
         xmlRows.push(
           `<Row>` +
           `<Cell><Data ss:Type="String">${esc(e.element_uid)}</Data></Cell>` +
@@ -558,19 +752,21 @@
           `<Cell><Data ss:Type="String">${esc(e.modbq_trade)}</Data></Cell>` +
           `<Cell><Data ss:Type="String">${esc(e.level)}</Data></Cell>` +
           `<Cell ss:StyleID="Int"><Data ss:Type="Number">${Number(e.typical_multiplier || 1)}</Data></Cell>` +
+          nCell(db.dim_l) + nCell(db.dim_w) + nCell(db.dim_h) + nCell(db.dim_adj) +
+          `<Cell><Data ss:Type="String">${esc(db.shape_note || '')}</Data></Cell>` +
           `<Cell ss:StyleID="Num"><Data ss:Type="Number">${Number(e.qty_per_floor || 0)}</Data></Cell>` +
-          `<Cell ss:StyleID="Num" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">${Number(e.qty_total_tower || 0)}</Data></Cell>` +
+          `<Cell ss:StyleID="Num" ss:Formula="=RC[-7]*RC[-1]"><Data ss:Type="Number">${Number(e.qty_total_tower || 0)}</Data></Cell>` +
           `<Cell><Data ss:Type="String">${esc(e.unit)}</Data></Cell>` +
           `<Cell><Data ss:Type="String">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</Data></Cell>` +
-          `<Cell><Data ss:Type="String">${esc(e.formula_display)} | ${esc(e.drawing_ref)}</Data></Cell>` +
+          `<Cell><Data ss:Type="String">${esc(db.dim_expr || e.formula_display)} | ${esc(e.drawing_ref)}</Data></Cell>` +
           `</Row>`
         );
       });
-      if (rows.length > 0) {
+      if (rows.length > 0 && rows.every(r => r.unit === rows[0].unit)) {
         const n = rows.length;
         xmlRows.push(
           `<Row ss:StyleID="Tot">` +
-          `<Cell ss:MergeAcross="4"><Data ss:Type="String">TOTAL (${n} Measured Elements)</Data></Cell>` +
+          `<Cell ss:MergeAcross="9"><Data ss:Type="String">TOTAL (${n} Measured Elements)</Data></Cell>` +
           `<Cell ss:StyleID="Num" ss:Formula="=SUM(R[-${n}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>` +
           `<Cell ss:StyleID="Num" ss:Formula="=SUM(R[-${n}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>` +
           `<Cell><Data ss:Type="String">${esc(rows[0].unit)}</Data></Cell>` +
@@ -600,7 +796,7 @@
     }
 
     // =========================================================================
-    // 2. DATA LOADERS (Relative paths OR offline Base64)
+    // 2. DATA LOADERS
     // =========================================================================
     async function loadProjectData() {
       const el = document.getElementById('embedded-quantities');
@@ -631,7 +827,7 @@
     }
 
     // =========================================================================
-    // 3. ARCHSD QTO STATIC RAG CHATBOT ENGINE (Multi-Mesh Highlight + Excel + BQ + Diagram!)
+    // 3. ARCHSD QTO STATIC RAG ENGINE + VERTEX AI CLOUD RUN ADAPTER
     // =========================================================================
     class ArchSDQTOChatEngine {
       constructor(data) {
@@ -646,7 +842,6 @@
         const ql = q.toLowerCase();
         if (!q) return null;
 
-        // Detect flat filter (e.g. "Flat 1", "Flat A", "Flat06", "單位 1")
         let flatOwner = null;
         const fmNum = q.match(/(?:flat|unit|單位)\s*0?(\d{1,2})\b/i);
         const fmLet = q.match(/\bflat[\s_-]?([a-l])\b/i);
@@ -658,22 +853,17 @@
           if (n >= 1 && n <= 12) flatOwner = `Flat${String(n).padStart(2, '0')}`;
         }
 
-        // Direct mesh_id or element_uid match
         const exact = this.elements.find(e => ql.includes(e.mesh_id.toLowerCase()) || ql.includes(e.element_uid.toLowerCase()));
         if (exact) {
           return this.buildTableResponse({
             title: `Element QTO Detail: ${exact.mesh_id}`,
-            intro: `<strong>${esc(exact.modbq_item_desc)}</strong><br/>Formula: <code>${esc(exact.formula_display)}</code><br/>Citation: <strong>${esc(exact.archsd_citation)}</strong>`,
-            matched: [exact],
-            preferredView: exact.view_role.startsWith('room_') || exact.view_role.startsWith('a012_') ? 'a012' : 'full',
-            bqTrade: exact.modbq_trade,
-            diagramRef: exact.diagram_web_path || null,
-            diagramCaption: `${exact.archsd_citation}`,
-            excelName: `${exact.element_uid}_QTO.xls`
+            intro: `<strong>${esc(exact.modbq_item_desc)}</strong><br/>Dim: <code>${esc((exact.dim_breakdown || {}).dim_expr || exact.formula_display)}</code><br/>Citation: <strong>${esc(exact.archsd_citation)}</strong>`,
+            matched: [exact], bqTrade: exact.modbq_trade,
+            diagramRef: exact.diagram_web_path || './archsd_diagrams/p125.jpg',
+            diagramCaption: exact.archsd_citation, excelName: `${exact.element_uid}_QTO.xls`
           });
         }
 
-        // Direct MODBQ trade query (e.g. "MODBQ.15", "MODBQ.6", "Bill 15")
         const modMatch = q.match(/(?:modbq\.?|bill\s*)(\d{1,2})\b/i);
         if (modMatch) {
           const trade = `MODBQ.${parseInt(modMatch[1], 10)}`;
@@ -682,34 +872,25 @@
           if (matched.length) {
             return this.buildTableResponse({
               title: `${MODBQ_TITLES[trade] || trade} (${matched.length} Elements)`,
-              intro: `Matched <strong>${matched.length}</strong> ArchSD BIM elements under <strong>${trade}</strong>${flatOwner ? ` in <strong>${flatOwner}</strong>` : ''}. All matching 3D meshes are highlighted in the viewport.`,
-              matched,
-              preferredView: trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full',
-              bqTrade: trade,
-              diagramRef: matched[0].diagram_web_path,
-              diagramCaption: matched[0].archsd_citation,
+              intro: `Matched <strong>${matched.length}</strong> billable ArchSD elements under <strong>${trade}</strong>${flatOwner ? ` in <strong>${flatOwner}</strong>` : ''}.`,
+              matched, bqTrade: trade,
+              diagramRef: matched[0].diagram_web_path, diagramCaption: matched[0].archsd_citation,
               excelName: `${trade.replace('.','_')}_Breakdown.xls`
             });
           }
         }
 
-        // 1) Skirting (MODBQ.15)
         if (/(skirting|腳線)/i.test(q)) {
           const matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_skirting');
           const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
           return this.buildTableResponse({
-            title: 'Internal 100mm Skirting (MODBQ.15 — Cl. 4.10.2.2 & 4.10.3)',
-            intro: `<strong>ArchSD Clauses 4.10.2.2 &amp; 4.10.3 (Book p.125–128):</strong> Highlighted 100mm timber/homogeneous tile skirting around dry rooms &amp; lift lobby (net of door openings) totaling <strong>${fmt(tot, 2)} m</strong> across 20 residential storeys.`,
-            matched,
-            preferredView: 'a012',
-            bqTrade: 'MODBQ.15',
-            diagramRef: './archsd_diagrams/p128.jpg',
-            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.3, Book p.128 (Opening & Skirting Adjustments)',
-            excelName: 'Skirting_MODBQ15.xls'
+            title: 'Internal 100mm Skirting (MODBQ.15)',
+            intro: `<strong>ArchSD Cl. 4.10.2.2 &amp; 4.10.3 (p.125–128):</strong> Net skirting = <strong>${fmt(tot, 2)} m</strong> across 20 residential storeys.`,
+            matched, bqTrade: 'MODBQ.15', diagramRef: './archsd_diagrams/p128.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Cl. 4.10.3 (p.128)', excelName: 'Skirting_MODBQ15.xls'
           });
         }
 
-        // 2) Floor Finishes (in Typical Floor or specific Flat!) — excludes non-billable Lift Shaft voids L1-L3!
         if (/(floor finish|floor finishes|地台飾面|地板|地磚|paving|4\.10\.2\.2|p\.?125)/i.test(q) || (/(finishes|飾面)/i.test(q) && !/(wall finish|wall tile|ceiling finish|牆身|天花)/i.test(q))) {
           let matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_floor');
           if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
@@ -717,185 +898,162 @@
           if (/(balcon|露台)/i.test(q)) matched = matched.filter(e => e.room_type === 'Balcony' || e.room_type === 'UtilityPlat');
           const perF = matched.reduce((a, e) => a + e.qty_per_floor, 0);
           const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
-          const threshSum = matched.reduce((a, e) => a + ((e.dims && e.dims.door_threshold_m2) || 0), 0);
+          const th = matched.reduce((a, e) => a + ((e.dims && e.dims.door_threshold_m2) || 0), 0);
           return this.buildTableResponse({
-            title: `Typical Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (83 Billable Rooms — L1–L3 Voids Excluded)'}`,
-            intro: `<strong>ArchSD Clause 4.10.2.2 (Book p.125) — Room-by-Room Floor Finishes (MODBQ.15):</strong><br/>
-              Highlighted <strong>${matched.length}</strong> billable floor-finish meshes on <code>A012</code> (Lift Shaft voids L1–L3 excluded from Bill 15). Per floor = <strong>${fmt(perF, 2)} m²</strong> (incl. <strong>+${fmt(threshSum, 3)} m²</strong> door-threshold continuity) × 20 residential storeys (1×A011 + 19×A012) = <strong>${fmt(tot, 2)} m²</strong>.`,
-            matched,
-            preferredView: 'a012',
-            bqTrade: 'MODBQ.15',
-            diagramRef: './archsd_diagrams/p125.jpg',
-            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125 (Door-Threshold Continuity)',
-            excelName: `Typical_Floor_Finishes${flatOwner ? '_' + flatOwner : ''}_MODBQ15.xls`
+            title: `Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (83 Billable Rooms — L1–L3 Excluded)'}`,
+            intro: `<strong>ArchSD Cl. 4.10.2.2 (p.125) — MODBQ.15:</strong> Highlighted <strong>${matched.length}</strong> room floor zones (Lift Shaft voids L1–L3 excluded). <strong>${fmt(perF, 2)} m²/F</strong> (incl. <strong>+${fmt(th, 3)} m²</strong> door thresholds) × 20F = <strong>${fmt(tot, 2)} m²</strong>.`,
+            matched, bqTrade: 'MODBQ.15', diagramRef: './archsd_diagrams/p125.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Cl. 4.10.2.2 (p.125)', excelName: `Floor_Finishes${flatOwner ? '_' + flatOwner : ''}.xls`
           });
         }
 
-        // 3) Wall & Ceiling Finishes (Cl. 4.10.3 p.128 — Wet Wall Tiles separated from Dry Plaster & Paint!)
         if (/(wall finish|wall tile|ceiling finish|paint|plaster|牆身|牆磚|天花|油漆|批盪|4\.10\.3|p\.?128)/i.test(q)) {
           let matched = this.elements.filter(e => e.billable !== false && (
             /(ceiling|天花)/i.test(q) ? e.highlight_group.includes('ceiling_finishes')
-             : /(tile|wet|牆磚)/i.test(q) ? e.highlight_group.includes('wall_tiles')
-             : /(wall|牆)/i.test(q) ? e.highlight_group.includes('wall_finishes')
-             : (e.highlight_group.includes('wall_finishes') || e.highlight_group.includes('ceiling_finishes')))
-          );
+            : /(tile|wet|牆磚)/i.test(q) ? e.highlight_group.includes('wall_tiles')
+            : /(wall|牆)/i.test(q) ? e.highlight_group.includes('wall_finishes')
+            : (e.highlight_group.includes('wall_finishes') || e.highlight_group.includes('ceiling_finishes'))
+          ));
           if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
           const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
           return this.buildTableResponse({
             title: `Wall & Ceiling Finishes${flatOwner ? ` — ${flatOwner}` : ' (3/F–22/F)'}`,
-            intro: `<strong>ArchSD Clause 4.10.3 (Book p.128 — 8 QS Adjustments):</strong> Highlighted <strong>${matched.length}</strong> finish elements totaling <strong>${fmt(tot, 2)} m²</strong> across 20 storeys (deducting door/window openings & adding window sill reveals).`,
-            matched,
-            preferredView: 'a012',
-            bqTrade: /(ceiling|天花)/i.test(q) ? 'MODBQ.19' : 'MODBQ.15',
-            diagramRef: './archsd_diagrams/p128.jpg',
-            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.3, Book p.128 (8 Finishing Adjustments)',
-            excelName: `Wall_Ceiling_Finishes${flatOwner ? '_' + flatOwner : ''}.xls`
+            intro: `<strong>ArchSD Cl. 4.10.3 (p.128):</strong> ${matched.length} elements totaling <strong>${fmt(tot, 2)} m²</strong> across 20F.`,
+            matched, bqTrade: /(ceiling|天花)/i.test(q) ? 'MODBQ.19' : 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p128.jpg', diagramCaption: 'ArchSD Cl. 4.10.3 (p.128)', excelName: 'Wall_Ceiling_Finishes.xls'
           });
         }
 
-        // 3) Specific Flat Query (e.g. "Flat 1" / "Flat A")
         if (flatOwner) {
-          const matched = this.elements.filter(e => e.owner === flatOwner && e.highlight_group.includes('floor_finishes'));
-          const domSum = matched.filter(e => e.gfa_category === 'Accountable Domestic GFA').reduce((a, e) => a + e.qty_per_floor, 0);
+          const matched = this.elements.filter(e => e.owner === flatOwner && e.view_role === 'room_finish_floor' && e.billable !== false);
+          const netS = matched.reduce((a, e) => a + Number(e.dims?.net_room_area_m2 || 0), 0);
+          const thS = matched.reduce((a, e) => a + Number(e.dims?.door_threshold_m2 || 0), 0);
+          const perF = matched.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
           return this.buildTableResponse({
-            title: `${flatOwner} Room-by-Room Finishes & GFA (Sheet A012)`,
-            intro: `Highlighted all <strong>${matched.length}</strong> room floor zones in <strong>${flatOwner}</strong>. Accountable Domestic room finishes = <strong>${fmt(domSum, 2)} m²/floor</strong> (incl. Cl. 4.10.2.2 door thresholds).`,
-            matched,
-            preferredView: 'a012',
-            bqTrade: 'MODBQ.15',
-            diagramRef: './archsd_diagrams/p125.jpg',
-            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125',
-            excelName: `${flatOwner}_Room_Breakdown.xls`
+            title: `${flatOwner} Bulk Room Dims & Areas (A012)`,
+            intro: `Highlighted <strong>${matched.length}</strong> rooms in <strong>${flatOwner}</strong>: CAD Net <strong>${fmt(netS, 2)} m²</strong> + Thresholds <strong>+${fmt(thS, 2)} m²</strong> = <strong>${fmt(perF, 2)} m²/F</strong> (×20F = <strong>${fmt(perF*20, 2)} m²</strong>). Open <em>Bulk Dims</em> tab for the orthogonal SVG dimension card!`,
+            matched, bqTrade: 'MODBQ.15', diagramRef: './drawings/Flat_Types_Bulk_Dim_Cards.png',
+            diagramCaption: 'Orthogonal 12-Flat Bulk Dimension Cards (A012)', excelName: `${flatOwner}_Dims.xls`
           });
         }
 
-        // 4) Structural Concrete (Slabs, Strutting Height Bands, Columns, Beams, Walls — Cl. 5.2.3.4)
-        if (/(concrete|slab|column|beam|strutting|formwork|5\.2|結構|混凝土|模板|柱|樑|樓板)/i.test(q)) {
-          let matched = this.elements.filter(e => e.highlight_group.includes('structural_concrete'));
-          let diag = './archsd_diagrams/p230.jpg';
-          let cap = 'ArchSD BIM Guide v3.1, Clause 5.2.3.4.4, Book p.230 (Structural Slab & Strutting Height Bands)';
-          if (/(column|柱)/i.test(q) && !/(slab|beam|樓板|樑)/i.test(q)) {
-            matched = matched.filter(e => e.highlight_group.includes('structural_columns'));
-            diag = './archsd_diagrams/p215.jpg'; cap = 'ArchSD Cl. 5.2.3.4.1, Book p.215 (Structural Column SMM4)';
-          } else if (/(beam|framing|樑)/i.test(q) && !/(slab|column|樓板|柱)/i.test(q)) {
-            matched = matched.filter(e => e.highlight_group.includes('structural_beams'));
-            diag = './archsd_diagrams/p224.jpg'; cap = 'ArchSD Cl. 5.2.3.4.3, Book p.224 (Structural Beam Below Slab)';
-          } else if (/(slab|strutting|樓板)/i.test(q) && !/(column|beam|wall|柱|樑|牆)/i.test(q)) {
-            matched = matched.filter(e => e.highlight_group.includes('structural_slab'));
-          }
+        if (/(concrete|slab|column|beam|strutting|formwork|transfer plate|5\.2|結構|混凝土|模板|柱|樑|樓板|轉換層)/i.test(q)) {
+          let matched = this.elements.filter(e => e.billable !== false && e.highlight_group.includes('structural_concrete'));
+          if (/(transfer plate|轉換層)/i.test(q)) matched = this.elements.filter(e => e.billable !== false && e.mesh_id.includes('Transfer'));
+          else if (/(beam|樑)/i.test(q) && !/(slab|樓板)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('structural_beams'));
+          else if (/(slab|strutting|樓板)/i.test(q) && !/(beam|wall|樑|牆)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('structural_slab'));
           const vol = matched.reduce((a, e) => a + e.qty_total_tower, 0);
           return this.buildTableResponse({
-            title: `Structural Concrete & SMM4 Formwork (${matched.length} Meshes · MODBQ.6)`,
-            intro: `<strong>ArchSD Section 5.2.3.4 (Book p.215–231):</strong> Highlighted <strong>${matched.length}</strong> structural concrete meshes totaling <strong>${fmt(vol, 2)} m³</strong>.<br/>
-              Strutting Height Bands: Tower 3/F–22/F slabs (SH=2.85 m) → <strong>Fwk SH &lt;= 3.5m</strong>; Podium G/F–2/F &amp; Transfer Plate (SH=4.05–4.75 m) → <strong>Fwk SH &gt; 3.5m and &lt;= 5.0m</strong>.`,
-            matched,
-            preferredView: 'full',
-            bqTrade: 'MODBQ.6',
-            diagramRef: diag,
-            diagramCaption: cap,
-            excelName: 'Structural_Concrete_MODBQ6.xls'
+            title: `Structural Concrete & Formwork (${matched.length} Meshes · MODBQ.6)`,
+            intro: `<strong>ArchSD Cl. 5.2.3.4 (p.215–231):</strong> <strong>${fmt(vol, 2)} m³</strong> across ${matched.length} concrete meshes.<br/>Formwork Split: Soffit <code>SH ≤ 3.5m</code> = <strong>13,125.08 m²</strong> | Soffit <code>3.5 &lt; SH ≤ 5.0m</code> = <strong>8,049.27 m²</strong> | Vertical Wall Fwk (no SH) = <strong>23,559.14 m²</strong>.<br/><em>Rebar excluded — no structural rebar drawings in BD GBP ADV033_Appendix_A04.pdf.</em>`,
+            matched, bqTrade: 'MODBQ.6', diagramRef: './drawings/A033_section_dims.png',
+            diagramCaption: 'A033 Section & HKSMM4 Strutting Heights', excelName: 'Concrete_MODBQ6.xls'
           });
         }
 
-        // 5) Doors, Windows, Curtain Wall, Railings, Louvres, Partitions, Stairs (billable only -> 0 double-counting!)
-        if (/(window|glazing|curtain|balustrade|railing|louvre|door|partition|stair|transfer plate|窗|幕牆|欄河|門|間牆|樓梯|轉換層)/i.test(q)) {
-          let tag = 'windows', bq = 'MODBQ.14', diag = './archsd_diagrams/p048.jpg', view = 'full';
-          if (/(transfer plate|轉換層)/i.test(q)) { tag = 'transfer_plate'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p231.jpg'; view = 'full'; }
-          else if (/(door|門)/i.test(q)) { tag = 'doors'; bq = 'MODBQ.12'; diag = './archsd_diagrams/p036.jpg'; view = 'a012'; }
-          else if (/(partition|間牆)/i.test(q)) { tag = 'partitions'; bq = 'MODBQ.7'; diag = './archsd_diagrams/p026.jpg'; view = 'a012'; }
-          else if (/(stair|樓梯)/i.test(q)) { tag = 'stairs'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p086.jpg'; view = 'full'; }
-          else if (/(railing|balustrade|欄河)/i.test(q)) { tag = 'railings'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p062.jpg'; view = 'full'; }
-          else if (/(curtain|幕牆)/i.test(q)) { tag = 'curtain_wall'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p101.jpg'; view = 'full'; }
+        if (/(window|balustrade|railing|louvre|door|partition|stair|窗|欄河|門|間牆|樓梯)/i.test(q)) {
+          let tag = 'windows', bq = 'MODBQ.14', diag = './archsd_diagrams/p048.jpg';
+          if (/(door|門)/i.test(q)) { tag = 'doors'; bq = 'MODBQ.12'; diag = './archsd_diagrams/p036.jpg'; }
+          else if (/(partition|間牆)/i.test(q)) { tag = 'partitions'; bq = 'MODBQ.7'; diag = './archsd_diagrams/p026.jpg'; }
+          else if (/(stair|樓梯)/i.test(q)) { tag = 'stairs'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p086.jpg'; }
+          else if (/(railing|balustrade|欄河)/i.test(q)) { tag = 'railings'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p062.jpg'; }
           const matched = this.elements.filter(e => e.billable !== false && e.highlight_group.includes(tag));
           return this.buildTableResponse({
-            title: `ArchSD Trade Breakdown — ${tag.toUpperCase()} (${matched.length} Meshes)`,
-            intro: `Highlighted <strong>${matched.length}</strong> 3D meshes tagged <code>${tag}</code> with official ArchSD Clause &amp; MODBQ references.`,
-            matched, preferredView: view, bqTrade: bq, diagramRef: diag,
-            diagramCaption: matched[0]?.archsd_citation || 'ArchSD BIM Guide v3.1',
-            excelName: `${tag}_QTO_Breakdown.xls`
+            title: `ArchSD Trade — ${tag.toUpperCase()} (${matched.length} Meshes)`,
+            intro: `Highlighted <strong>${matched.length}</strong> billable meshes tagged <code>${tag}</code> (0 double-counting).`,
+            matched, bqTrade: bq, diagramRef: diag, diagramCaption: matched[0]?.archsd_citation || 'ArchSD v3.1',
+            excelName: `${tag}_QTO.xls`
           });
         }
 
-        // 6) BD C041 / C042 GFA Reconciliation, Typical Floor GFA & RRF 5% Cap
-        if (/(c041|c042|gfa|variance|差異|對比|標準層|rrf|會所|5%|core|lift|核心|升降機|plot ratio)/i.test(q)) {
+        if (/(c041|c042|gfa|variance|差異|對比|標準層|rrf|5%|core|lift|核心|升降機|plot ratio)/i.test(q)) {
           const s = this.summary;
           const isCore = /(core|lift|核心|升降機)/i.test(q);
           const matched = isCore
-            ? this.elements.filter(e => e.owner === 'Core')
-            : this.elements.filter(e => e.highlight_group.includes('floor_finishes') && e.gfa_category === 'Accountable Domestic GFA');
+            ? this.elements.filter(e => e.owner === 'Core' && e.view_role === 'room_finish_floor')
+            : this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_floor' && e.gfa_category === 'Accountable Domestic GFA');
           return this.buildTableResponse({
-            title: isCore ? 'Central Core — Lift Shafts, Stairs & Plant (A012 / C041)' : 'BD C041 GFA Reconciliation & ArchSD QTO Summary',
-            intro: `<strong>Official BD C041 / C042 Ground Truth vs. 3D BIM QTO:</strong>
-              <ul style="margin:4px 0 4px 15px;">
-                <li><strong>Total Accountable GFA (C041):</strong> <strong>${fmt(s.official_c041_gfa_m2, 3)} m²</strong> (Domestic ${fmt(s.domestic_c041_gfa_m2, 3)} + Non-Domestic ${fmt(s.nondomestic_c041_gfa_m2, 3)} m²; PR ${fmt(s.plot_ratio_total, 3)}).</li>
-                <li><strong>Typical Tower (4/F–22/F, 19F):</strong> ${fmt(s.tower_4f_22f_19storeys_c041_m2, 3)} m² | <strong>All 20F (3/F–22/F):</strong> ${fmt(s.tower_3f_22f_20storeys_c041_m2, 3)} m² (${fmt(s.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/F).</li>
-                <li><strong>A012 Room-by-Room Net Domestic:</strong> <strong>${fmt(s.a012_domestic_net_rooms_m2, 2)} m²</strong> vs. C041 UFS <strong>${fmt(s.a012_c041_ufs_domestic_per_floor_m2, 3)} m²</strong> (within 1.0%); Total Floor Finishes incl. p.125 door thresholds = <strong>${fmt(s.a012_floor_finishes_per_floor_m2, 2)} m²/F</strong>.</li>
-                <li><strong>PNAP APP-89 Lift Exemption:</strong> ${fmt(s.domestic_lift_exemption_c041_m2, 3)} m² | <strong>2/F RRF 5% Cap:</strong> ${fmt(s.rrf_exempt_5pct_m2, 3)} m² exempt + ${fmt(s.rrf_excess_nondomestic_m2, 3)} m² Non-Domestic excess.</li>
-                <li><strong>HITL Audit:</strong> ${esc(s.c041_audit_note)}</li>
-              </ul>`,
-            matched,
-            preferredView: 'a012',
-            bqTrade: 'MODBQ.15',
-            diagramRef: './archsd_diagrams/p125.jpg',
-            diagramCaption: 'ArchSD Cl. 4.10.2.2 (Book p.125) + BD Sheet C041',
-            excelName: isCore ? 'Core_QTO_Breakdown.xls' : 'BD_C041_Domestic_Rooms_QTO.xls'
+            title: isCore ? 'Central Core — Lifts, Stairs & Plant' : 'BD C041 GFA Reconciliation & 0.540 m² Flag',
+            intro: `<ul style="margin:3px 0 3px 15px;">
+              <li><strong>True Accountable GFA:</strong> ${fmt(s.official_c041_gfa_m2, 3)} m² (Dom ${fmt(s.domestic_c041_gfa_m2, 3)} + Non-Dom ${fmt(s.nondomestic_c041_gfa_m2, 3)} m²)</li>
+              <li><strong>20F Tower (1×A011 + 19×A012):</strong> ${fmt(s.tower_3f_22f_20storeys_c041_m2, 3)} m² (${fmt(s.a012_c041_gfa_domestic_per_floor_m2, 3)} m²/F)</li>
+              <li><strong>Billable Floor Finishes:</strong> ${fmt(s.a012_floor_finishes_per_floor_m2, 3)} m²/F × 20 = <strong>${fmt(s.a012_floor_finishes_20f_m2, 2)} m²</strong></li>
+              <li><strong>QA Flag (+0.540 m²):</strong> ${esc(s.c041_audit_note)}</li>
+            </ul>`,
+            matched, bqTrade: 'MODBQ.15', diagramRef: './drawings/A012_annotated_dims.png',
+            diagramCaption: 'A012 Annotated Key Plan + BD C041', excelName: isCore ? 'Core_Dims.xls' : 'C041_Reconciliation.xls'
           });
         }
 
-        // Strict Cite-or-Abstain Refusal
         return {
-          abstain: true,
-          matched: [],
-          html: `<strong>無法回答此問題 / Out of Scope (Cite-or-Abstain):</strong><br/>
-            This read-only ArchSD QTO assistant answers <em>strictly</em> from the <strong>${this.elements.length}</strong> verified 3D elements in <code>quantities_v3.json</code> (${esc(this.meta.source_drawing)} + ArchSD BIM Guide v3.1).<br/>
-            本助手僅根據已核實的 3D BIM 幾何及 ArchSD v3.1 / BD C041 數據作答，不會推測單價、造價、承建商報價或圖則以外的資訊。請試試查詢「floor finishes in typical floor」、「Flat 1」、「structural concrete slabs」或「MODBQ.15」。`,
+          abstain: true, matched: [],
+          html: `<strong>無法回答此問題 / Out of Scope (Cite-or-Abstain):</strong><br/>This read-only assistant answers <em>strictly</em> from the <strong>${this.elements.length}</strong> verified 3D elements in <code>quantities_v3.json</code> (${esc(this.meta.source_drawing)} + ArchSD BIM Guide v3.1). Try asking about <em>"Flat 1"</em>, <em>"floor finishes"</em>, <em>"concrete slabs &amp; formwork"</em>, <em>"MODBQ.14"</em>, or <em>"C041"</em>.`
         };
       }
 
-      buildTableResponse({ title, intro, matched, preferredView, bqTrade, diagramRef, diagramCaption, excelName }) {
-        // Show up to 24 rows inline (full set always downloaded in Excel & highlighted in 3D!)
-        const preview = matched.slice(0, 24);
-        const sameUnit = matched.every(e => e.unit === matched[0]?.unit);
-        const sumFloor = matched.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
-        const sumTot = matched.reduce((a, e) => a + Number(e.qty_total_tower || 0), 0);
-
-        const rowsHtml = preview.map(e => `
-          <tr class="c-row" data-mid="${esc(e.mesh_id)}">
-            <td><strong>${esc(e.mesh_id.replace(/^AFF-ADA-|^SWL-SD-|^SSL-SD-/, ''))}</strong><br/><span style="color:#64748b;font-size:9px;">${esc(e.level)}</span></td>
+      buildTableResponse({ title, intro, matched, bqTrade, diagramRef, diagramCaption, excelName }) {
+        const preview = matched.slice(0, 18);
+        const sameUnit = matched.length > 0 && matched.every(e => e.unit === matched[0].unit);
+        const sumF = matched.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
+        const sumT = matched.reduce((a, e) => a + Number(e.qty_total_tower || 0), 0);
+        const rowsHtml = preview.map(e => {
+          const db = e.dim_breakdown || {};
+          const dimTxt = (db.dim_l !== null && db.dim_w !== null) ? `${fmt(db.dim_l,2)}×${fmt(db.dim_w,2)}m` : (db.shape_note || '');
+          return `<tr class="c-row" data-mid="${esc(e.mesh_id)}">
+            <td><strong>${esc(e.mesh_id.replace(/^AFF-ADA-|^SWL-SD-|^SSL-SD-/, ''))}</strong><br/><span style="color:#64748b;font-size:8.8px;">${esc(dimTxt)}</span></td>
             <td class="num">${fmt(e.qty_per_floor, 2)}</td>
             <td class="num">×${e.typical_multiplier}</td>
             <td class="num"><strong>${fmt(e.qty_total_tower, 2)}</strong> ${esc(e.unit)}</td>
-            <td style="font-size:9.3px;color:#0369a1;">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</td>
-          </tr>
-        `).join('');
-
-        const moreNote = matched.length > preview.length
-          ? `<tr><td colspan="5" style="text-align:center;color:#64748b;font-style:italic;">Showing first ${preview.length} of ${matched.length} elements — click Download Filtered Excel for full list.</td></tr>`
-          : '';
-        const totRow = sameUnit && matched.length > 1
-          ? `<tr class="c-tot"><td>TOTAL (${matched.length} items)</td><td class="num">${fmt(sumFloor, 2)}</td><td></td><td class="num">${fmt(sumTot, 2)} ${esc(matched[0].unit)}</td><td>${esc(bqTrade)}</td></tr>`
-          : '';
-
-        const html = `<div>${intro}</div>
-          <div class="chat-tbl-wrap">
-            <table class="chat-tbl">
-              <thead><tr><th>Element / Room</th><th class="num">Qty/F</th><th class="num">Mult</th><th class="num">Total</th><th>ArchSD Ref</th></tr></thead>
-              <tbody>${rowsHtml}${moreNote}${totRow}</tbody>
-            </table>
-          </div>`;
-
-        return {
-          abstain: false, title, html, matched, preferredView, bqTrade, diagramRef, diagramCaption, excelName
-        };
+          </tr>`;
+        }).join('');
+        const more = matched.length > preview.length ? `<tr><td colspan="4" style="text-align:center;color:#64748b;font-style:italic;">+${matched.length - preview.length} more — tap Download Excel for full list</td></tr>` : '';
+        const totRow = sameUnit && matched.length > 1 ? `<tr class="c-tot"><td>TOTAL (${matched.length})</td><td class="num">${fmt(sumF, 2)}</td><td></td><td class="num">${fmt(sumT, 2)} ${esc(matched[0].unit)}</td></tr>` : '';
+        const html = `<div>${intro}</div><div class="chat-tbl-wrap"><table class="chat-tbl"><thead><tr><th>Element / Dim</th><th class="num">Qty/F</th><th class="num">Mult</th><th class="num">Total</th></tr></thead><tbody>${rowsHtml}${more}${totRow}</tbody></table></div>`;
+        return { abstain: false, title, html, matched, bqTrade, diagramRef, diagramCaption, excelName };
       }
     }
 
     class QSChatAdapter {
-      constructor(data) { this.mode = 'static'; this.endpointUrl = null; this.engine = new ArchSDQTOChatEngine(data); }
+      constructor(data, byMeshId) {
+        this.byMeshId = byMeshId;
+        this.engine = new ArchSDQTOChatEngine(data);
+        const urlApi = new URLSearchParams(window.location.search).get('api');
+        const savedUrl = localStorage.getItem('hkis_vertex_api_url') || '';
+        this.endpointUrl = (urlApi || savedUrl || '').trim();
+        this.mode = this.endpointUrl ? 'live_llm' : 'static';
+      }
+      async checkHealth(url) {
+        const clean = (url || this.endpointUrl || '').replace(/\/+$/, '');
+        if (!clean) return { ok: false, error: 'No Cloud Run URL provided' };
+        const res = await fetch(`${clean}/health`, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+        return { ok: true, data: await res.json() };
+      }
       async ask(q) {
         if (this.mode === 'live_llm' && this.endpointUrl) {
-          const r = await fetch(this.endpointUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) });
-          if (r.ok) return r.json();
+          const clean = this.endpointUrl.replace(/\/+$/, '');
+          try {
+            const res = await fetch(`${clean}/api/chat`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: q }), signal: AbortSignal.timeout(25000)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const payload = await res.json();
+            const matched = (payload.matched_mesh_ids || []).map(id => this.byMeshId.get(id)).filter(Boolean);
+            return {
+              abstain: Boolean(payload.abstain),
+              title: payload.title || 'Vertex AI QTO Answer',
+              html: `<span class="vertex-badge">Vertex AI · ${esc(payload.model || 'gemini-helium')}</span><br/>${payload.html || ''}`,
+              matched, bqTrade: payload.bqTrade || 'MODBQ.15',
+              diagramRef: payload.diagramRef || './drawings/A012_annotated_dims.png',
+              diagramCaption: payload.diagramCaption || 'ArchSD BIM Guide v3.1',
+              excelName: payload.excelName || 'Vertex_QTO_Result.xls'
+            };
+          } catch (err) {
+            const fb = this.engine.answer(q);
+            fb.html = `<div class="fallback-note">Vertex AI backend unreachable (${esc(err.message)}) — served instantaneously by Zero-Cost Static Engine.</div>` + fb.html;
+            return fb;
+          }
         }
         return this.engine.answer(q);
       }
@@ -909,7 +1067,7 @@
       const statusEl = document.getElementById('loader-status');
 
       try {
-        statusEl.textContent = 'Loading Audited v3 quantities_v3.json (546 ArchSD Meshes)...';
+        statusEl.textContent = 'Loading v3 quantities_v3.json (546 Meshes + Bulk Dims)...';
         const qData = await loadProjectData();
         const meta = qData.project;
         const summary = meta.summary;
@@ -917,13 +1075,13 @@
         const byMeshId = new Map(elements.map(e => [e.mesh_id, e]));
 
         document.getElementById('hdr-project').textContent = meta.name;
-        document.getElementById('hdr-sub').textContent = `${meta.lot} · ${elements.length} ArchSD 1:1 Meshes · ${summary.a012_room_count} A012 Rooms · MODBQ 2022`;
+        document.getElementById('hdr-sub').textContent = `${meta.lot} · ${elements.length} Meshes · ${summary.a012_room_count} Rooms · Picture + Dim Bulk Check`;
         document.getElementById('disclaimer-text').textContent = meta.disclaimer;
         document.getElementById('footer-meta').textContent = `${elements.length} Meshes 1:1 · ArchSD v3.1 + MODBQ 2022`;
 
         document.getElementById('kpi-strip').innerHTML = `
           <div class="kpi-pill"><div class="kpi-label">BD C041 GFA</div><div class="kpi-val accent">${fmt(summary.official_c041_gfa_m2, 1)} m²</div></div>
-          <div class="kpi-pill"><div class="kpi-label">A012 Floor Finishes</div><div class="kpi-val">${fmt(summary.a012_floor_finishes_per_floor_m2, 1)} m²/F</div></div>
+          <div class="kpi-pill"><div class="kpi-label">A012 Finishes/F</div><div class="kpi-val">${fmt(summary.a012_floor_finishes_per_floor_m2, 1)} m²/F</div></div>
           <div class="kpi-pill"><div class="kpi-label">20F Tower Finishes</div><div class="kpi-val warn">${fmt(summary.a012_floor_finishes_20f_m2, 0)} m²</div></div>
           <div class="kpi-pill"><div class="kpi-label">Height / Flats</div><div class="kpi-val">${fmt(meta.building_height_m, 2)} m · ${meta.total_units}</div></div>
         `;
@@ -948,7 +1106,7 @@
         scene.environmentIntensity = 0.55;
 
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true; controls.dampingFactor = 0.07;
+        controls.enableDamping = true; controls.dampingFactor = 0.08;
         controls.maxDistance = 300; controls.minDistance = 4;
 
         scene.add(new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 0.85));
@@ -966,16 +1124,14 @@
         const clipMin = -5, clipMax = 90;
         const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), clipMax);
 
-        // Ground Plane & Site Boundary at MSL (+4.95 mPD)
+        // Ground & Site Boundary
         const mslY = meta.site_boundary_m.msl_mpd;
         const siteW = meta.site_boundary_m.width_ew, siteD = meta.site_boundary_m.depth_ns;
         const groundGroup = new THREE.Group();
         const gDisc = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: 0xe6ebf0, roughness: 0.92 }));
-        gDisc.rotation.x = -Math.PI / 2; gDisc.position.y = mslY; gDisc.receiveShadow = true;
-        groundGroup.add(gDisc);
+        gDisc.rotation.x = -Math.PI / 2; gDisc.position.y = mslY; gDisc.receiveShadow = true; groundGroup.add(gDisc);
         const gridH = new THREE.GridHelper(120, 24, 0x94a3b8, 0xcbd5e1);
-        gridH.position.y = mslY + 0.02; gridH.material.transparent = true; gridH.material.opacity = 0.42;
-        groundGroup.add(gridH);
+        gridH.position.y = mslY + 0.02; gridH.material.transparent = true; gridH.material.opacity = 0.42; groundGroup.add(gridH);
         const sbGeo = new THREE.BufferGeometry().setFromPoints([
           new THREE.Vector3(-siteW/2, mslY+0.06, -siteD/2), new THREE.Vector3(siteW/2, mslY+0.06, -siteD/2),
           new THREE.Vector3(siteW/2, mslY+0.06, siteD/2), new THREE.Vector3(-siteW/2, mslY+0.06, siteD/2),
@@ -985,21 +1141,20 @@
         sbLine.computeLineDistances(); groundGroup.add(sbLine);
         scene.add(groundGroup);
 
-        // 1-to-1 Aligned A012 Drawing Underlay Plane
+        // 1-to-1 Aligned A012 CAD Underlay
         const ut = meta.underlay_transform;
         const uTex = new THREE.TextureLoader().load(resolveImg(ut.texture, 'A012_underlay'));
         uTex.colorSpace = THREE.SRGBColorSpace;
         uTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
         const uMat = new THREE.MeshBasicMaterial({ map: uTex, transparent: true, opacity: 0.0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide, clippingPlanes: [clipPlane] });
         const underlayPlane = new THREE.Mesh(new THREE.PlaneGeometry(ut.width_u, ut.depth_v), uMat);
-        underlayPlane.rotation.order = 'YXZ';
-        underlayPlane.rotation.x = -Math.PI / 2;
+        underlayPlane.rotation.order = 'YXZ'; underlayPlane.rotation.x = -Math.PI / 2;
         underlayPlane.rotation.y = THREE.MathUtils.degToRad(ut.angle_deg);
         underlayPlane.position.set(ut.cx, ut.z_mpd + 0.194, -ut.cy);
         underlayPlane.visible = false; underlayPlane.raycast = () => {};
         scene.add(underlayPlane);
 
-        // Load Instanced ArchSD GLB
+        // Load Draco GLB
         statusEl.textContent = 'Loading Draco-compressed model_v3.glb (1.11 MB)...';
         const gltf = await loadGLB(new GLTFLoader());
         const modelRoot = gltf.scene;
@@ -1009,95 +1164,221 @@
         const meshRecords = [];
         const enabledCols = new Set();
         const enabledGfaCats = new Set(meta.bd_colour_legend.map(x => x.category));
-        let viewMode = 'full';
-        let gfaOverlayOn = false;
-        let wallMode = 'solid';
-        let selectedId = null;
-        let hoveredId = null;
-        let highlightedSet = new Set();
+        let viewMode = 'full', gfaOverlayOn = false, wallMode = 'solid';
+        let dimLabelMode = 'auto'; // 'auto' | 'on' | 'off'
+        let selectedId = null, hoveredId = null, highlightedSet = new Set();
+        let mobSheetState = 'half'; // 'peek' | 'half' | 'full'
+        let mobPanelActive = 'right'; // 'right' | 'left'
 
         const edgeMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.22, clippingPlanes: [clipPlane] });
 
-        // Node-level traversal handles BOTH single-material THREE.Mesh AND multi-material glTF THREE.Group wrappers!
         modelRoot.traverse(node => {
           const el = byMeshId.get(node.name);
           if (!el || meshMap.has(el.mesh_id)) return;
           const meshes = node.isMesh ? [node] : [];
-          if (!node.isMesh) {
-            node.traverse(sub => { if (sub.isMesh) meshes.push(sub); });
-          }
+          if (!node.isMesh) node.traverse(sub => { if (sub.isMesh) meshes.push(sub); });
           if (!meshes.length) return;
 
           const role = el.view_role;
           const isOverlayRibbon = (role === 'room_finish_wall' || role === 'room_finish_ceiling' || role === 'room_finish_skirting');
-          const matsMeta = [];
-          const edgeLines = [];
+          const matsMeta = [], edgeLines = [];
 
           for (const m of meshes) {
             const mat = m.material.clone();
-            mat.clippingPlanes = [clipPlane];
-            mat.clipShadows = true;
-            mat.side = THREE.DoubleSide;
+            mat.clippingPlanes = [clipPlane]; mat.clipShadows = true; mat.side = THREE.DoubleSide;
             if (!mat.emissive) mat.emissive = new THREE.Color(0x000000);
-            mat.emissiveIntensity = 0;
-            m.material = mat;
-
+            mat.emissiveIntensity = 0; m.material = mat;
             const baseColor = mat.color.clone();
             const baseAlpha = mat.opacity !== undefined ? mat.opacity : 1.0;
             const baseTransparent = Boolean(mat.transparent || baseAlpha < 0.98);
-            if (!baseTransparent && !isOverlayRibbon) {
-              m.castShadow = true; m.receiveShadow = true;
-            }
+            if (!baseTransparent && !isOverlayRibbon) { m.castShadow = true; m.receiveShadow = true; }
             if (role === 'a012_detail' && !el.mesh_id.includes('Glass') && !el.mesh_id.includes('LVR')) {
               const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), edgeMat);
-              edges.raycast = () => {};
-              m.add(edges);
-              edgeLines.push(edges);
+              edges.raycast = () => {}; m.add(edges); edgeLines.push(edges);
             }
             m.userData.meshId = el.mesh_id;
             matsMeta.push({ mesh: m, baseColor, baseAlpha, baseTransparent });
           }
 
-          const rec = { rootObj: node, meshes, matsMeta, edgeLines, el };
+          const bbox = new THREE.Box3();
+          for (const m of meshes) bbox.expandByObject(m);
+          const centerWorld = bbox.isEmpty() ? new THREE.Vector3() : bbox.getCenter(new THREE.Vector3());
+
+          const rec = { rootObj: node, meshes, matsMeta, edgeLines, el, centerWorld };
           meshMap.set(el.mesh_id, rec);
           enabledCols.add(el.collection);
           meshRecords.push(rec);
         });
 
-        function isTypicalFloorEl(el) {
-          return el && el.display_scope === 'typical_floor';
+        // Smart Camera Frustum Offset:
+        //  - Mobile Split mode: shift optical center UP so zoomed 3D sits dead-center above the 46vh bottom sheet!
+        //  - Desktop: shift optical center LEFT/RIGHT so zoomed 3D sits dead-center in the gap between Left (268px) & Right (516px) panels!
+        function syncCameraFrustum() {
+          const w = Math.max(1, container.clientWidth);
+          const h = Math.max(1, container.clientHeight);
+          camera.aspect = w / h;
+          if (isMobile() && mobSheetState === 'half') {
+            const occPx = Math.round(window.innerHeight * 0.46);
+            camera.setViewOffset(w, h, 0, Math.round(occPx * 0.44), w, h);
+          } else if (!isMobile() && w > 980) {
+            const leftOcc = leftP.getBoundingClientRect().right || 278;
+            const rightOcc = Math.max(0, window.innerWidth - (rightP.getBoundingClientRect().left || (window.innerWidth - 526)));
+            const xOff = Math.round((rightOcc - leftOcc) * 0.45);
+            camera.setViewOffset(w, h, xOff, 0, w, h);
+          } else {
+            camera.clearViewOffset();
+          }
+          camera.updateProjectionMatrix();
         }
 
-        function resolveHighlightMode(meshIds) {
+        const isTypicalFloorEl = (el) => el && el.display_scope === 'typical_floor';
+        const resolveHighlightMode = (meshIds) => {
           const resolved = (meshIds || []).map(id => byMeshId.get(id)).filter(Boolean);
           if (!resolved.length) return viewMode;
-          return resolved.every(e => isTypicalFloorEl(e)) ? 'a012' : 'full';
+          return resolved.every(isTypicalFloorEl) ? 'a012' : 'full';
+        };
+
+        // Mobile Bottom-Sheet Controls
+        const leftP = document.getElementById('left-panel');
+        const rightP = document.getElementById('right-panel');
+        function setMobSnap(snap, whichPanel = mobPanelActive) {
+          mobSheetState = snap;
+          mobPanelActive = whichPanel;
+          const activeEl = whichPanel === 'left' ? leftP : rightP;
+          const otherEl = whichPanel === 'left' ? rightP : leftP;
+          if (isMobile()) {
+            otherEl.classList.add('mob-hidden');
+            activeEl.classList.remove('mob-hidden');
+            ['mob-peek', 'mob-half', 'mob-full'].forEach(c => activeEl.classList.remove(c));
+            activeEl.classList.add(`mob-${snap}`);
+            activeEl.querySelectorAll('.snap-btn').forEach(b => b.classList.toggle('active', b.dataset.snap === snap));
+          } else {
+            leftP.classList.remove('mob-hidden', 'mob-peek', 'mob-half', 'mob-full');
+            rightP.classList.remove('mob-hidden', 'mob-peek', 'mob-half', 'mob-full');
+          }
+          syncCameraFrustum();
         }
 
+        document.querySelectorAll('.mob-sheet-grabber').forEach(grab => {
+          const which = grab.dataset.sheet;
+          grab.querySelectorAll('.snap-btn').forEach(btn => {
+            btn.addEventListener('click', ev => { ev.stopPropagation(); setMobSnap(btn.dataset.snap, which); });
+          });
+          let sy = 0, startSnap = 'half';
+          grab.addEventListener('pointerdown', ev => {
+            if (ev.target.closest('.snap-btn')) return;
+            sy = ev.clientY; startSnap = mobSheetState;
+            grab.setPointerCapture(ev.pointerId);
+          });
+          grab.addEventListener('pointerup', ev => {
+            if (ev.target.closest('.snap-btn')) return;
+            const dy = ev.clientY - sy;
+            if (dy < -42) setMobSnap(startSnap === 'peek' ? 'half' : 'full', which);
+            else if (dy > 42) setMobSnap(startSnap === 'full' ? 'half' : 'peek', which);
+            else setMobSnap(startSnap === 'peek' ? 'half' : (startSnap === 'full' ? 'half' : 'peek'), which);
+          });
+        });
+
+        let camAnim = null;
+        function animateCam(pos, target, ms = 620) {
+          camAnim = { sp: camera.position.clone(), ep: pos.clone(), st: controls.target.clone(), et: target.clone(), t0: performance.now(), ms };
+        }
         function focusOnMeshes(meshIds, targetMode) {
           const box3 = new THREE.Box3();
           let found = false;
           for (const mid of (meshIds || [])) {
             const rec = meshMap.get(mid);
             if (!rec) continue;
-            for (const m of rec.meshes) {
-              box3.expandByObject(m);
-              found = true;
-            }
+            for (const m of rec.meshes) { box3.expandByObject(m); found = true; }
           }
           if (!found || box3.isEmpty()) return;
           const ctr = box3.getCenter(new THREE.Vector3());
           const sz = box3.getSize(new THREE.Vector3());
-          const radius = Math.max(2.2, sz.length() * 0.5);
+          const radius = Math.max(2.1, sz.length() * 0.5);
           const fovRad = THREE.MathUtils.degToRad(camera.fov);
           const aspect = Math.max(0.55, camera.aspect || 1.3);
-          const fitDist = (radius / Math.sin(fovRad * 0.5)) * (aspect < 1 ? 1.25 : 1.08);
+          const fitDist = (radius / Math.sin(fovRad * 0.5)) * (aspect < 1 ? 1.32 : 1.08);
           const dist = Math.min(185, Math.max(targetMode === 'a012' ? 9.5 : 18.0, fitDist));
           const elevDir = (targetMode === 'a012')
             ? new THREE.Vector3(0.42, 0.78, -0.46).normalize()
             : new THREE.Vector3(0.62, 0.44, -0.65).normalize();
-          const camPos = ctr.clone().addScaledVector(elevDir, dist);
-          animateCam(camPos, ctr, 660);
+          animateCam(ctr.clone().addScaledVector(elevDir, dist), ctr, 650);
+        }
+
+        // In-3D Floating Dimension Labels Pool (clipped to safe visible 3D area + overlap-free!)
+        const dimLabelsLayer = document.getElementById('dim-labels-layer');
+        const labelDomPool = [];
+        const tmpV = new THREE.Vector3();
+        function update3DDimLabels() {
+          const showMode = dimLabelMode === 'on' || (dimLabelMode === 'auto' && (highlightedSet.size > 0 || Boolean(selectedId)));
+          if (!showMode) {
+            for (const el of labelDomPool) el.style.display = 'none';
+            return;
+          }
+          const maxLabels = (dimLabelMode === 'auto') ? (isMobile() ? 3 : 6) : 12;
+          const targets = [];
+          const seenRec = new Set();
+          if (selectedId) {
+            const selRec = meshMap.get(selectedId);
+            if (selRec && selRec.rootObj.visible) { targets.push(selRec); seenRec.add(selRec); }
+          }
+          if (highlightedSet.size > 0) {
+            const hlArr = Array.from(highlightedSet).map(id => meshMap.get(id)).filter(r => r && r.rootObj.visible && !seenRec.has(r));
+            hlArr.sort((a, b) => Number(b.el.qty_per_floor || 0) - Number(a.el.qty_per_floor || 0));
+            for (const rec of hlArr) {
+              targets.push(rec); seenRec.add(rec);
+              if (targets.length >= maxLabels) break;
+            }
+          } else if (dimLabelMode === 'on' && viewMode === 'a012') {
+            for (const rec of meshRecords) {
+              if (rec.rootObj.visible && rec.el.view_role === 'room_finish_floor' && Number(rec.el.dims?.net_room_area_m2 || 0) >= 6.5 && !seenRec.has(rec)) {
+                targets.push(rec); seenRec.add(rec);
+                if (targets.length >= maxLabels) break;
+              }
+            }
+          }
+
+          while (labelDomPool.length < targets.length) {
+            const div = document.createElement('div');
+            div.className = 'dim-3d-label';
+            dimLabelsLayer.appendChild(div);
+            labelDomPool.push(div);
+          }
+          const cw = container.clientWidth, ch = container.clientHeight;
+          const rect = container.getBoundingClientRect();
+          const safeL = isMobile() ? 8 : ((leftP.getBoundingClientRect().right || 278) + 8);
+          const safeR = isMobile() ? (window.innerWidth - 8) : ((rightP.getBoundingClientRect().left || (window.innerWidth - 526)) - 8);
+          const safeT = isMobile() ? 128 : 132;
+          const safeB = isMobile()
+            ? (mobSheetState === 'half' ? Math.round(window.innerHeight * 0.48) : (window.innerHeight - 105))
+            : (window.innerHeight - 66);
+          const placed = [];
+
+          for (let i = 0; i < labelDomPool.length; i++) {
+            const node = labelDomPool[i];
+            if (i >= targets.length) { node.style.display = 'none'; continue; }
+            const rec = targets[i];
+            if (clipPlane.distanceToPoint(rec.centerWorld) < -0.05) { node.style.display = 'none'; continue; }
+            tmpV.copy(rec.centerWorld).project(camera);
+            if (tmpV.z > 1 || tmpV.z < -1) { node.style.display = 'none'; continue; }
+            const sx = rect.left + (tmpV.x * 0.5 + 0.5) * cw;
+            const sy = rect.top + (-tmpV.y * 0.5 + 0.5) * ch;
+            const estW = isMobile() ? 148 : 172, estH = 34;
+            const lx0 = sx - estW / 2, lx1 = sx + estW / 2, ly0 = sy - estH, ly1 = sy;
+            if (lx0 < safeL || lx1 > safeR || ly0 < safeT || ly1 > safeB) { node.style.display = 'none'; continue; }
+            if (placed.some(b => !(lx1 < b[0] - 4 || lx0 > b[2] + 4 || ly1 < b[1] - 4 || ly0 > b[3] + 4))) {
+              node.style.display = 'none'; continue;
+            }
+            const e = rec.el;
+            const db = e.dim_breakdown || {};
+            const shortName = e.room_type ? `${e.owner.replace('Flat','F')} ${e.room_type}` : e.mesh_id.replace(/^AFF-ADA-|^SWL-SD-|^SSL-SD-/, '').slice(0, 18);
+            const dimLine = (e.view_role === 'room_finish_floor' && db.dim_l && db.dim_w)
+              ? `${fmt(db.dim_l,2)}×${fmt(db.dim_w,2)}m | ${fmt(e.qty_per_floor,2)}m²`
+              : `${fmt(e.qty_per_floor,2)} ${e.unit}/F (×${e.typical_multiplier})`;
+            node.innerHTML = `${esc(shortName)}<span class="sub">${esc(dimLine)}</span>`;
+            node.style.left = `${sx}px`; node.style.top = `${sy}px`; node.style.display = 'block';
+            placed.push([lx0, ly0, lx1, ly1]);
+          }
         }
 
         function refreshScene() {
@@ -1106,8 +1387,7 @@
           const hlBanner = document.getElementById('hl-banner');
           if (hasActiveHl) {
             hlBanner.classList.add('show');
-            const modeLabel = viewMode === 'a012' ? '4/F A012 Isolated' : 'Full Building';
-            document.getElementById('hl-text').textContent = `Highlighted ${highlightedSet.size} ArchSD mesh${highlightedSet.size > 1 ? 'es' : ''} (${modeLabel})`;
+            document.getElementById('hl-text').textContent = `${highlightedSet.size} highlighted (${viewMode === 'a012' ? '4/F Isolated' : 'Full Bldg'})`;
           } else {
             hlBanner.classList.remove('show');
           }
@@ -1121,9 +1401,8 @@
             const colOk = enabledCols.has(el.collection);
             const isTyp = isTypicalFloorEl(el);
 
-            // Hidden ceiling / wall / skirting finish overlay ribbons stay hidden unless explicitly highlighted or selected!
             if (role === 'room_finish_ceiling' || role === 'room_finish_wall' || role === 'room_finish_skirting') {
-              const showRibbon = colOk && (isHl || isSel) && (viewMode === 'a012' || isHl || isSel);
+              const showRibbon = colOk && (isHl || isSel);
               rootObj.visible = showRibbon;
               if (showRibbon) {
                 for (const mm of matsMeta) {
@@ -1138,86 +1417,42 @@
               continue;
             }
 
-            // STRICT 4/F LAYER ISOLATION: In 'a012' mode, HIDE 100% of meshes outside 4/F (display_scope !== 'typical_floor')!
             let vis = colOk;
-            if (viewMode === 'a012') {
-              vis = colOk && isTyp;
-            } else {
-              // Full building view: hide internal floor finish plates unless highlighted or GFA overlay active
-              if (role === 'room_finish_floor' && !isHl && !isSel && !gfaOverlayOn) vis = false;
-            }
-
-            if (role === 'room_finish_floor' && !enabledGfaCats.has(el.gfa_category) && !isHl && !isSel) {
-              vis = false;
-            }
-
+            if (viewMode === 'a012') vis = colOk && isTyp;
+            else if (role === 'room_finish_floor' && !isHl && !isSel && !gfaOverlayOn) vis = false;
+            if (role === 'room_finish_floor' && !enabledGfaCats.has(el.gfa_category) && !isHl && !isSel) vis = false;
             if (!vis) { rootObj.visible = false; continue; }
 
-            // Exterior wall hide toggle (never hides highlighted/selected meshes)
             const isExt = (role === 'tower_shell' || role === 'a012_detail_ext' || role === 'podium_ext');
-            if (isExt && wallMode === 'hide' && !isHl && !isSel) {
-              rootObj.visible = false; continue;
-            }
+            if (isExt && wallMode === 'hide' && !isHl && !isSel) { rootObj.visible = false; continue; }
 
             rootObj.visible = true;
-            for (const eg of edgeLines) {
-              eg.visible = (!hasActiveHl || isHl || isSel);
-            }
+            for (const eg of edgeLines) eg.visible = (!hasActiveHl || isHl || isSel);
 
-            // Smart Highlight + Ghost/Dim Styling across ALL child material slots!
             for (const { mesh, baseColor, baseAlpha, baseTransparent } of matsMeta) {
               if (isHl) {
-                mesh.material.color.setHex(0x38bdf8);
-                mesh.material.emissive.setHex(0x0284c7);
-                mesh.material.emissiveIntensity = 0.62;
-                mesh.material.transparent = false;
-                mesh.material.opacity = 1.0;
-                mesh.material.depthWrite = true;
+                mesh.material.color.setHex(0x38bdf8); mesh.material.emissive.setHex(0x0284c7); mesh.material.emissiveIntensity = 0.62;
+                mesh.material.transparent = false; mesh.material.opacity = 1.0; mesh.material.depthWrite = true;
               } else if (isSel) {
-                mesh.material.color.copy(baseColor);
-                mesh.material.emissive.setHex(0x0284c7);
-                mesh.material.emissiveIntensity = 0.65;
-                mesh.material.transparent = baseTransparent;
-                mesh.material.opacity = Math.max(0.88, baseAlpha);
-                mesh.material.depthWrite = true;
+                mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x0284c7); mesh.material.emissiveIntensity = 0.65;
+                mesh.material.transparent = baseTransparent; mesh.material.opacity = Math.max(0.88, baseAlpha); mesh.material.depthWrite = true;
               } else if (hasActiveHl) {
-                // Dim non-highlighted meshes so highlighted items pop clearly (0.18 in A012 mode, 0.13 in Full Building mode)
                 const ghostAlpha = (viewMode === 'a012') ? 0.18 : 0.13;
-                mesh.material.color.copy(baseColor);
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
-                mesh.material.transparent = true;
-                mesh.material.opacity = Math.min(ghostAlpha, baseAlpha);
-                mesh.material.depthWrite = false;
+                mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x000000); mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = true; mesh.material.opacity = Math.min(ghostAlpha, baseAlpha); mesh.material.depthWrite = false;
               } else if (isHov) {
-                mesh.material.color.copy(baseColor);
-                mesh.material.emissive.setHex(0x38bdf8);
-                mesh.material.emissiveIntensity = 0.32;
-                mesh.material.transparent = baseTransparent;
-                mesh.material.opacity = baseAlpha;
-                mesh.material.depthWrite = !baseTransparent;
+                mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x38bdf8); mesh.material.emissiveIntensity = 0.32;
+                mesh.material.transparent = baseTransparent; mesh.material.opacity = baseAlpha; mesh.material.depthWrite = !baseTransparent;
               } else if (gfaOverlayOn && role === 'room_finish_floor') {
                 const [r, g, b] = el.bd_rgb;
-                mesh.material.color.setRGB(r/255, g/255, b/255);
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
-                mesh.material.transparent = false;
-                mesh.material.opacity = 1.0;
-                mesh.material.depthWrite = true;
+                mesh.material.color.setRGB(r/255, g/255, b/255); mesh.material.emissive.setHex(0x000000); mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = false; mesh.material.opacity = 1.0; mesh.material.depthWrite = true;
               } else if (isExt && wallMode === 'ghost') {
-                mesh.material.color.copy(baseColor);
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
-                mesh.material.transparent = true;
-                mesh.material.opacity = Math.min(0.22, baseAlpha);
-                mesh.material.depthWrite = false;
+                mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x000000); mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = true; mesh.material.opacity = Math.min(0.22, baseAlpha); mesh.material.depthWrite = false;
               } else {
-                mesh.material.color.copy(baseColor);
-                mesh.material.emissive.setHex(0x000000);
-                mesh.material.emissiveIntensity = 0;
-                mesh.material.transparent = baseTransparent;
-                mesh.material.opacity = baseAlpha;
-                mesh.material.depthWrite = !baseTransparent;
+                mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x000000); mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = baseTransparent; mesh.material.opacity = baseAlpha; mesh.material.depthWrite = !baseTransparent;
               }
             }
           }
@@ -1226,13 +1461,7 @@
         // Camera Presets
         const angRad = THREE.MathUtils.degToRad(ut.angle_deg);
         const cosA = Math.cos(angRad), sinA = Math.sin(angRad);
-        function uvToWorld3(u, v, y = ut.z_mpd + 1.5) {
-          return new THREE.Vector3(ut.cx + u * cosA - v * sinA, y, -(ut.cy + u * sinA + v * cosA));
-        }
-        let camAnim = null;
-        function animateCam(pos, target, ms = 580) {
-          camAnim = { sp: camera.position.clone(), ep: pos.clone(), st: controls.target.clone(), et: target.clone(), t0: performance.now(), ms };
-        }
+        const uvToWorld3 = (u, v, y = ut.z_mpd + 1.5) => new THREE.Vector3(ut.cx + u * cosA - v * sinA, y, -(ut.cy + u * sinA + v * cosA));
         function goPreset(p, instant = false) {
           let pos, tgt;
           if (p === 'a012_top') { tgt = uvToWorld3(0, 0, ut.z_mpd + 1.0); pos = uvToWorld3(0, -10, ut.z_mpd + 46); }
@@ -1255,7 +1484,7 @@
           if (moveCam) goPreset(mode === 'a012' ? 'a012_top' : 'iso');
         }
 
-        // Left Panel & Mode Wiring
+        // Mode & Left Panel Wiring
         document.getElementById('btn-mode-full').addEventListener('click', () => setViewMode('full'));
         document.getElementById('btn-mode-a012').addEventListener('click', () => setViewMode('a012'));
         document.getElementById('btn-mode-gfa').addEventListener('click', () => {
@@ -1267,10 +1496,17 @@
           if (gfaOverlayOn && viewMode === 'full') setViewMode('a012', true);
           else refreshScene();
         });
+        function setDimLabelMode(m) {
+          dimLabelMode = m;
+          const b = document.getElementById('btn-mode-dims');
+          b.textContent = `3D Dims: ${m.toUpperCase()}`;
+          b.classList.toggle('dims-on', m !== 'off');
+        }
+        document.getElementById('btn-mode-dims').addEventListener('click', () => {
+          setDimLabelMode(dimLabelMode === 'auto' ? 'on' : dimLabelMode === 'on' ? 'off' : 'auto');
+        });
         function clearHighlight(resetCam = true) {
-          highlightedSet.clear();
-          selectedId = null;
-          refreshScene();
+          highlightedSet.clear(); selectedId = null; refreshScene();
           if (resetCam) goPreset(viewMode === 'a012' ? 'a012_top' : 'iso');
         }
         document.getElementById('hl-clear').addEventListener('click', () => clearHighlight(true));
@@ -1282,7 +1518,6 @@
           uMat.opacity = pct / 100.0; underlayPlane.visible = pct > 0;
           if (pct > 0 && viewMode === 'full') setViewMode('a012', true);
         });
-
         document.querySelectorAll('#wall-seg .seg-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             wallMode = btn.dataset.wall;
@@ -1291,17 +1526,14 @@
             refreshScene();
           });
         });
-
         const cutSlider = document.getElementById('cut-slider');
         cutSlider.min = clipMin; cutSlider.max = clipMax; cutSlider.value = clipMax;
         cutSlider.addEventListener('input', () => {
-          const y = parseFloat(cutSlider.value);
-          clipPlane.constant = y;
+          const y = parseFloat(cutSlider.value); clipPlane.constant = y;
           document.getElementById('cut-val').textContent = y >= clipMax - 0.5 ? 'OFF' : `${y >= 0 ? '+' : ''}${y.toFixed(1)} mPD`;
           document.getElementById('cut-lvl-lbl').textContent = y >= clipMax - 0.5 ? 'Full Height' : y < 0 ? 'Basement' : y < 18 ? 'Podium' : y < 20 ? 'Transfer Plate' : y < 80 ? `Tower ~${Math.min(22, Math.max(3, Math.floor((y-20)/3)+3))}/F` : 'Roof';
         });
 
-        // GFA Legend & ArchSD Collection Checkboxes
         const gfaList = document.getElementById('gfa-legend-toggles');
         meta.bd_colour_legend.forEach(item => {
           const row = document.createElement('label'); row.className = 'toggle-row';
@@ -1309,14 +1541,13 @@
           row.querySelector('input').addEventListener('change', ev => { if (ev.target.checked) enabledGfaCats.add(item.category); else enabledGfaCats.delete(item.category); refreshScene(); });
           gfaList.appendChild(row);
         });
-
         const colCounts = {};
         elements.forEach(e => { colCounts[e.collection] = (colCounts[e.collection] || 0) + 1; });
         const colList = document.getElementById('arch-col-toggles');
         document.getElementById('col-active-val').textContent = `${Object.keys(colCounts).length} Active`;
         Object.keys(colCounts).sort().forEach(cn => {
           const row = document.createElement('label'); row.className = 'toggle-row';
-          row.innerHTML = `<input type="checkbox" checked data-col="${cn}" /><span style="flex:1;font-family:var(--font-mono);font-size:10.3px;">${cn}</span><span style="color:var(--text-muted);font-size:10px;">${colCounts[cn]}</span>`;
+          row.innerHTML = `<input type="checkbox" checked data-col="${cn}" /><span style="flex:1;font-family:var(--font-mono);font-size:10px;">${cn}</span><span style="color:var(--text-muted);font-size:9.8px;">${colCounts[cn]}</span>`;
           row.querySelector('input').addEventListener('change', ev => { if (ev.target.checked) enabledCols.add(cn); else enabledCols.delete(cn); refreshScene(); });
           colList.appendChild(row);
         });
@@ -1340,14 +1571,14 @@
             goPreset(p);
           });
         });
-
         const qaModal = document.getElementById('qa-modal');
         document.getElementById('btn-open-qa').addEventListener('click', () => qaModal.classList.add('open'));
+        document.getElementById('btn-open-qa-mob').addEventListener('click', () => qaModal.classList.add('open'));
         document.getElementById('btn-close-qa').addEventListener('click', () => qaModal.classList.remove('open'));
         qaModal.addEventListener('click', ev => { if (ev.target === qaModal) qaModal.classList.remove('open'); });
 
         // =====================================================================
-        // 5. ZOOMABLE 2D DRAWING, ROTATED -40 DEG SVG POLYGONS & ARCHSD VIEWER
+        // 5. ZOOMABLE 2D DRAWING VIEWER + ROTATED -40 DEG SVG + 2-FINGER PINCH ZOOM!
         // =====================================================================
         const sheetTabsEl = document.getElementById('sheet-tabs');
         const drawingVp = document.getElementById('drawing-viewport');
@@ -1359,7 +1590,7 @@
         const drawingPin = document.getElementById('drawing-pin');
         const drawingTitle = document.getElementById('drawing-sheet-title');
 
-        let dScale = 1, dTx = 0, dTy = 0, currentTabKey = 'A012', currentBbox = null, currentPoly = null, currentPin = '';
+        let dScale = 1, dTx = 0, dTy = 0, currentTabKey = 'A012_DIMS', currentBbox = null, currentPoly = null, currentPin = '';
         let currentArchsdDiag = { url: './archsd_diagrams/p125.jpg', title: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125' };
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1372,19 +1603,16 @@
           pg.setAttribute('points', e.drawings_poly_norm.A012.map(([x, y]) => `${(x*1000).toFixed(2)},${(y*1000).toFixed(2)}`).join(' '));
           pg.dataset.mid = e.mesh_id;
           const ttl = document.createElementNS(SVG_NS, 'title');
-          ttl.textContent = `${e.owner} ${e.room_type || ''} (${fmt(e.qty_per_floor, 2)} m²/F) — Click to isolate & zoom in 3D`;
-          pg.appendChild(ttl);
-          polyHitsGroup.appendChild(pg);
+          ttl.textContent = `${e.owner} ${e.room_type || ''} (${fmt(e.qty_per_floor, 2)} m²/F)`;
+          pg.appendChild(ttl); polyHitsGroup.appendChild(pg);
         });
         const polyActiveEl = document.createElementNS(SVG_NS, 'polygon');
-        polyActiveEl.setAttribute('class', 'poly-selected');
-        polyActiveEl.style.display = 'none';
-        drawingPolySvg.appendChild(polyHitsGroup);
-        drawingPolySvg.appendChild(polyActiveEl);
+        polyActiveEl.setAttribute('class', 'poly-selected'); polyActiveEl.style.display = 'none';
+        drawingPolySvg.appendChild(polyHitsGroup); drawingPolySvg.appendChild(polyActiveEl);
 
-        function applyDT() { drawingStage.style.transform = `translate(${dTx}px, ${dTy}px) scale(${dScale})`; }
+        const applyDT = () => { drawingStage.style.transform = `translate(${dTx}px, ${dTy}px) scale(${dScale})`; };
         function fitDrawing() {
-          const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 280;
+          const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 260;
           const iw = drawingImg.naturalWidth || 1600, ih = drawingImg.naturalHeight || 1100;
           drawingStage.style.width = `${iw}px`; drawingStage.style.height = `${ih}px`;
           dScale = Math.min(vw / iw, vh / ih) * 0.96;
@@ -1392,14 +1620,11 @@
           applyDT();
         }
         function updateBbox(autoFocus = false) {
-          polyHitsGroup.style.display = (currentTabKey === 'A012') ? 'inline' : 'none';
-          if (!drawingImg.naturalWidth) {
-            drawingBbox.style.display = 'none'; polyActiveEl.style.display = 'none'; drawingPolyPin.style.display = 'none';
-            return;
-          }
+          const isA012Space = (currentTabKey === 'A012' || currentTabKey === 'A012_DIMS');
+          polyHitsGroup.style.display = isA012Space ? 'inline' : 'none';
+          if (!drawingImg.naturalWidth) { drawingBbox.style.display = 'none'; polyActiveEl.style.display = 'none'; drawingPolyPin.style.display = 'none'; return; }
           const iw = drawingImg.naturalWidth, ih = drawingImg.naturalHeight;
-
-          if (currentPoly && currentPoly.length >= 3) {
+          if (isA012Space && currentPoly && currentPoly.length >= 3) {
             drawingBbox.style.display = 'none';
             polyActiveEl.setAttribute('points', currentPoly.map(([x, y]) => `${(x*1000).toFixed(2)},${(y*1000).toFixed(2)}`).join(' '));
             polyActiveEl.style.display = 'inline';
@@ -1408,21 +1633,16 @@
             const cx = xs.reduce((a, v) => a + v, 0) / xs.length;
             const bw = Math.max(0.005, maxX - minX), bh = Math.max(0.005, maxY - minY);
             drawingPolyPin.textContent = currentPin;
-            drawingPolyPin.style.left = `${cx * iw}px`;
-            drawingPolyPin.style.top = `${minY * ih}px`;
-            drawingPolyPin.style.display = 'block';
+            drawingPolyPin.style.left = `${cx * iw}px`; drawingPolyPin.style.top = `${minY * ih}px`; drawingPolyPin.style.display = 'block';
             if (autoFocus) {
-              const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 280;
-              dScale = Math.min(vw / Math.max(bw*iw*4.0, iw*0.16), vh / Math.max(bh*ih*4.0, ih*0.16), 2.4);
-              dTx = vw / 2 - ((minX + maxX) / 2) * iw * dScale;
-              dTy = vh / 2 - ((minY + maxY) / 2) * ih * dScale;
+              const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 260;
+              dScale = Math.min(vw / Math.max(bw*iw*4.2, iw*0.18), vh / Math.max(bh*ih*4.2, ih*0.18), 2.5);
+              dTx = vw / 2 - ((minX + maxX) / 2) * iw * dScale; dTy = vh / 2 - ((minY + maxY) / 2) * ih * dScale;
               applyDT();
             }
             return;
           }
-
-          polyActiveEl.style.display = 'none';
-          drawingPolyPin.style.display = 'none';
+          polyActiveEl.style.display = 'none'; drawingPolyPin.style.display = 'none';
           if (!currentBbox) { drawingBbox.style.display = 'none'; return; }
           const [bx, by, bw, bh] = currentBbox;
           drawingBbox.style.display = 'block';
@@ -1430,7 +1650,7 @@
           drawingBbox.style.width = `${Math.max(14, bw * iw)}px`; drawingBbox.style.height = `${Math.max(14, bh * ih)}px`;
           drawingPin.textContent = currentPin;
           if (autoFocus) {
-            const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 280;
+            const vw = drawingVp.clientWidth || 440, vh = drawingVp.clientHeight || 260;
             dScale = Math.min(vw / Math.max(bw*iw*4.0, iw*0.16), vh / Math.max(bh*ih*4.0, ih*0.16), 2.2);
             dTx = vw / 2 - (bx + bw/2) * iw * dScale; dTy = vh / 2 - (by + bh/2) * ih * dScale;
             applyDT();
@@ -1439,7 +1659,8 @@
         function updateSheetTabIndicators(el) {
           sheetTabsEl.querySelectorAll('.sheet-tab').forEach(b => {
             const sk = b.dataset.sheet;
-            const hit = Boolean(el && ((el.drawings_poly_norm && el.drawings_poly_norm[sk]) || (el.drawings_bbox && el.drawings_bbox[sk])));
+            const hitKey = sk === 'A012_DIMS' ? 'A012' : sk;
+            const hit = Boolean(el && ((el.drawings_poly_norm && el.drawings_poly_norm[hitKey]) || (el.drawings_bbox && el.drawings_bbox[hitKey])));
             b.classList.toggle('has-hit', sk !== 'ARCHSD' && hit);
           });
         }
@@ -1447,39 +1668,33 @@
           currentTabKey = tabKey; currentBbox = bbox; currentPoly = poly; currentPin = pin;
           drawingTitle.textContent = title;
           sheetTabsEl.querySelectorAll('.sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.sheet === tabKey));
-          if (drawingImg.dataset.loadedUrl === url) {
-            updateBbox(autoFocus); if (!autoFocus) fitDrawing();
-          } else {
-            drawingImg.onload = () => { drawingImg.dataset.loadedUrl = url; fitDrawing(); updateBbox(autoFocus); };
-            drawingImg.src = url;
-          }
+          if (drawingImg.dataset.loadedUrl === url) { updateBbox(autoFocus); if (!autoFocus) fitDrawing(); }
+          else { drawingImg.onload = () => { drawingImg.dataset.loadedUrl = url; fitDrawing(); updateBbox(autoFocus); }; drawingImg.src = url; }
         }
 
         const sheetTabSpecs = [
-          ['A012', 'A012 Plan'],
-          ['A021', 'A021 Elev'],
-          ['A031', 'A031 Sec'],
-          ['A033', 'A033 Sec'],
-          ['C041', 'C041 GFA'],
-          ['C042', 'C042 Conc'],
-          ['A011', 'A011 3/F'],
-          ['ARCHSD', 'ArchSD Diagram'],
+          ['A012_DIMS', 'A012 Dims', 'dims'],
+          ['FLAT_DIMS', '12-Flat Dims', 'dims'],
+          ['A033_DIMS', 'Sec Dims', 'dims'],
+          ['A012', 'A012 CAD', ''],
+          ['A021', 'A021 Elev', ''],
+          ['A033', 'A033 Sec', ''],
+          ['C041', 'C041 GFA', ''],
+          ['C042', 'C042 Conc', ''],
+          ['A011', 'A011 3/F', ''],
+          ['ARCHSD', 'ArchSD Book', 'archsd'],
         ];
-        sheetTabSpecs.forEach(([sk, lbl]) => {
+        sheetTabSpecs.forEach(([sk, lbl, cls]) => {
           const btn = document.createElement('button');
-          btn.className = `sheet-tab${sk === 'ARCHSD' ? ' archsd' : ''}${sk === 'A012' ? ' active' : ''}`;
-          btn.dataset.sheet = sk;
-          btn.textContent = lbl;
+          btn.className = `sheet-tab${cls ? ' ' + cls : ''}${sk === 'A012_DIMS' ? ' active' : ''}`;
+          btn.dataset.sheet = sk; btn.textContent = lbl;
           btn.addEventListener('click', () => {
-            if (sk === 'ARCHSD') {
-              loadDrawingUrl('ARCHSD', resolveImg(currentArchsdDiag.url, currentArchsdDiag.url), currentArchsdDiag.title, null, '', false, null);
-              return;
-            }
-            const info = meta.drawings[sk];
-            if (!info) return;
+            if (sk === 'ARCHSD') { loadDrawingUrl('ARCHSD', resolveImg(currentArchsdDiag.url, currentArchsdDiag.url), currentArchsdDiag.title, null, '', false, null); return; }
+            const info = meta.drawings[sk]; if (!info) return;
             const el = selectedId ? byMeshId.get(selectedId) : null;
-            const box = el && el.drawings_bbox ? el.drawings_bbox[sk] : null;
-            const poly = el && el.drawings_poly_norm ? el.drawings_poly_norm[sk] : null;
+            const lookupKey = sk === 'A012_DIMS' ? 'A012' : sk;
+            const box = el && el.drawings_bbox ? el.drawings_bbox[lookupKey] : null;
+            const poly = el && el.drawings_poly_norm ? el.drawings_poly_norm[lookupKey] : null;
             loadDrawingUrl(sk, resolveImg(info.path, sk), info.title, box, el ? el.mesh_id : '', Boolean(poly || box), poly);
           });
           sheetTabsEl.appendChild(btn);
@@ -1489,85 +1704,319 @@
         document.getElementById('btn-d-focus').addEventListener('click', () => updateBbox(true));
         document.getElementById('btn-d-zin').addEventListener('click', () => {
           const vw = drawingVp.clientWidth/2, vh = drawingVp.clientHeight/2;
-          dTx = vw - (vw - dTx)*1.3; dTy = vh - (vh - dTy)*1.3; dScale *= 1.3; applyDT();
+          dTx = vw - (vw - dTx)*1.3; dTy = vh - (vh - dTy)*1.3; dScale = Math.min(5.0, dScale*1.3); applyDT();
         });
         document.getElementById('btn-d-zout').addEventListener('click', () => {
           const vw = drawingVp.clientWidth/2, vh = drawingVp.clientHeight/2;
           dTx = vw - (vw - dTx)/1.3; dTy = vh - (vh - dTy)/1.3; dScale = Math.max(0.1, dScale/1.3); applyDT();
         });
 
-        let drag2D = false, ds = { x:0, y:0, tx:0, ty:0, target: null };
+        // 2-Pointer Touch Pinch-to-Zoom + 1-Pointer Pan + Polygon Tap!
+        const ptrs = new Map();
+        let tapStart = null, lastPinch = null;
         drawingVp.addEventListener('pointerdown', ev => {
-          drag2D = true;
-          ds = { x:ev.clientX, y:ev.clientY, tx:dTx, ty:dTy, target: ev.target };
+          ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, target: ev.target });
           drawingVp.setPointerCapture(ev.pointerId);
-        });
-        drawingVp.addEventListener('pointermove', ev => {
-          if (!drag2D) return;
-          dTx = ds.tx + (ev.clientX - ds.x); dTy = ds.ty + (ev.clientY - ds.y);
-          applyDT();
-        });
-        drawingVp.addEventListener('pointerup', ev => {
-          const moved = Math.hypot(ev.clientX - ds.x, ev.clientY - ds.y);
-          const hitEl = ds.target;
-          drag2D = false;
-          if (moved < 5 && hitEl && hitEl.classList && hitEl.classList.contains('poly-hit') && hitEl.dataset.mid) {
-            selectElement(hitEl.dataset.mid, { focus3D: true, openInspector: true, highlightSolo: true });
+          if (ptrs.size === 1) { tapStart = { x: ev.clientX, y: ev.clientY, target: ev.target }; lastPinch = null; }
+          else if (ptrs.size === 2) {
+            tapStart = null;
+            const [p1, p2] = Array.from(ptrs.values());
+            lastPinch = { dist: Math.hypot(p2.x-p1.x, p2.y-p1.y), mx: (p1.x+p2.x)/2, my: (p1.y+p2.y)/2 };
           }
         });
+        drawingVp.addEventListener('pointermove', ev => {
+          if (!ptrs.has(ev.pointerId)) return;
+          const prev = ptrs.get(ev.pointerId);
+          ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, target: prev.target });
+          if (ptrs.size === 1) {
+            dTx += ev.clientX - prev.x; dTy += ev.clientY - prev.y; applyDT();
+          } else if (ptrs.size === 2 && lastPinch) {
+            const [p1, p2] = Array.from(ptrs.values());
+            const nd = Math.max(10, Math.hypot(p2.x-p1.x, p2.y-p1.y));
+            const nmx = (p1.x+p2.x)/2, nmy = (p1.y+p2.y)/2;
+            const rect = drawingVp.getBoundingClientRect();
+            const f = nd / Math.max(10, lastPinch.dist);
+            const px = nmx - rect.left, py = nmy - rect.top;
+            dTx = px - (px - dTx) * f + (nmx - lastPinch.mx);
+            dTy = py - (py - dTy) * f + (nmy - lastPinch.my);
+            dScale = Math.min(5.0, Math.max(0.1, dScale * f));
+            lastPinch = { dist: nd, mx: nmx, my: nmy };
+            applyDT();
+          }
+        });
+        const endPtr = ev => {
+          if (ptrs.size === 1 && tapStart) {
+            const mv = Math.hypot(ev.clientX - tapStart.x, ev.clientY - tapStart.y);
+            if (mv < 6 && tapStart.target && tapStart.target.classList && tapStart.target.classList.contains('poly-hit') && tapStart.target.dataset.mid) {
+              selectElement(tapStart.target.dataset.mid, { focus3D: true, openInspector: false, highlightSolo: true });
+            }
+          }
+          ptrs.delete(ev.pointerId);
+          if (ptrs.size < 2) lastPinch = null;
+          if (ptrs.size === 0) tapStart = null;
+        };
+        drawingVp.addEventListener('pointerup', endPtr);
+        drawingVp.addEventListener('pointercancel', endPtr);
         drawingVp.addEventListener('wheel', ev => {
           ev.preventDefault(); const r = drawingVp.getBoundingClientRect();
           const mx = ev.clientX - r.left, my = ev.clientY - r.top, f = ev.deltaY < 0 ? 1.15 : 1/1.15;
-          dTx = mx - (mx - dTx)*f; dTy = my - (my - dTy)*f; dScale = Math.min(4.0, Math.max(0.1, dScale*f)); applyDT();
+          dTx = mx - (mx - dTx)*f; dTy = my - (my - dTy)*f; dScale = Math.min(5.0, Math.max(0.1, dScale*f)); applyDT();
         }, { passive: false });
 
         // =====================================================================
-        // 6. TABS, QTO BREAKDOWN TABLE & LIVE MODBQ 2022 BILL VIEW
+        // 6. VISUAL "PICTURE + DIMENSION" BULK-CHECK TAB (#tab-bulk)
         // =====================================================================
+        const bulkFiltersEl = document.getElementById('bulk-filters');
+        const bulkContentEl = document.getElementById('bulk-content');
+        let activeBulkFilter = 'SUMMARY';
+
+        const bulkFilterSpecs = [
+          ['SUMMARY', 'All Flats (12+Core)'],
+          ...Array.from({ length: 12 }, (_, i) => [`Flat${String(i+1).padStart(2,'0')}`, `Flat ${i+1}`]),
+          ['Core', 'Core'],
+          ['CONCRETE', 'Concrete & Fwk'],
+          ['DOORS_WIN', 'Doors & Windows'],
+        ];
+        bulkFilterSpecs.forEach(([fk, lbl]) => {
+          const b = document.createElement('button');
+          b.className = `bulk-pill${fk === 'SUMMARY' ? ' active' : ''}`;
+          b.dataset.fk = fk; b.textContent = lbl;
+          b.addEventListener('click', () => openBulkFilter(fk, true));
+          bulkFiltersEl.appendChild(b);
+        });
+
+        function buildOrthoFlatSvg(roomEls) {
+          const ptsAll = [];
+          roomEls.forEach(e => (e.uv_poly_m || []).forEach(([u, v]) => ptsAll.push([u, v])));
+          if (!ptsAll.length) return '<div style="padding:12px;color:#64748b;">No orthogonal polygon data</div>';
+          const uMin = Math.min(...ptsAll.map(p => p[0])), uMax = Math.max(...ptsAll.map(p => p[0]));
+          const vMin = Math.min(...ptsAll.map(p => p[1])), vMax = Math.max(...ptsAll.map(p => p[1]));
+          const pad = 1.05;
+          const vx0 = uMin - pad, vy0 = -vMax - pad, vw = (uMax - uMin) + pad * 2, vh = (vMax - vMin) + pad * 2;
+          const polys = roomEls.map(e => {
+            const bill = e.billable !== false;
+            const [r, g, b] = e.bd_rgb || [255, 164, 25];
+            const fill = !bill ? 'rgba(148,163,184,0.45)' : (e.mesh_id === selectedId ? 'rgba(220,38,38,0.34)' : `rgba(${r},${g},${b},0.28)`);
+            const stroke = !bill ? '#475569' : (e.mesh_id === selectedId ? '#dc2626' : `rgb(${Math.max(0,r-45)},${Math.max(0,g-45)},${Math.max(0,b-45)})`);
+            const pstr = (e.uv_poly_m || []).map(([u, v]) => `${u.toFixed(3)},${(-v).toFixed(3)}`).join(' ');
+            return `<polygon class="bp-rm" data-mid="${esc(e.mesh_id)}" points="${pstr}" fill="${fill}" stroke="${stroke}" stroke-width="0.06"/>`;
+          }).join('');
+          const thresh = roomEls.flatMap(e => (e.threshold_boxes_uv || []).map(([u0, v0, u1, v1]) =>
+            `<rect x="${u0}" y="${-v1}" width="${Math.max(0.05, u1-u0)}" height="${Math.max(0.05, v1-v0)}" fill="rgba(16,185,129,0.75)" stroke="#047857" stroke-width="0.025" pointer-events="none"/>`
+          )).join('');
+          const labels = roomEls.map(e => {
+            const uvp = e.uv_poly_m || []; if (!uvp.length) return '';
+            const us = uvp.map(p => p[0]), vs = uvp.map(p => -p[1]);
+            const cx = (Math.min(...us) + Math.max(...us)) / 2, cy = (Math.min(...vs) + Math.max(...vs)) / 2;
+            const rw = Math.max(...us) - Math.min(...us), rh = Math.max(...vs) - Math.min(...vs);
+            if (rw < 0.9 || rh < 0.65) return '';
+            const d = e.dims || {};
+            const shortR = (e.room_type || '').replace('LivDin','Liv').replace('MasterBath','MBath').replace('Bathroom','Bath').replace('Kitchen','Kit').replace('UtilityPlat','UP').replace('Balcony','Bal').replace('Lift_Lobby','Lobby').replace('Stair_','').replace('Lift_','');
+            return `<text x="${cx.toFixed(2)}" y="${(cy - 0.1).toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="800" fill="#0f172a" pointer-events="none">${esc(shortR.slice(0,8))}</text>` +
+                   `<text x="${cx.toFixed(2)}" y="${(cy + 0.28).toFixed(2)}" text-anchor="middle" font-size="0.27" font-family="monospace" fill="#0369a1" pointer-events="none">${e.billable===false ? 'VOID' : `${fmt(d.width_m,1)}×${fmt(d.depth_m,1)}m`}</text>`;
+          }).join('');
+          const dimW = `<line x1="${uMin}" y1="${-vMax - 0.45}" x2="${uMax}" y2="${-vMax - 0.45}" stroke="#0284c7" stroke-width="0.05"/>` +
+                       `<text x="${((uMin+uMax)/2).toFixed(2)}" y="${(-vMax - 0.58).toFixed(2)}" text-anchor="middle" font-size="0.38" font-weight="800" fill="#0284c7">${fmt(uMax-uMin,2)} m</text>`;
+          const dimH = `<line x1="${uMin - 0.45}" y1="${-vMax}" x2="${uMin - 0.45}" y2="${-vMin}" stroke="#0284c7" stroke-width="0.05"/>` +
+                       `<text x="${(uMin - 0.58).toFixed(2)}" y="${(-(vMin+vMax)/2).toFixed(2)}" text-anchor="end" font-size="0.36" font-weight="800" fill="#0284c7">${fmt(vMax-vMin,2)}m</text>`;
+          return `<svg viewBox="${vx0.toFixed(2)} ${vy0.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}" xmlns="http://www.w3.org/2000/svg">${polys}${thresh}${labels}${dimW}${dimH}</svg>`;
+        }
+
+        function openBulkFilter(fk, autoHighlight = false) {
+          activeBulkFilter = fk;
+          bulkFiltersEl.querySelectorAll('.bulk-pill').forEach(b => b.classList.toggle('active', b.dataset.fk === fk));
+          bulkContentEl.innerHTML = '';
+
+          if (fk === 'SUMMARY') {
+            const pic = document.createElement('div'); pic.className = 'bulk-pic-card';
+            pic.innerHTML = `<div class="bulk-pic-head"><span>12-Flat + Core Orthogonal Dim Sheet</span><span class="sub">Tap pic to zoom full</span></div>
+              <img class="bulk-preview-img" src="./drawings/Flat_Types_Bulk_Dim_Cards.png" alt="12-Flat Bulk Dimension Cards" />`;
+            pic.querySelector('img').addEventListener('click', () => {
+              switchRightTab('inspector');
+              loadDrawingUrl('FLAT_DIMS', resolveImg('./drawings/Flat_Types_Bulk_Dim_Cards.png', 'FLAT_DIMS'), meta.drawings.FLAT_DIMS.title, null, '', false, null);
+            });
+            bulkContentEl.appendChild(pic);
+
+            const grid = document.createElement('div'); grid.className = 'dim-card-grid';
+            const owners = [...Array.from({ length: 12 }, (_, i) => `Flat${String(i+1).padStart(2,'0')}`), 'Core'];
+            owners.forEach(own => {
+              const rms = elements.filter(e => e.owner === own && e.view_role === 'room_finish_floor' && e.billable !== false);
+              const netS = rms.reduce((a, e) => a + Number(e.dims?.net_room_area_m2 || 0), 0);
+              const thS = rms.reduce((a, e) => a + Number(e.dims?.door_threshold_m2 || 0), 0);
+              const totF = rms.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
+              const card = document.createElement('div'); card.className = 'dim-card';
+              card.innerHTML = `<div class="dim-card-top"><span class="dim-card-title">${own === 'Core' ? 'Central Core' : own.replace('Flat','Flat ')} (${rms.length} rm)</span><span class="dim-card-qty">${fmt(totF,2)} m²/F</span></div>
+                <div class="dim-chips"><span class="d-chip">Net ${fmt(netS,2)}</span><span class="d-chip green">+Th ${fmt(thS,2)}</span><span class="d-chip amber">×20F=${fmt(totF*20,1)}m²</span></div>
+                <div class="dim-card-expr">Tap for orthogonal L×W plan &amp; 3D isolate →</div>`;
+              card.addEventListener('click', () => openBulkFilter(own, true));
+              grid.appendChild(card);
+            });
+            bulkContentEl.appendChild(grid);
+            return;
+          }
+
+          if (fk.startsWith('Flat') || fk === 'Core') {
+            const rms = elements.filter(e => e.owner === fk && e.view_role === 'room_finish_floor');
+            const billRms = rms.filter(e => e.billable !== false);
+            const netS = billRms.reduce((a, e) => a + Number(e.dims?.net_room_area_m2 || 0), 0);
+            const thS = billRms.reduce((a, e) => a + Number(e.dims?.door_threshold_m2 || 0), 0);
+            const totF = billRms.reduce((a, e) => a + Number(e.qty_per_floor || 0), 0);
+
+            const pic = document.createElement('div'); pic.className = 'bulk-pic-card';
+            pic.innerHTML = `<div class="bulk-pic-head">
+                <div><div>${fk === 'Core' ? 'CENTRAL CORE' : fk.replace('Flat','FLAT ')} — Orthogonal L×W Plan</div><div class="sub">Net ${fmt(netS,2)} + Th ${fmt(thS,2)} = ${fmt(totF,2)} m²/F × 20F = ${fmt(totF*20,1)} m²</div></div>
+                <button class="act-btn diag" id="btn-iso-flat" style="padding:4px 8px;font-size:10px;">Isolate in 3D</button>
+              </div>
+              <div class="bulk-svg-wrap">${buildOrthoFlatSvg(rms)}</div>`;
+            pic.querySelector('#btn-iso-flat').addEventListener('click', () => highlightMeshes(billRms.map(e => e.mesh_id)));
+            pic.querySelectorAll('polygon.bp-rm').forEach(pg => {
+              pg.addEventListener('click', () => selectElement(pg.dataset.mid, { focus3D: true, openInspector: false, highlightSolo: true }));
+            });
+            bulkContentEl.appendChild(pic);
+
+            const grid = document.createElement('div'); grid.className = 'dim-card-grid';
+            rms.sort((a,b) => (a.billable===false?1:0)-(b.billable===false?1:0)).forEach(e => {
+              const d = e.dims || {};
+              const isBill = e.billable !== false;
+              const card = document.createElement('div');
+              card.className = `dim-card${e.mesh_id === selectedId ? ' selected' : ''}`;
+              card.innerHTML = `<div class="dim-card-top"><span class="dim-card-title">${esc(e.room_type)}</span><span class="dim-card-qty">${isBill ? `${fmt(e.qty_per_floor,2)} m²/F` : 'VOID'}</span></div>
+                <div class="dim-chips">
+                  <span class="d-chip">L ${fmt(d.width_m,2)}m</span><span class="d-chip">W ${fmt(d.depth_m,2)}m</span><span class="d-chip">H ${fmt(d.height_m||2.85,2)}m</span>
+                  ${isBill ? `<span class="d-chip green">+Th ${fmt(d.door_threshold_m2,2)}</span>` : '<span class="d-chip amber">Non-Billable</span>'}
+                </div>
+                <div class="dim-card-expr">${esc((e.dim_breakdown||{}).dim_expr || e.formula_display)}</div>`;
+              card.addEventListener('click', () => {
+                selectElement(e.mesh_id, { focus3D: true, openInspector: false, highlightSolo: true });
+                openBulkFilter(fk, false);
+              });
+              grid.appendChild(card);
+            });
+            bulkContentEl.appendChild(grid);
+            if (autoHighlight && billRms.length) highlightMeshes(billRms.map(e => e.mesh_id));
+            return;
+          }
+
+          if (fk === 'CONCRETE') {
+            const pic = document.createElement('div'); pic.className = 'bulk-pic-card';
+            pic.innerHTML = `<div class="bulk-pic-head"><span>A033 Section &amp; HKSMM4 Strutting Heights</span><span class="sub">Tap to zoom</span></div>
+              <img class="bulk-preview-img" src="./drawings/A033_section_dims.png" alt="A033 Section Dims" />`;
+            pic.querySelector('img').addEventListener('click', () => {
+              switchRightTab('inspector');
+              loadDrawingUrl('A033_DIMS', resolveImg('./drawings/A033_section_dims.png', 'A033_DIMS'), meta.drawings.A033_DIMS.title, null, '', false, null);
+            });
+            bulkContentEl.appendChild(pic);
+
+            const grid = document.createElement('div'); grid.className = 'dim-card-grid';
+            const agg = new Map();
+            elements.filter(e => e.billable !== false && e.modbq_trade === 'MODBQ.6').forEach(e => {
+              const k = e.modbq_item_desc;
+              if (!agg.has(k)) agg.set(k, { desc: k, unit: e.unit, qty: 0, mids: [], sample: e });
+              agg.get(k).qty += Number(e.qty_total_tower || 0); agg.get(k).mids.push(e.mesh_id);
+              (e.companion_items || []).forEach(ci => {
+                const ck = ci.modbq_item_desc;
+                const m = ci.typical_multiplier || e.typical_multiplier || 1;
+                if (!agg.has(ck)) agg.set(ck, { desc: ck, unit: ci.unit, qty: 0, mids: [], sample: ci });
+                agg.get(ck).qty += Number(ci.qty_per_floor || 0) * m; agg.get(ck).mids.push(e.mesh_id);
+              });
+            });
+            Array.from(agg.values()).sort((a,b) => a.desc.localeCompare(b.desc)).forEach(item => {
+              const db = item.sample.dim_breakdown || {};
+              const card = document.createElement('div'); card.className = 'dim-card';
+              card.innerHTML = `<div class="dim-card-top"><span class="dim-card-title">${esc(item.desc.slice(0,48))}</span><span class="dim-card-qty">${fmt(item.qty,2)} ${esc(item.unit)}</span></div>
+                <div class="dim-chips"><span class="d-chip">${esc(db.shape_note || 'SMM4')}</span><span class="d-chip amber">${new Set(item.mids).size} mesh(es)</span></div>
+                <div class="dim-card-expr">${esc(db.dim_expr || item.sample.formula_display || '')}</div>`;
+              card.addEventListener('click', () => highlightMeshes(Array.from(new Set(item.mids))));
+              grid.appendChild(card);
+            });
+            bulkContentEl.appendChild(grid);
+            return;
+          }
+
+          if (fk === 'DOORS_WIN') {
+            const grid = document.createElement('div'); grid.className = 'dim-card-grid';
+            const agg = new Map();
+            elements.filter(e => e.billable !== false && ['MODBQ.12','MODBQ.14','MODBQ.18'].includes(e.modbq_trade)).forEach(e => {
+              const k = `${e.modbq_trade}||${e.modbq_item_desc}`;
+              if (!agg.has(k)) agg.set(k, { trade: e.modbq_trade, desc: e.modbq_item_desc, unit: e.unit, qty: 0, mids: [], sample: e });
+              agg.get(k).qty += Number(e.qty_total_tower || 0); agg.get(k).mids.push(e.mesh_id);
+            });
+            Array.from(agg.values()).sort((a,b) => a.trade.localeCompare(b.trade) || a.desc.localeCompare(b.desc)).forEach(item => {
+              const db = item.sample.dim_breakdown || {};
+              const card = document.createElement('div'); card.className = 'dim-card';
+              card.innerHTML = `<div class="dim-card-top"><span class="dim-card-title">${esc(item.desc.slice(0,50))}</span><span class="dim-card-qty">${fmt(item.qty, item.unit==='nr'?0:2)} ${esc(item.unit)}</span></div>
+                <div class="dim-chips"><span class="d-chip">${esc(item.trade)}</span><span class="d-chip green">${esc(db.shape_note || '')}</span></div>
+                <div class="dim-card-expr">${esc(db.dim_expr || '')}</div>`;
+              card.addEventListener('click', () => highlightMeshes(item.mids));
+              grid.appendChild(card);
+            });
+            bulkContentEl.appendChild(grid);
+          }
+        }
+        openBulkFilter('SUMMARY', false);
+
+        // =====================================================================
+        // 7. TABS, MOBILE BOTTOM NAV, DIM SHEET TABLE & MODBQ 2022 BILL VIEW
+        // =====================================================================
+        const tabLabels = { chat: 'AI QTO Chat', bulk: 'Visual Bulk Dims (Picture + Dim)', inspector: '2D Annotated Drawings & ArchSD', bq: 'MODBQ 2022 (60 Items)', table: '4-Col Dim Sheet' };
         function switchRightTab(tab) {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
           document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+          document.getElementById('mob-sheet-title').textContent = tabLabels[tab] || tab;
+          document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.mnav === tab));
           if (tab === 'inspector') setTimeout(() => updateBbox(false), 60);
         }
         document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchRightTab(b.dataset.tab)));
+        document.querySelectorAll('.mnav-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const target = b.dataset.mnav;
+            if (target === 'layers') {
+              document.querySelectorAll('.mnav-btn').forEach(x => x.classList.toggle('active', x === b));
+              setMobSnap('half', 'left');
+            } else {
+              switchRightTab(target);
+              setMobSnap(mobSheetState === 'peek' ? 'half' : mobSheetState, 'right');
+            }
+          });
+        });
 
         const tradeFilter = document.getElementById('trade-filter');
-        const trades = ['ALL', ...Array.from(new Set(elements.map(e => e.modbq_trade))).sort()];
-        trades.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t === 'ALL' ? 'All MODBQ Trades' : t; tradeFilter.appendChild(o); });
-
+        ['ALL', ...Array.from(new Set(elements.map(e => e.modbq_trade))).sort()].forEach(t => {
+          const o = document.createElement('option'); o.value = t; o.textContent = t === 'ALL' ? 'All Trades' : t; tradeFilter.appendChild(o);
+        });
         const tbody = document.getElementById('breakdown-tbody');
         const tableSearch = document.getElementById('table-search');
         function renderTable() {
           const term = (tableSearch.value || '').trim().toLowerCase();
           const tf = tradeFilter.value;
-          tbody.innerHTML = '';
-          let shown = 0;
+          tbody.innerHTML = ''; let shown = 0;
           for (const e of elements) {
             if (tf !== 'ALL' && e.modbq_trade !== tf) continue;
             if (term) {
               const hay = `${e.element_uid} ${e.mesh_id} ${e.level} ${e.modbq_trade} ${e.modbq_item_desc} ${e.archsd_clause} ${e.owner}`.toLowerCase();
               if (!hay.includes(term)) continue;
             }
+            const db = e.dim_breakdown || {};
+            const lwh = (db.dim_l !== null && db.dim_w !== null)
+              ? `${fmt(db.dim_l,2)}×${fmt(db.dim_w,2)}${db.dim_h ? '×'+fmt(db.dim_h,2) : ''}m`
+              : `${esc(db.shape_note || '—')}`;
             const tr = document.createElement('tr');
             if (e.mesh_id === selectedId) tr.classList.add('selected');
             tr.innerHTML = `
-              <td><div style="font-family:var(--font-mono);font-size:10.2px;font-weight:700;">${esc(e.mesh_id)}</div><div style="font-size:9.5px;color:var(--text-muted);">${esc(e.level)}</div></td>
-              <td><span style="font-weight:800;color:var(--navy);">${esc(e.modbq_trade)}</span><div style="font-size:9.5px;color:var(--accent-dark);">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div></td>
+              <td><div style="font-family:var(--font-mono);font-size:9.6px;font-weight:700;">${esc(e.mesh_id)}</div><div style="font-size:9px;color:var(--text-muted);">${esc(e.level)}</div></td>
+              <td><div style="font-family:var(--font-mono);font-size:9.4px;font-weight:700;color:var(--navy);">${lwh}</div><div style="font-size:8.8px;color:var(--accent-dark);">${esc(e.modbq_trade)} · Cl. ${esc(e.archsd_clause)}</div></td>
               <td class="num">${fmt(e.qty_per_floor, 2)}</td>
               <td class="num"><strong>${fmt(e.qty_total_tower, 2)}</strong></td>
-              <td>${esc(e.unit)}</td>
-            `;
-            tr.addEventListener('click', () => selectElement(e.mesh_id, { focus3D: true, openInspector: true, highlightSolo: true }));
-            tbody.appendChild(tr);
-            shown++;
+              <td>${esc(e.unit)}</td>`;
+            tr.addEventListener('click', () => selectElement(e.mesh_id, { focus3D: true, openInspector: false, highlightSolo: true }));
+            tbody.appendChild(tr); shown++;
           }
-          document.getElementById('table-summary-bar').innerHTML = `<span>Showing <strong>${shown}</strong> / ${elements.length} ArchSD Elements</span><span>1:1 GLB Verified</span>`;
+          document.getElementById('table-summary-bar').innerHTML = `<span>Showing <strong>${shown}</strong> / ${elements.length} Elements</span><span>1:1 GLB Verified</span>`;
         }
         renderTable();
         tableSearch.addEventListener('input', renderTable);
         tradeFilter.addEventListener('change', renderTable);
 
-        // Live Audited ArchSD Model BoQ 2022 Trade View (billable elements + companion Formwork items, 1:1 with Tower_BQ.xlsx!)
         const bqContainer = document.getElementById('bq-container');
         function renderBQ(focusTrade = null) {
           bqContainer.innerHTML = '';
@@ -1575,69 +2024,36 @@
           elements.forEach(e => {
             if (e.billable === false) return;
             if (!byTrade.has(e.modbq_trade)) byTrade.set(e.modbq_trade, []);
-            byTrade.get(e.modbq_trade).push({
-              mesh_id: e.mesh_id, modbq_item_desc: e.modbq_item_desc, unit: e.unit,
-              qty_total_tower: Number(e.qty_total_tower || 0),
-              archsd_clause: e.archsd_clause, archsd_book_page: e.archsd_book_page, diag: e.diagram_web_path
-            });
+            byTrade.get(e.modbq_trade).push({ mesh_id: e.mesh_id, modbq_item_desc: e.modbq_item_desc, unit: e.unit, qty_total_tower: Number(e.qty_total_tower||0), archsd_clause: e.archsd_clause, archsd_book_page: e.archsd_book_page });
             (e.companion_items || []).forEach(ci => {
               const ct = ci.modbq_trade || e.modbq_trade;
               if (!byTrade.has(ct)) byTrade.set(ct, []);
-              const mult = ci.typical_multiplier || e.typical_multiplier || 1;
-              byTrade.get(ct).push({
-                mesh_id: e.mesh_id, modbq_item_desc: ci.modbq_item_desc, unit: ci.unit,
-                qty_total_tower: Number(ci.qty_per_floor || 0) * mult,
-                archsd_clause: ci.archsd_clause || e.archsd_clause,
-                archsd_book_page: ci.archsd_book_page || e.archsd_book_page,
-                diag: e.diagram_web_path
-              });
+              byTrade.get(ct).push({ mesh_id: e.mesh_id, modbq_item_desc: ci.modbq_item_desc, unit: ci.unit, qty_total_tower: Number(ci.qty_per_floor||0)*(ci.typical_multiplier||e.typical_multiplier||1), archsd_clause: ci.archsd_clause||e.archsd_clause, archsd_book_page: ci.archsd_book_page||e.archsd_book_page });
             });
           });
           Array.from(byTrade.keys()).sort().forEach(trade => {
             const list = byTrade.get(trade);
             const agg = new Map();
-            list.forEach(item => {
-              const k = `${item.modbq_item_desc}||${item.unit}`;
-              if (!agg.has(k)) agg.set(k, { desc: item.modbq_item_desc, unit: item.unit, qty: 0, meshes: new Set(), clause: item.archsd_clause, page: item.archsd_book_page, diag: item.diag });
-              const a = agg.get(k);
-              a.qty += item.qty_total_tower;
-              a.meshes.add(item.mesh_id);
+            list.forEach(it => {
+              const k = `${it.modbq_item_desc}||${it.unit}`;
+              if (!agg.has(k)) agg.set(k, { desc: it.modbq_item_desc, unit: it.unit, qty: 0, meshes: new Set(), clause: it.archsd_clause, page: it.archsd_book_page });
+              const a = agg.get(k); a.qty += it.qty_total_tower; a.meshes.add(it.mesh_id);
             });
             const uniqueTradeMeshes = Array.from(new Set(list.map(x => x.mesh_id)));
-            const card = document.createElement('div');
-            card.className = 'bq-card';
-            card.id = `bq-${trade.replace('.','_')}`;
-            const rows = Array.from(agg.values()).sort((a,b) => a.desc.localeCompare(b.desc)).map((a, i) => {
-              const mArr = Array.from(a.meshes);
-              return `
-              <tr class="c-row" data-meshes='${JSON.stringify(mArr)}' data-trade="${esc(trade)}">
-                <td style="font-family:var(--font-mono);font-size:9.5px;white-space:nowrap;">${trade}/${String(i+1).padStart(2,'0')}</td>
-                <td>${esc(a.desc)}<div style="font-size:9.3px;color:var(--accent-dark);">Cl. ${esc(a.clause)} (${esc(a.page)}) · ${mArr.length} mesh(es)</div></td>
+            const card = document.createElement('div'); card.className = 'bq-card'; card.id = `bq-${trade.replace('.','_')}`;
+            const rows = Array.from(agg.values()).sort((a,b) => a.desc.localeCompare(b.desc)).map((a, i) => `
+              <tr class="c-row" data-meshes='${JSON.stringify(Array.from(a.meshes))}'>
+                <td style="font-family:var(--font-mono);font-size:9px;white-space:nowrap;">${trade}/${String(i+1).padStart(2,'0')}</td>
+                <td>${esc(a.desc)}<div style="font-size:9px;color:var(--accent-dark);">Cl. ${esc(a.clause)} (${esc(a.page)}) · ${a.meshes.size} mesh</div></td>
                 <td class="num"><strong>${fmt(a.qty, 2)}</strong></td>
                 <td>${esc(a.unit)}</td>
-              </tr>`;
-            }).join('');
-            const bqNote = (trade === 'MODBQ.6')
-              ? `<div style="padding:6px 9px;background:#fef3c7;border-top:1px solid #f59e0b;font-size:10px;line-height:1.38;color:#92400e;"><strong>Scope Note (Non-Priced):</strong> Reinforcement (High-yield deformed steel bars &amp; mesh): Excluded from BIM direct take-off — GBP architectural submission (ADV033_Appendix_A04.pdf) contains no structural reinforcement drawings; allow provisionally at subsequent design stage.</div>`
-              : '';
-            card.innerHTML = `
-              <div class="bq-head${focusTrade === trade ? ' active-trade' : ''}">
-                <span>${esc(MODBQ_TITLES[trade] || trade)} (${trade})</span>
-                <span style="font-size:10px;opacity:0.9;">${agg.size} BQ items · Click to Highlight</span>
-              </div>
-              <table class="chat-tbl">
-                <thead><tr><th>Item</th><th>Description (MODBQ 2022)</th><th class="num">Qty</th><th>Unit</th></tr></thead>
-                <tbody>${rows}</tbody>
-              </table>${bqNote}`;
-            card.querySelector('.bq-head').addEventListener('click', () => {
-              highlightMeshes(uniqueTradeMeshes);
-            });
-            card.querySelectorAll('tr.c-row').forEach(tr => {
-              tr.addEventListener('click', () => {
-                const mids = JSON.parse(tr.dataset.meshes);
-                highlightMeshes(mids);
-              });
-            });
+              </tr>`).join('');
+            const bqNote = trade === 'MODBQ.6'
+              ? `<div style="padding:6px 9px;background:#fef3c7;border-top:1px solid #f59e0b;font-size:9.8px;line-height:1.35;color:#92400e;"><strong>Scope Note (Non-Priced):</strong> Reinforcement (High-yield deformed steel bars &amp; mesh): Excluded from BIM direct take-off — GBP architectural submission (ADV033_Appendix_A04.pdf) contains no structural reinforcement drawings; allow provisionally at subsequent design stage.</div>` : '';
+            card.innerHTML = `<div class="bq-head${focusTrade===trade?' active-trade':''}"><span>${esc(MODBQ_TITLES[trade]||trade)}</span><span style="font-size:9.5px;opacity:.9;">${agg.size} items</span></div>
+              <table class="chat-tbl"><thead><tr><th>Item</th><th>Description</th><th class="num">Qty</th><th>Unit</th></tr></thead><tbody>${rows}</tbody></table>${bqNote}`;
+            card.querySelector('.bq-head').addEventListener('click', () => highlightMeshes(uniqueTradeMeshes));
+            card.querySelectorAll('tr.c-row').forEach(tr => tr.addEventListener('click', () => highlightMeshes(JSON.parse(tr.dataset.meshes))));
             bqContainer.appendChild(card);
           });
           if (focusTrade) {
@@ -1652,11 +2068,9 @@
           if (!validIds.length) return;
           highlightedSet = new Set(validIds);
           const targetMode = resolveHighlightMode(validIds);
-          if (viewMode !== targetMode) {
-            setViewMode(targetMode, false);
-          } else {
-            refreshScene();
-          }
+          if (viewMode !== targetMode) setViewMode(targetMode, false);
+          else refreshScene();
+          if (isMobile() && mobSheetState === 'full') setMobSnap('half', 'right');
           focusOnMeshes(validIds, targetMode);
         }
 
@@ -1665,97 +2079,58 @@
           if (!e) return;
           selectedId = meshId;
           if (opts.highlightSolo) highlightedSet = new Set([meshId]);
-
           const [r, g, b] = e.bd_rgb || [255, 164, 25];
-          const nonBillNote = e.billable === false ? `<div style="margin-top:4px;color:#991b1b;font-weight:700;">Non-Billable Reference: ${esc(e.non_billable_reason)}</div>` : '';
+          const db = e.dim_breakdown || {};
+          const lwhTxt = (db.dim_l !== null && db.dim_w !== null)
+            ? `${fmt(db.dim_l,2)}×${fmt(db.dim_w,2)}${db.dim_h ? '×'+fmt(db.dim_h,2) : ''} m`
+            : `${db.shape_note || 'Derived'}`;
+          const nonBill = e.billable === false ? `<div style="margin-top:3px;color:#991b1b;font-weight:700;">Non-Billable Reference: ${esc(e.non_billable_reason)}</div>` : '';
           document.getElementById('inspector-card').innerHTML = `
             <div class="insp-top">
               <div><div class="insp-id">${esc(e.mesh_id)}</div><div class="insp-name">${esc(e.modbq_item_desc)}</div></div>
               <span class="insp-badge"><span class="swatch" style="background:rgb(${r},${g},${b})"></span>${esc(e.modbq_trade)}</span>
             </div>
             <div class="insp-grid">
-              <div class="insp-stat"><div class="insp-stat-k">Qty / Floor (×${e.typical_multiplier})</div><div class="insp-stat-v">${fmt(e.qty_per_floor, 3)} ${esc(e.unit)}</div></div>
-              <div class="insp-stat"><div class="insp-stat-k">Total Tower Qty</div><div class="insp-stat-v" style="color:var(--accent-dark);">${fmt(e.qty_total_tower, 2)} ${esc(e.unit)}</div></div>
-              <div class="insp-stat"><div class="insp-stat-k">ArchSD Clause</div><div class="insp-stat-v" style="font-size:10.5px;">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Dimensions</div><div class="insp-stat-v">${esc(lwhTxt)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Qty/F (×${e.typical_multiplier})</div><div class="insp-stat-v">${fmt(e.qty_per_floor, 2)} ${esc(e.unit)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">Total Qty</div><div class="insp-stat-v" style="color:var(--accent-dark);">${fmt(e.qty_total_tower, 2)} ${esc(e.unit)}</div></div>
+              <div class="insp-stat"><div class="insp-stat-k">ArchSD Ref</div><div class="insp-stat-v" style="font-size:9.6px;">Cl. ${esc(e.archsd_clause)}</div></div>
             </div>
-            <div class="insp-qa"><strong>SMM4 Formula &amp; QA:</strong> ${esc(e.formula_display)}<br/>${esc(e.qa_note)}${nonBillNote}</div>
-          `;
+            <div class="insp-qa"><strong>Dim Basis:</strong> ${esc(db.dim_expr || e.formula_display)}<br/>${esc(e.qa_note)}${nonBill}</div>`;
 
-          if (e.diagram_web_path) {
-            currentArchsdDiag = { url: e.diagram_web_path, title: e.archsd_citation };
-          }
+          if (e.diagram_web_path) currentArchsdDiag = { url: e.diagram_web_path, title: e.archsd_citation };
           updateSheetTabIndicators(e);
-          const prefSheet = (e.drawings_poly_norm && e.drawings_poly_norm.A012) ? 'A012'
-            : (e.drawings_bbox && e.drawings_bbox.A012) ? 'A012'
-            : (e.drawings_bbox && e.drawings_bbox.A011) ? 'A011'
-            : (e.drawings_bbox && e.drawings_bbox.A021) ? 'A021'
-            : (e.drawings_bbox && e.drawings_bbox.A031) ? 'A031' : 'A033';
-          const info = meta.drawings[prefSheet] || meta.drawings.A012;
-          const box = e.drawings_bbox ? e.drawings_bbox[prefSheet] : null;
-          const poly = e.drawings_poly_norm ? e.drawings_poly_norm[prefSheet] : null;
-          loadDrawingUrl(prefSheet, resolveImg(info.path, prefSheet), info.title, box, e.mesh_id, Boolean(poly || box), poly);
+          const hasA012 = Boolean((e.drawings_poly_norm && e.drawings_poly_norm.A012) || (e.drawings_bbox && e.drawings_bbox.A012));
+          const prefTab = hasA012 ? 'A012_DIMS' : (e.drawings_bbox && e.drawings_bbox.A021 ? 'A021' : 'A033_DIMS');
+          const lookupKey = prefTab === 'A012_DIMS' ? 'A012' : prefTab;
+          const info = meta.drawings[prefTab] || meta.drawings.A012;
+          const box = e.drawings_bbox ? e.drawings_bbox[lookupKey] : null;
+          const poly = e.drawings_poly_norm ? e.drawings_poly_norm[lookupKey] : null;
+          loadDrawingUrl(prefTab, resolveImg(info.path, prefTab), info.title, box, e.mesh_id, Boolean(poly || box), poly);
 
           if (opts.openInspector) switchRightTab('inspector');
-
-          const rec = meshMap.get(meshId);
-          if (rec && opts.focus3D) {
+          if (meshMap.get(meshId) && opts.focus3D) {
             const targetMode = resolveHighlightMode([meshId]);
             if (viewMode !== targetMode) setViewMode(targetMode, false);
             else refreshScene();
+            if (isMobile() && mobSheetState === 'full') setMobSnap('half', 'right');
             focusOnMeshes([meshId], targetMode);
-          } else {
-            refreshScene();
-          }
+          } else refreshScene();
           renderTable();
         }
 
-        // Expose deterministic verification hook for automated QA
-        window.__V3_DEMO__ = {
-          highlightMeshes,
-          selectElement,
-          setViewMode,
-          clearHighlight,
-          goPreset,
-          getState: () => {
-            let visTyp = 0, visNonTyp = 0;
-            for (const rec of meshRecords) {
-              if (!rec.rootObj.visible) continue;
-              if (rec.el.display_scope === 'typical_floor') visTyp++;
-              else visNonTyp++;
-            }
-            return {
-              viewMode,
-              highlightedCount: highlightedSet.size,
-              selectedId,
-              visibleTypicalFloorCount: visTyp,
-              visibleNon4FCount: visNonTyp,
-              totalRegisteredMeshes: meshRecords.length,
-              cameraPos: camera.position.toArray().map(v => Number(v.toFixed(2))),
-              targetPos: controls.target.toArray().map(v => Number(v.toFixed(2))),
-            };
-          },
-        };
-
-        // Raycasting across all visible child meshes of registered nodes
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
-        const hoverTip = document.getElementById('hover-tip');
+        // Raycasting
+        const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(), hoverTip = document.getElementById('hover-tip');
         let ptrDown = { x: 0, y: 0 };
-
         function pickMesh(cx, cy) {
           const rect = renderer.domElement.getBoundingClientRect();
           pointer.x = ((cx - rect.left) / rect.width) * 2 - 1;
           pointer.y = -((cy - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
           const targets = [];
-          for (const rec of meshRecords) {
-            if (rec.rootObj.visible) {
-              for (const m of rec.meshes) targets.push(m);
-            }
-          }
+          for (const rec of meshRecords) if (rec.rootObj.visible) for (const m of rec.meshes) targets.push(m);
           const hits = raycaster.intersectObjects(targets, false).filter(h => clipPlane.distanceToPoint(h.point) >= -0.05);
           if (!hits.length) return null;
-          // In A012 mode, prefer clickable floor-finish room plates if hit
           if (viewMode === 'a012') {
             const rmHit = hits.find(h => byMeshId.get(h.object.userData.meshId)?.view_role === 'room_finish_floor');
             if (rmHit) return rmHit.object.userData.meshId;
@@ -1768,7 +2143,7 @@
           const mid = pickMesh(ev.clientX, ev.clientY);
           if (mid) {
             selectElement(mid, { focus3D: false, openInspector: true });
-            if (window.innerWidth <= 880) document.getElementById('right-panel').classList.add('open');
+            if (isMobile()) setMobSnap('half', 'right');
           }
         });
         renderer.domElement.addEventListener('pointermove', ev => {
@@ -1776,113 +2151,137 @@
           const mid = pickMesh(ev.clientX, ev.clientY);
           if (mid !== hoveredId) { hoveredId = mid; refreshScene(); renderer.domElement.style.cursor = mid ? 'pointer' : 'grab'; }
           if (mid) {
-            const e = byMeshId.get(mid);
+            const e = byMeshId.get(mid), db = e.dim_breakdown || {};
             hoverTip.style.display = 'block';
-            hoverTip.style.left = `${Math.min(window.innerWidth - 285, ev.clientX + 14)}px`;
-            hoverTip.style.top = `${Math.min(window.innerHeight - 85, ev.clientY + 14)}px`;
-            hoverTip.innerHTML = `<div class="ht-id">${esc(e.mesh_id)}</div><div class="ht-meta">${fmt(e.qty_per_floor,2)} ${esc(e.unit)}/F (×${e.typical_multiplier} = ${fmt(e.qty_total_tower,2)} ${esc(e.unit)}) · Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div>`;
+            hoverTip.style.left = `${Math.min(window.innerWidth - 300, ev.clientX + 14)}px`;
+            hoverTip.style.top = `${Math.min(window.innerHeight - 90, ev.clientY + 14)}px`;
+            hoverTip.innerHTML = `<div class="ht-id">${esc(e.mesh_id)}</div><div class="ht-meta">${esc(db.shape_note||'')} · ${fmt(e.qty_per_floor,2)} ${esc(e.unit)}/F (×${e.typical_multiplier}=${fmt(e.qty_total_tower,2)})</div>`;
           } else hoverTip.style.display = 'none';
         });
         renderer.domElement.addEventListener('pointerleave', () => { hoveredId = null; refreshScene(); hoverTip.style.display = 'none'; });
 
         // =====================================================================
-        // 7. AI QTO CHATBOT UI (3D Highlight + Filtered Excel + Jump BQ + Diagram!)
+        // 8. CHATBOT + VERTEX AI ENGINE SWITCHER UI
         // =====================================================================
-        const chatAdapter = new QSChatAdapter(qData);
+        const chatAdapter = new QSChatAdapter(qData, byMeshId);
         window.QSChatAdapter = chatAdapter;
+        const chatPill = document.getElementById('chat-mode-pill');
+        const vxDrawer = document.getElementById('vertex-cfg-drawer');
+        const vxUrlInput = document.getElementById('vertex-url-input');
+        const vxStatus = document.getElementById('vertex-status');
+        const vxBtnStatic = document.getElementById('vx-btn-static');
+        const vxBtnLive = document.getElementById('vx-btn-live');
+        vxUrlInput.value = chatAdapter.endpointUrl;
+
+        function refreshEngineUi() {
+          const isLive = chatAdapter.mode === 'live_llm';
+          chatPill.textContent = isLive ? 'Vertex AI Live ▾' : 'Static RAG ▾';
+          chatPill.classList.toggle('vertex', isLive);
+          vxBtnStatic.classList.toggle('active', !isLive);
+          vxBtnLive.classList.toggle('active', isLive);
+        }
+        refreshEngineUi();
+        chatPill.addEventListener('click', () => vxDrawer.classList.toggle('open'));
+        vxBtnStatic.addEventListener('click', () => {
+          chatAdapter.mode = 'static'; refreshEngineUi();
+          vxStatus.textContent = 'Static RAG active (0 API cost, instant answers for QR-code attendees).';
+        });
+        vxBtnLive.addEventListener('click', () => {
+          chatAdapter.endpointUrl = vxUrlInput.value.trim();
+          localStorage.setItem('hkis_vertex_api_url', chatAdapter.endpointUrl);
+          chatAdapter.mode = 'live_llm'; refreshEngineUi();
+          vxStatus.textContent = chatAdapter.endpointUrl ? `Live mode set -> ${chatAdapter.endpointUrl}/api/chat` : 'Enter deployed Cloud Run HTTPS URL first (falls back to Static if blank).';
+        });
+        document.getElementById('vx-btn-test').addEventListener('click', async () => {
+          const u = vxUrlInput.value.trim();
+          localStorage.setItem('hkis_vertex_api_url', u);
+          chatAdapter.endpointUrl = u;
+          vxStatus.textContent = 'Checking /health...';
+          try {
+            const res = await chatAdapter.checkHealth(u);
+            vxStatus.textContent = res.ok ? `Connected OK (${JSON.stringify(res.data)})` : `Unreachable (${res.error}) — Static fallback ready.`;
+          } catch (err) { vxStatus.textContent = `Health check failed: ${err.message}`; }
+        });
+
         const chatMessages = document.getElementById('chat-messages');
         const chatInput = document.getElementById('chat-input');
         const quickChipsEl = document.getElementById('quick-chips');
-
-        const quickPrompts = [
-          'Show floor finishes in typical floor',
-          'Flat 1 room finishes & areas',
-          'Structural concrete slabs & strutting height bands',
-          'MODBQ.15 Plastering and Paving',
-          'BD C041 GFA reconciliation & variance',
-          'Show core lift shafts & staircases'
-        ];
-
-        function appendBotResult(resp) {
-          const div = document.createElement('div');
-          div.className = `msg bot${resp.abstain ? ' refusal' : ''}`;
-
-          let actionsHtml = '';
-          if (!resp.abstain && resp.matched && resp.matched.length) {
-            actionsHtml = `<div class="chat-actions">
-              <button class="act-btn excel" data-act="excel">Download Filtered Excel</button>
-              <button class="act-btn bq" data-act="bq">Jump to BQ (${esc(resp.bqTrade)})</button>
-              ${resp.diagramRef ? `<button class="act-btn diag" data-act="diag">View ArchSD Diagram</button>` : ''}
-            </div>`;
-          }
-          div.innerHTML = `<div class="msg-body">${resp.html}</div>${actionsHtml}`;
-
-          // Wire inline table rows to select individual 3D mesh + 2D red bbox
-          div.querySelectorAll('tr.c-row').forEach(tr => {
-            tr.addEventListener('click', () => selectElement(tr.dataset.mid, { focus3D: true, openInspector: true }));
-          });
-          // Wire 1-click Filtered Excel Download
-          const exBtn = div.querySelector('[data-act="excel"]');
-          if (exBtn) exBtn.addEventListener('click', () => downloadFilteredExcel(resp.title, resp.matched, resp.excelName));
-          // Wire 1-click Jump to BQ Trade Bill
-          const bqBtn = div.querySelector('[data-act="bq"]');
-          if (bqBtn) bqBtn.addEventListener('click', () => { renderBQ(resp.bqTrade); switchRightTab('bq'); });
-          // Wire 1-click Open Original ArchSD Book Diagram
-          const dgBtn = div.querySelector('[data-act="diag"]');
-          if (dgBtn) dgBtn.addEventListener('click', () => {
-            currentArchsdDiag = { url: resp.diagramRef, title: resp.diagramCaption };
-            switchRightTab('inspector');
-            loadDrawingUrl('ARCHSD', resolveImg(resp.diagramRef, resp.diagramRef), resp.diagramCaption, null, '', false);
-          });
-
-          chatMessages.appendChild(div);
-          chatMessages.scrollTop = chatMessages.scrollHeight;
-
-          // Automatically highlight ALL matching 3D meshes in model.glb!
-          if (!resp.abstain && resp.matched && resp.matched.length) {
-            highlightMeshes(resp.matched.map(e => e.mesh_id));
-          }
-        }
-
-        async function submitChat(text) {
-          const q = text.trim(); if (!q) return;
-          const udiv = document.createElement('div');
-          udiv.className = 'msg user'; udiv.textContent = q;
-          chatMessages.appendChild(udiv);
-          chatMessages.scrollTop = chatMessages.scrollHeight;
-          const resp = await chatAdapter.ask(q);
-          if (resp) appendBotResult(resp);
-        }
-
-        quickPrompts.forEach(p => {
+        ['Show floor finishes in typical floor', 'Flat 1 dims & areas', 'Concrete slabs & formwork', 'MODBQ.15 Finishes', 'BD C041 variance', 'Core lifts & stairs'].forEach(p => {
           const btn = document.createElement('button'); btn.className = 'q-chip'; btn.textContent = p;
           btn.addEventListener('click', () => submitChat(p));
           quickChipsEl.appendChild(btn);
         });
+
+        function appendBotResult(resp) {
+          const div = document.createElement('div');
+          div.className = `msg bot${resp.abstain ? ' refusal' : ''}`;
+          let actionsHtml = '';
+          if (!resp.abstain && resp.matched && resp.matched.length) {
+            actionsHtml = `<div class="chat-actions">
+              <button class="act-btn excel" data-act="excel">Excel Breakdown</button>
+              <button class="act-btn bq" data-act="bq">BQ (${esc(resp.bqTrade)})</button>
+              ${resp.diagramRef ? `<button class="act-btn diag" data-act="diag">View Diagram</button>` : ''}
+            </div>`;
+          }
+          div.innerHTML = `<div class="msg-body">${resp.html}</div>${actionsHtml}`;
+          div.querySelectorAll('tr.c-row').forEach(tr => tr.addEventListener('click', () => selectElement(tr.dataset.mid, { focus3D: true, openInspector: false, highlightSolo: true })));
+          const exBtn = div.querySelector('[data-act="excel"]');
+          if (exBtn) exBtn.addEventListener('click', () => downloadFilteredExcel(resp.title, resp.matched, resp.excelName));
+          const bqBtn = div.querySelector('[data-act="bq"]');
+          if (bqBtn) bqBtn.addEventListener('click', () => { renderBQ(resp.bqTrade); switchRightTab('bq'); });
+          const dgBtn = div.querySelector('[data-act="diag"]');
+          if (dgBtn) dgBtn.addEventListener('click', () => {
+            switchRightTab('inspector');
+            const sk = resp.diagramRef.includes('Flat_Types') ? 'FLAT_DIMS' : resp.diagramRef.includes('A033_section') ? 'A033_DIMS' : resp.diagramRef.includes('A012_annotated') ? 'A012_DIMS' : 'ARCHSD';
+            loadDrawingUrl(sk, resolveImg(resp.diagramRef, sk), resp.diagramCaption, null, '', false, null);
+          });
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          if (!resp.abstain && resp.matched && resp.matched.length) highlightMeshes(resp.matched.map(e => e.mesh_id));
+        }
+        async function submitChat(text) {
+          const q = (text || '').trim(); if (!q) return;
+          const udiv = document.createElement('div'); udiv.className = 'msg user'; udiv.textContent = q;
+          chatMessages.appendChild(udiv); chatMessages.scrollTop = chatMessages.scrollHeight;
+          const resp = await chatAdapter.ask(q);
+          if (resp) appendBotResult(resp);
+        }
         document.getElementById('chat-form').addEventListener('submit', ev => { ev.preventDefault(); const v = chatInput.value; chatInput.value = ''; submitChat(v); });
 
-        // Welcome message
-        const wdiv = document.createElement('div');
-        wdiv.className = 'msg bot';
-        wdiv.innerHTML = `<div class="msg-body"><strong>ArchSD BIM QTO AI Assistant Ready!</strong><br/>
-          Ask e.g. <em>"Show floor finishes in typical floor"</em> or tap a chip above to:<br/>
-          1) Highlight all matching <strong>3D meshes</strong> in <code>model_v3.glb</code> (Draco-compressed, auto-isolated &amp; auto-zoomed),<br/>
-          2) Inspect the itemized breakdown with <strong>ArchSD Clause &amp; Book Page</strong> citations, and<br/>
-          3) <strong>Download Filtered Excel</strong>, jump to <strong>MODBQ 2022</strong>, or view the original <strong>ArchSD Book Diagram</strong>.</div>`;
+        const wdiv = document.createElement('div'); wdiv.className = 'msg bot';
+        wdiv.innerHTML = `<div class="msg-body"><strong>Welcome to HKIS QSD CPD v3!</strong><br/>
+          Tap <strong>Bulk Dims</strong> for <em>Picture + Dimension</em> cards (12 flats + Core + A033 Section), tap any chip above for instant 3D isolation &amp; Excel, or switch engines via <strong>Static RAG ▾</strong> to connect Vertex AI on Cloud Run!</div>`;
         chatMessages.appendChild(wdiv);
 
-        // Mobile Drawers
-        const leftP = document.getElementById('left-panel'), rightP = document.getElementById('right-panel');
-        document.getElementById('btn-mob-ctrl').addEventListener('click', () => { rightP.classList.remove('open'); leftP.classList.toggle('open'); });
-        document.getElementById('btn-mob-data').addEventListener('click', () => { leftP.classList.remove('open'); rightP.classList.toggle('open'); });
+        // Verification Hook
+        window.__V3_DEMO__ = {
+          highlightMeshes, selectElement, setViewMode, clearHighlight, goPreset,
+          switchRightTab, openBulkFilter, setMobSnap, setDimLabelMode,
+          getState: () => {
+            let visTyp = 0, visNonTyp = 0;
+            for (const rec of meshRecords) {
+              if (!rec.rootObj.visible) continue;
+              if (rec.el.display_scope === 'typical_floor') visTyp++; else visNonTyp++;
+            }
+            return {
+              viewMode, highlightedCount: highlightedSet.size, selectedId,
+              visibleTypicalFloorCount: visTyp, visibleNon4FCount: visNonTyp,
+              totalRegisteredMeshes: meshRecords.length, isMobile: isMobile(), mobSheetState,
+              docScrollW: document.documentElement.scrollWidth, winW: window.innerWidth,
+              chatInputFontSize: getComputedStyle(chatInput).fontSize,
+              cameraPos: camera.position.toArray().map(v => Number(v.toFixed(2))),
+              targetPos: controls.target.toArray().map(v => Number(v.toFixed(2))),
+            };
+          }
+        };
 
         window.addEventListener('resize', () => {
-          camera.aspect = container.clientWidth / container.clientHeight;
-          camera.updateProjectionMatrix();
           renderer.setSize(container.clientWidth, container.clientHeight);
+          setMobSnap(mobSheetState, mobPanelActive);
         });
 
-        // Initial State
+        // Init Layout & Camera
+        setMobSnap(isMobile() ? 'half' : 'half', 'right');
         refreshScene();
         goPreset('iso', true);
         const firstRoom = elements.find(e => e.mesh_id.includes('Flat01_LivDin')) || elements[0];
@@ -1899,6 +2298,7 @@
           }
           controls.update();
           renderer.render(scene, camera);
+          update3DDimLabels();
         }
         requestAnimationFrame(animate);
 
