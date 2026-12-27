@@ -1617,6 +1617,9 @@
                 <td>${esc(a.unit)}</td>
               </tr>`;
             }).join('');
+            const bqNote = (trade === 'MODBQ.6')
+              ? `<div style="padding:6px 9px;background:#fef3c7;border-top:1px solid #f59e0b;font-size:10px;line-height:1.38;color:#92400e;"><strong>Scope Note (Non-Priced):</strong> Reinforcement (High-yield deformed steel bars &amp; mesh): Excluded from BIM direct take-off — GBP architectural submission (ADV033_Appendix_A04.pdf) contains no structural reinforcement drawings; allow provisionally at subsequent design stage.</div>`
+              : '';
             card.innerHTML = `
               <div class="bq-head${focusTrade === trade ? ' active-trade' : ''}">
                 <span>${esc(MODBQ_TITLES[trade] || trade)} (${trade})</span>
@@ -1625,7 +1628,7 @@
               <table class="chat-tbl">
                 <thead><tr><th>Item</th><th>Description (MODBQ 2022)</th><th class="num">Qty</th><th>Unit</th></tr></thead>
                 <tbody>${rows}</tbody>
-              </table>`;
+              </table>${bqNote}`;
             card.querySelector('.bq-head').addEventListener('click', () => {
               highlightMeshes(uniqueTradeMeshes);
             });
