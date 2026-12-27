@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HKIS QSD CPD Demo v3 — HK QS Consultant-Grade ArchSD BIM QTO, MODBQ 2022 &amp; Rotated 2D CAD Sync</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b365d'/><text x='16' y='22' text-anchor='middle' fill='%2338bdf8' font-size='15' font-family='sans-serif' font-weight='bold'>v3</text></svg>" />
   <style>
     :root {
       --bg-sky-top: #dce5f0;
@@ -317,7 +318,7 @@
 <body>
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;">Loading v3 Draco BIM Model &amp; ArchSD QTO Quantities...</div>
+    <div id="loader-status" style="font-size:13px;color:#0f172a;font-weight:700;">Loading v3 Draco BIM Model &amp; Audited ArchSD QTO...</div>
   </div>
 
   <header id="app-header">
@@ -343,7 +344,7 @@
 
   <div id="hl-banner">
     <span id="hl-text">Highlighted 0 meshes</span>
-    <button id="hl-clear">Clear Highlight</button>
+    <button id="hl-clear">Clear Highlight / Reset View</button>
   </div>
 
   <div id="viewport"></div>
@@ -676,7 +677,7 @@
         const modMatch = q.match(/(?:modbq\.?|bill\s*)(\d{1,2})\b/i);
         if (modMatch) {
           const trade = `MODBQ.${parseInt(modMatch[1], 10)}`;
-          let matched = this.elements.filter(e => e.modbq_trade === trade);
+          let matched = this.elements.filter(e => e.billable !== false && e.modbq_trade === trade);
           if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
           if (matched.length) {
             return this.buildTableResponse({
@@ -692,20 +693,35 @@
           }
         }
 
-        // 1) Floor Finishes (in Typical Floor or specific Flat!) — Signature ArchSD Clause 4.10.2.2 p.125 Demo!
-        if (/(floor finish|floor finishes|地台飾面|地板|地磚|paving|4\.10\.2\.2|p\.?125)/i.test(q) || (/(finishes|飾面)/i.test(q) && !/(wall finish|ceiling finish|牆身|天花)/i.test(q))) {
-          let matched = this.elements.filter(e => e.view_role === 'room_finish_floor');
+        // 1) Skirting (MODBQ.15)
+        if (/(skirting|腳線)/i.test(q)) {
+          const matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_skirting');
+          const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          return this.buildTableResponse({
+            title: 'Internal 100mm Skirting (MODBQ.15 — Cl. 4.10.2.2 & 4.10.3)',
+            intro: `<strong>ArchSD Clauses 4.10.2.2 &amp; 4.10.3 (Book p.125–128):</strong> Highlighted 100mm timber/homogeneous tile skirting around dry rooms &amp; lift lobby (net of door openings) totaling <strong>${fmt(tot, 2)} m</strong> across 20 residential storeys.`,
+            matched,
+            preferredView: 'a012',
+            bqTrade: 'MODBQ.15',
+            diagramRef: './archsd_diagrams/p128.jpg',
+            diagramCaption: 'ArchSD BIM Guide v3.1, Clause 4.10.3, Book p.128 (Opening & Skirting Adjustments)',
+            excelName: 'Skirting_MODBQ15.xls'
+          });
+        }
+
+        // 2) Floor Finishes (in Typical Floor or specific Flat!) — excludes non-billable Lift Shaft voids L1-L3!
+        if (/(floor finish|floor finishes|地台飾面|地板|地磚|paving|4\.10\.2\.2|p\.?125)/i.test(q) || (/(finishes|飾面)/i.test(q) && !/(wall finish|wall tile|ceiling finish|牆身|天花)/i.test(q))) {
+          let matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_floor');
           if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
           if (/(bath|廁|浴)/i.test(q)) matched = matched.filter(e => e.room_type && /bath/i.test(e.room_type));
           if (/(balcon|露台)/i.test(q)) matched = matched.filter(e => e.room_type === 'Balcony' || e.room_type === 'UtilityPlat');
           const perF = matched.reduce((a, e) => a + e.qty_per_floor, 0);
-          const tot19 = matched.reduce((a, e) => a + e.qty_total_tower, 0);
-          const tot20 = perF * 20;
+          const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
           const threshSum = matched.reduce((a, e) => a + ((e.dims && e.dims.door_threshold_m2) || 0), 0);
           return this.buildTableResponse({
-            title: `Typical Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (All 12 Flats & Core)'}`,
+            title: `Typical Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (83 Billable Rooms — L1–L3 Voids Excluded)'}`,
             intro: `<strong>ArchSD Clause 4.10.2.2 (Book p.125) — Room-by-Room Floor Finishes (MODBQ.15):</strong><br/>
-              Highlighted <strong>${matched.length}</strong> 3D room floor-finish meshes on <code>A012</code>. Per floor = <strong>${fmt(perF, 2)} m²</strong> (incl. <strong>+${fmt(threshSum, 3)} m²</strong> door-threshold continuity under door leafs) × 19 typical storeys (4/F–22/F, <code>A012</code>) = <strong>${fmt(tot19, 2)} m²</strong> (+ 1 × 3/F <code>A011</code> Transfer Deck = <strong>${fmt(tot20, 2)} m²</strong> across 20 residential storeys).`,
+              Highlighted <strong>${matched.length}</strong> billable floor-finish meshes on <code>A012</code> (Lift Shaft voids L1–L3 excluded from Bill 15). Per floor = <strong>${fmt(perF, 2)} m²</strong> (incl. <strong>+${fmt(threshSum, 3)} m²</strong> door-threshold continuity) × 20 residential storeys (1×A011 + 19×A012) = <strong>${fmt(tot, 2)} m²</strong>.`,
             matched,
             preferredView: 'a012',
             bqTrade: 'MODBQ.15',
@@ -715,10 +731,11 @@
           });
         }
 
-        // 2) Wall & Ceiling Finishes (Cl. 4.10.3 p.128)
-        if (/(wall finish|ceiling finish|paint|plaster|牆身|天花|油漆|批盪|4\.10\.3|p\.?128)/i.test(q)) {
-          let matched = this.elements.filter(e =>
-            (/(ceiling|天花)/i.test(q) ? e.highlight_group.includes('ceiling_finishes')
+        // 3) Wall & Ceiling Finishes (Cl. 4.10.3 p.128 — Wet Wall Tiles separated from Dry Plaster & Paint!)
+        if (/(wall finish|wall tile|ceiling finish|paint|plaster|牆身|牆磚|天花|油漆|批盪|4\.10\.3|p\.?128)/i.test(q)) {
+          let matched = this.elements.filter(e => e.billable !== false && (
+            /(ceiling|天花)/i.test(q) ? e.highlight_group.includes('ceiling_finishes')
+             : /(tile|wet|牆磚)/i.test(q) ? e.highlight_group.includes('wall_tiles')
              : /(wall|牆)/i.test(q) ? e.highlight_group.includes('wall_finishes')
              : (e.highlight_group.includes('wall_finishes') || e.highlight_group.includes('ceiling_finishes')))
           );
@@ -780,15 +797,16 @@
           });
         }
 
-        // 5) Doors, Windows, Curtain Wall, Railings, Louvres, Partitions, Stairs
-        if (/(window|glazing|curtain|balustrade|railing|louvre|door|partition|stair|窗|幕牆|欄河|門|間牆|樓梯)/i.test(q)) {
+        // 5) Doors, Windows, Curtain Wall, Railings, Louvres, Partitions, Stairs (billable only -> 0 double-counting!)
+        if (/(window|glazing|curtain|balustrade|railing|louvre|door|partition|stair|transfer plate|窗|幕牆|欄河|門|間牆|樓梯|轉換層)/i.test(q)) {
           let tag = 'windows', bq = 'MODBQ.14', diag = './archsd_diagrams/p048.jpg', view = 'full';
-          if (/(door|門)/i.test(q)) { tag = 'doors'; bq = 'MODBQ.12'; diag = './archsd_diagrams/p036.jpg'; view = 'a012'; }
+          if (/(transfer plate|轉換層)/i.test(q)) { tag = 'transfer_plate'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p231.jpg'; view = 'full'; }
+          else if (/(door|門)/i.test(q)) { tag = 'doors'; bq = 'MODBQ.12'; diag = './archsd_diagrams/p036.jpg'; view = 'a012'; }
           else if (/(partition|間牆)/i.test(q)) { tag = 'partitions'; bq = 'MODBQ.7'; diag = './archsd_diagrams/p026.jpg'; view = 'a012'; }
-          else if (/(stair|樓梯)/i.test(q)) { tag = 'stairs'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p086.jpg'; view = 'a012'; }
-          else if (/(railing|balustrade|欄河)/i.test(q)) { tag = 'railings'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p062.jpg'; view = 'a012'; }
+          else if (/(stair|樓梯)/i.test(q)) { tag = 'stairs'; bq = 'MODBQ.6'; diag = './archsd_diagrams/p086.jpg'; view = 'full'; }
+          else if (/(railing|balustrade|欄河)/i.test(q)) { tag = 'railings'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p062.jpg'; view = 'full'; }
           else if (/(curtain|幕牆)/i.test(q)) { tag = 'curtain_wall'; bq = 'MODBQ.18'; diag = './archsd_diagrams/p101.jpg'; view = 'full'; }
-          const matched = this.elements.filter(e => e.highlight_group.includes(tag));
+          const matched = this.elements.filter(e => e.billable !== false && e.highlight_group.includes(tag));
           return this.buildTableResponse({
             title: `ArchSD Trade Breakdown — ${tag.toUpperCase()} (${matched.length} Meshes)`,
             intro: `Highlighted <strong>${matched.length}</strong> 3D meshes tagged <code>${tag}</code> with official ArchSD Clause &amp; MODBQ references.`,
@@ -891,7 +909,7 @@
       const statusEl = document.getElementById('loader-status');
 
       try {
-        statusEl.textContent = 'Loading v3 quantities_v3.json (532 ArchSD Elements)...';
+        statusEl.textContent = 'Loading Audited v3 quantities_v3.json (546 ArchSD Meshes)...';
         const qData = await loadProjectData();
         const meta = qData.project;
         const summary = meta.summary;
@@ -982,7 +1000,7 @@
         scene.add(underlayPlane);
 
         // Load Instanced ArchSD GLB
-        statusEl.textContent = 'Loading Draco-compressed model_v3.glb (1.02 MB)...';
+        statusEl.textContent = 'Loading Draco-compressed model_v3.glb (1.11 MB)...';
         const gltf = await loadGLB(new GLTFLoader());
         const modelRoot = gltf.scene;
         scene.add(modelRoot);
@@ -1000,76 +1018,132 @@
 
         const edgeMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.22, clippingPlanes: [clipPlane] });
 
-        modelRoot.traverse(child => {
-          if (!child.isMesh) return;
-          const el = byMeshId.get(child.name);
-          if (!el) return;
+        // Node-level traversal handles BOTH single-material THREE.Mesh AND multi-material glTF THREE.Group wrappers!
+        modelRoot.traverse(node => {
+          const el = byMeshId.get(node.name);
+          if (!el || meshMap.has(el.mesh_id)) return;
+          const meshes = node.isMesh ? [node] : [];
+          if (!node.isMesh) {
+            node.traverse(sub => { if (sub.isMesh) meshes.push(sub); });
+          }
+          if (!meshes.length) return;
 
-          const mat = child.material.clone();
-          mat.clippingPlanes = [clipPlane];
-          mat.clipShadows = true;
-          mat.side = THREE.DoubleSide;
-          if (!mat.emissive) mat.emissive = new THREE.Color(0x000000);
-          mat.emissiveIntensity = 0;
-          child.material = mat;
-
-          const baseColor = mat.color.clone();
-          const baseAlpha = mat.opacity !== undefined ? mat.opacity : 1.0;
-          const baseTransparent = Boolean(mat.transparent || baseAlpha < 0.98);
           const role = el.view_role;
+          const isOverlayRibbon = (role === 'room_finish_wall' || role === 'room_finish_ceiling' || role === 'room_finish_skirting');
+          const matsMeta = [];
+          const edgeLines = [];
 
-          if (!baseTransparent && role !== 'room_finish_wall' && role !== 'room_finish_ceiling') {
-            child.castShadow = true; child.receiveShadow = true;
-          }
-          if (role === 'a012_detail' && !child.name.includes('Glass') && !child.name.includes('LVR')) {
-            const edges = new THREE.LineSegments(new THREE.EdgesGeometry(child.geometry, 35), edgeMat);
-            edges.raycast = () => {}; child.add(edges);
+          for (const m of meshes) {
+            const mat = m.material.clone();
+            mat.clippingPlanes = [clipPlane];
+            mat.clipShadows = true;
+            mat.side = THREE.DoubleSide;
+            if (!mat.emissive) mat.emissive = new THREE.Color(0x000000);
+            mat.emissiveIntensity = 0;
+            m.material = mat;
+
+            const baseColor = mat.color.clone();
+            const baseAlpha = mat.opacity !== undefined ? mat.opacity : 1.0;
+            const baseTransparent = Boolean(mat.transparent || baseAlpha < 0.98);
+            if (!baseTransparent && !isOverlayRibbon) {
+              m.castShadow = true; m.receiveShadow = true;
+            }
+            if (role === 'a012_detail' && !el.mesh_id.includes('Glass') && !el.mesh_id.includes('LVR')) {
+              const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), edgeMat);
+              edges.raycast = () => {};
+              m.add(edges);
+              edgeLines.push(edges);
+            }
+            m.userData.meshId = el.mesh_id;
+            matsMeta.push({ mesh: m, baseColor, baseAlpha, baseTransparent });
           }
 
-          child.userData.meshId = child.name;
-          meshMap.set(child.name, child);
+          const rec = { rootObj: node, meshes, matsMeta, edgeLines, el };
+          meshMap.set(el.mesh_id, rec);
           enabledCols.add(el.collection);
-          meshRecords.push({ mesh: child, el, baseColor, baseAlpha, baseTransparent });
+          meshRecords.push(rec);
         });
+
+        function isTypicalFloorEl(el) {
+          return el && el.display_scope === 'typical_floor';
+        }
+
+        function resolveHighlightMode(meshIds) {
+          const resolved = (meshIds || []).map(id => byMeshId.get(id)).filter(Boolean);
+          if (!resolved.length) return viewMode;
+          return resolved.every(e => isTypicalFloorEl(e)) ? 'a012' : 'full';
+        }
+
+        function focusOnMeshes(meshIds, targetMode) {
+          const box3 = new THREE.Box3();
+          let found = false;
+          for (const mid of (meshIds || [])) {
+            const rec = meshMap.get(mid);
+            if (!rec) continue;
+            for (const m of rec.meshes) {
+              box3.expandByObject(m);
+              found = true;
+            }
+          }
+          if (!found || box3.isEmpty()) return;
+          const ctr = box3.getCenter(new THREE.Vector3());
+          const sz = box3.getSize(new THREE.Vector3());
+          const radius = Math.max(2.2, sz.length() * 0.5);
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          const aspect = Math.max(0.55, camera.aspect || 1.3);
+          const fitDist = (radius / Math.sin(fovRad * 0.5)) * (aspect < 1 ? 1.25 : 1.08);
+          const dist = Math.min(185, Math.max(targetMode === 'a012' ? 9.5 : 18.0, fitDist));
+          const elevDir = (targetMode === 'a012')
+            ? new THREE.Vector3(0.42, 0.78, -0.46).normalize()
+            : new THREE.Vector3(0.62, 0.44, -0.65).normalize();
+          const camPos = ctr.clone().addScaledVector(elevDir, dist);
+          animateCam(camPos, ctr, 660);
+        }
 
         function refreshScene() {
           groundGroup.visible = (viewMode === 'full');
+          const hasActiveHl = highlightedSet.size > 0;
           const hlBanner = document.getElementById('hl-banner');
-          if (highlightedSet.size > 0) {
+          if (hasActiveHl) {
             hlBanner.classList.add('show');
-            document.getElementById('hl-text').textContent = `Highlighted ${highlightedSet.size} ArchSD 3D mesh${highlightedSet.size > 1 ? 'es' : ''}`;
+            const modeLabel = viewMode === 'a012' ? '4/F A012 Isolated' : 'Full Building';
+            document.getElementById('hl-text').textContent = `Highlighted ${highlightedSet.size} ArchSD mesh${highlightedSet.size > 1 ? 'es' : ''} (${modeLabel})`;
           } else {
             hlBanner.classList.remove('show');
           }
 
           for (const rec of meshRecords) {
-            const { mesh, el, baseColor, baseAlpha, baseTransparent } = rec;
+            const { rootObj, matsMeta, edgeLines, el } = rec;
             const role = el.view_role;
             const isSel = el.mesh_id === selectedId;
             const isHov = el.mesh_id === hoveredId;
             const isHl = highlightedSet.has(el.mesh_id);
             const colOk = enabledCols.has(el.collection);
+            const isTyp = isTypicalFloorEl(el);
 
-            // Hidden ceiling / wall finish overlay ribbons stay hidden unless explicitly highlighted!
-            if (role === 'room_finish_ceiling' || role === 'room_finish_wall') {
-              mesh.visible = colOk && (isHl || isSel);
-              if (mesh.visible) {
-                mesh.material.transparent = true;
-                mesh.material.opacity = isSel ? 0.65 : 0.45;
-                mesh.material.depthWrite = false;
-                mesh.material.color.setHex(0x0284c7);
-                mesh.material.emissive.setHex(0x0284c7);
-                mesh.material.emissiveIntensity = 0.55;
+            // Hidden ceiling / wall / skirting finish overlay ribbons stay hidden unless explicitly highlighted or selected!
+            if (role === 'room_finish_ceiling' || role === 'room_finish_wall' || role === 'room_finish_skirting') {
+              const showRibbon = colOk && (isHl || isSel) && (viewMode === 'a012' || isHl || isSel);
+              rootObj.visible = showRibbon;
+              if (showRibbon) {
+                for (const mm of matsMeta) {
+                  mm.mesh.material.transparent = true;
+                  mm.mesh.material.opacity = role === 'room_finish_skirting' ? 0.92 : (isSel ? 0.72 : 0.52);
+                  mm.mesh.material.depthWrite = (role === 'room_finish_skirting');
+                  mm.mesh.material.color.setHex(0x38bdf8);
+                  mm.mesh.material.emissive.setHex(0x0284c7);
+                  mm.mesh.material.emissiveIntensity = 0.62;
+                }
               }
               continue;
             }
 
-            // Determine viewMode visibility
+            // STRICT 4/F LAYER ISOLATION: In 'a012' mode, HIDE 100% of meshes outside 4/F (display_scope !== 'typical_floor')!
             let vis = colOk;
             if (viewMode === 'a012') {
-              vis = colOk && (role === 'a012_detail' || role === 'a012_detail_ext' || role === 'room_finish_floor');
+              vis = colOk && isTyp;
             } else {
-              // Full building view: hide internal floor finish plates unless highlighted
+              // Full building view: hide internal floor finish plates unless highlighted or GFA overlay active
               if (role === 'room_finish_floor' && !isHl && !isSel && !gfaOverlayOn) vis = false;
             }
 
@@ -1077,59 +1151,74 @@
               vis = false;
             }
 
-            if (!vis) { mesh.visible = false; continue; }
-            mesh.visible = true;
+            if (!vis) { rootObj.visible = false; continue; }
 
-            // Exterior wall ghosting (clones isolated!)
+            // Exterior wall hide toggle (never hides highlighted/selected meshes)
             const isExt = (role === 'tower_shell' || role === 'a012_detail_ext' || role === 'podium_ext');
             if (isExt && wallMode === 'hide' && !isHl && !isSel) {
-              mesh.visible = false; continue;
+              rootObj.visible = false; continue;
             }
 
-            // Color & Emissive Styling
-            if (isSel) {
-              mesh.material.color.copy(baseColor);
-              mesh.material.emissive.setHex(0x0284c7);
-              mesh.material.emissiveIntensity = 0.65;
-              mesh.material.transparent = baseTransparent;
-              mesh.material.opacity = Math.max(0.85, baseAlpha);
-              mesh.material.depthWrite = true;
-            } else if (isHl) {
-              mesh.material.color.setHex(0x38bdf8);
-              mesh.material.emissive.setHex(0x0284c7);
-              mesh.material.emissiveIntensity = 0.55;
-              mesh.material.transparent = false;
-              mesh.material.opacity = 1.0;
-              mesh.material.depthWrite = true;
-            } else if (isHov) {
-              mesh.material.color.copy(baseColor);
-              mesh.material.emissive.setHex(0x38bdf8);
-              mesh.material.emissiveIntensity = 0.32;
-              mesh.material.transparent = baseTransparent;
-              mesh.material.opacity = baseAlpha;
-              mesh.material.depthWrite = !baseTransparent;
-            } else if (gfaOverlayOn && role === 'room_finish_floor') {
-              const [r, g, b] = el.bd_rgb;
-              mesh.material.color.setRGB(r/255, g/255, b/255);
-              mesh.material.emissive.setHex(0x000000);
-              mesh.material.emissiveIntensity = 0;
-              mesh.material.transparent = false;
-              mesh.material.opacity = 1.0;
-              mesh.material.depthWrite = true;
-            } else if (isExt && wallMode === 'ghost') {
-              mesh.material.color.copy(baseColor);
-              mesh.material.emissive.setHex(0x000000);
-              mesh.material.emissiveIntensity = 0;
-              mesh.material.transparent = true;
-              mesh.material.opacity = Math.min(0.22, baseAlpha);
-              mesh.material.depthWrite = false;
-            } else {
-              mesh.material.color.copy(baseColor);
-              mesh.material.emissive.setHex(0x000000);
-              mesh.material.emissiveIntensity = 0;
-              mesh.material.transparent = baseTransparent;
-              mesh.material.opacity = baseAlpha;
-              mesh.material.depthWrite = !baseTransparent;
+            rootObj.visible = true;
+            for (const eg of edgeLines) {
+              eg.visible = (!hasActiveHl || isHl || isSel);
+            }
+
+            // Smart Highlight + Ghost/Dim Styling across ALL child material slots!
+            for (const { mesh, baseColor, baseAlpha, baseTransparent } of matsMeta) {
+              if (isHl) {
+                mesh.material.color.setHex(0x38bdf8);
+                mesh.material.emissive.setHex(0x0284c7);
+                mesh.material.emissiveIntensity = 0.62;
+                mesh.material.transparent = false;
+                mesh.material.opacity = 1.0;
+                mesh.material.depthWrite = true;
+              } else if (isSel) {
+                mesh.material.color.copy(baseColor);
+                mesh.material.emissive.setHex(0x0284c7);
+                mesh.material.emissiveIntensity = 0.65;
+                mesh.material.transparent = baseTransparent;
+                mesh.material.opacity = Math.max(0.88, baseAlpha);
+                mesh.material.depthWrite = true;
+              } else if (hasActiveHl) {
+                // Dim non-highlighted meshes so highlighted items pop clearly (0.18 in A012 mode, 0.13 in Full Building mode)
+                const ghostAlpha = (viewMode === 'a012') ? 0.18 : 0.13;
+                mesh.material.color.copy(baseColor);
+                mesh.material.emissive.setHex(0x000000);
+                mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = true;
+                mesh.material.opacity = Math.min(ghostAlpha, baseAlpha);
+                mesh.material.depthWrite = false;
+              } else if (isHov) {
+                mesh.material.color.copy(baseColor);
+                mesh.material.emissive.setHex(0x38bdf8);
+                mesh.material.emissiveIntensity = 0.32;
+                mesh.material.transparent = baseTransparent;
+                mesh.material.opacity = baseAlpha;
+                mesh.material.depthWrite = !baseTransparent;
+              } else if (gfaOverlayOn && role === 'room_finish_floor') {
+                const [r, g, b] = el.bd_rgb;
+                mesh.material.color.setRGB(r/255, g/255, b/255);
+                mesh.material.emissive.setHex(0x000000);
+                mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = false;
+                mesh.material.opacity = 1.0;
+                mesh.material.depthWrite = true;
+              } else if (isExt && wallMode === 'ghost') {
+                mesh.material.color.copy(baseColor);
+                mesh.material.emissive.setHex(0x000000);
+                mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = true;
+                mesh.material.opacity = Math.min(0.22, baseAlpha);
+                mesh.material.depthWrite = false;
+              } else {
+                mesh.material.color.copy(baseColor);
+                mesh.material.emissive.setHex(0x000000);
+                mesh.material.emissiveIntensity = 0;
+                mesh.material.transparent = baseTransparent;
+                mesh.material.opacity = baseAlpha;
+                mesh.material.depthWrite = !baseTransparent;
+              }
             }
           }
         }
@@ -1178,7 +1267,13 @@
           if (gfaOverlayOn && viewMode === 'full') setViewMode('a012', true);
           else refreshScene();
         });
-        document.getElementById('hl-clear').addEventListener('click', () => { highlightedSet.clear(); refreshScene(); });
+        function clearHighlight(resetCam = true) {
+          highlightedSet.clear();
+          selectedId = null;
+          refreshScene();
+          if (resetCam) goPreset(viewMode === 'a012' ? 'a012_top' : 'iso');
+        }
+        document.getElementById('hl-clear').addEventListener('click', () => clearHighlight(true));
 
         const uSlider = document.getElementById('underlay-slider');
         uSlider.addEventListener('input', () => {
@@ -1267,7 +1362,6 @@
         let dScale = 1, dTx = 0, dTy = 0, currentTabKey = 'A012', currentBbox = null, currentPoly = null, currentPin = '';
         let currentArchsdDiag = { url: './archsd_diagrams/p125.jpg', title: 'ArchSD BIM Guide v3.1, Clause 4.10.2.2, Book p.125' };
 
-        // Build clickable -40 deg rotated SVG room polygons for all 86 A012 rooms!
         const SVG_NS = 'http://www.w3.org/2000/svg';
         const polyHitsGroup = document.createElementNS(SVG_NS, 'g');
         polyHitsGroup.id = 'poly-hits-group';
@@ -1278,7 +1372,7 @@
           pg.setAttribute('points', e.drawings_poly_norm.A012.map(([x, y]) => `${(x*1000).toFixed(2)},${(y*1000).toFixed(2)}`).join(' '));
           pg.dataset.mid = e.mesh_id;
           const ttl = document.createElementNS(SVG_NS, 'title');
-          ttl.textContent = `${e.owner} ${e.room_type || ''} (${fmt(e.qty_per_floor, 2)} m²/F) — Click to inspect in 3D`;
+          ttl.textContent = `${e.owner} ${e.room_type || ''} (${fmt(e.qty_per_floor, 2)} m²/F) — Click to isolate & zoom in 3D`;
           pg.appendChild(ttl);
           polyHitsGroup.appendChild(pg);
         });
@@ -1305,7 +1399,6 @@
           }
           const iw = drawingImg.naturalWidth, ih = drawingImg.naturalHeight;
 
-          // Prefer exact -40 deg rotated SVG polygon when available (all 86/86 A012 rooms!)
           if (currentPoly && currentPoly.length >= 3) {
             drawingBbox.style.display = 'none';
             polyActiveEl.setAttribute('points', currentPoly.map(([x, y]) => `${(x*1000).toFixed(2)},${(y*1000).toFixed(2)}`).join(' '));
@@ -1419,7 +1512,7 @@
           const hitEl = ds.target;
           drag2D = false;
           if (moved < 5 && hitEl && hitEl.classList && hitEl.classList.contains('poly-hit') && hitEl.dataset.mid) {
-            selectElement(hitEl.dataset.mid, { focus3D: true, openInspector: true });
+            selectElement(hitEl.dataset.mid, { focus3D: true, openInspector: true, highlightSolo: true });
           }
         });
         drawingVp.addEventListener('wheel', ev => {
@@ -1464,7 +1557,7 @@
               <td class="num"><strong>${fmt(e.qty_total_tower, 2)}</strong></td>
               <td>${esc(e.unit)}</td>
             `;
-            tr.addEventListener('click', () => selectElement(e.mesh_id, { focus3D: true, openInspector: true }));
+            tr.addEventListener('click', () => selectElement(e.mesh_id, { focus3D: true, openInspector: true, highlightSolo: true }));
             tbody.appendChild(tr);
             shown++;
           }
@@ -1474,51 +1567,72 @@
         tableSearch.addEventListener('input', renderTable);
         tradeFilter.addEventListener('change', renderTable);
 
-        // Live ArchSD Model BoQ 2022 Trade View
+        // Live Audited ArchSD Model BoQ 2022 Trade View (billable elements + companion Formwork items, 1:1 with Tower_BQ.xlsx!)
         const bqContainer = document.getElementById('bq-container');
         function renderBQ(focusTrade = null) {
           bqContainer.innerHTML = '';
           const byTrade = new Map();
           elements.forEach(e => {
+            if (e.billable === false) return;
             if (!byTrade.has(e.modbq_trade)) byTrade.set(e.modbq_trade, []);
-            byTrade.get(e.modbq_trade).push(e);
+            byTrade.get(e.modbq_trade).push({
+              mesh_id: e.mesh_id, modbq_item_desc: e.modbq_item_desc, unit: e.unit,
+              qty_total_tower: Number(e.qty_total_tower || 0),
+              archsd_clause: e.archsd_clause, archsd_book_page: e.archsd_book_page, diag: e.diagram_web_path
+            });
+            (e.companion_items || []).forEach(ci => {
+              const ct = ci.modbq_trade || e.modbq_trade;
+              if (!byTrade.has(ct)) byTrade.set(ct, []);
+              const mult = ci.typical_multiplier || e.typical_multiplier || 1;
+              byTrade.get(ct).push({
+                mesh_id: e.mesh_id, modbq_item_desc: ci.modbq_item_desc, unit: ci.unit,
+                qty_total_tower: Number(ci.qty_per_floor || 0) * mult,
+                archsd_clause: ci.archsd_clause || e.archsd_clause,
+                archsd_book_page: ci.archsd_book_page || e.archsd_book_page,
+                diag: e.diagram_web_path
+              });
+            });
           });
           Array.from(byTrade.keys()).sort().forEach(trade => {
             const list = byTrade.get(trade);
             const agg = new Map();
-            list.forEach(e => {
-              const k = `${e.modbq_item_desc}||${e.unit}`;
-              if (!agg.has(k)) agg.set(k, { desc: e.modbq_item_desc, unit: e.unit, qty: 0, meshes: [], clause: e.archsd_clause, page: e.archsd_book_page, diag: e.diagram_web_path });
+            list.forEach(item => {
+              const k = `${item.modbq_item_desc}||${item.unit}`;
+              if (!agg.has(k)) agg.set(k, { desc: item.modbq_item_desc, unit: item.unit, qty: 0, meshes: new Set(), clause: item.archsd_clause, page: item.archsd_book_page, diag: item.diag });
               const a = agg.get(k);
-              a.qty += Number(e.qty_total_tower || 0);
-              a.meshes.push(e.mesh_id);
+              a.qty += item.qty_total_tower;
+              a.meshes.add(item.mesh_id);
             });
+            const uniqueTradeMeshes = Array.from(new Set(list.map(x => x.mesh_id)));
             const card = document.createElement('div');
             card.className = 'bq-card';
             card.id = `bq-${trade.replace('.','_')}`;
-            const rows = Array.from(agg.values()).map((a, i) => `
-              <tr class="c-row" data-meshes='${JSON.stringify(a.meshes)}' data-trade="${esc(trade)}">
+            const rows = Array.from(agg.values()).sort((a,b) => a.desc.localeCompare(b.desc)).map((a, i) => {
+              const mArr = Array.from(a.meshes);
+              return `
+              <tr class="c-row" data-meshes='${JSON.stringify(mArr)}' data-trade="${esc(trade)}">
                 <td style="font-family:var(--font-mono);font-size:9.5px;white-space:nowrap;">${trade}/${String(i+1).padStart(2,'0')}</td>
-                <td>${esc(a.desc)}<div style="font-size:9.3px;color:var(--accent-dark);">Cl. ${esc(a.clause)} (${esc(a.page)}) · ${a.meshes.length} mesh(es)</div></td>
+                <td>${esc(a.desc)}<div style="font-size:9.3px;color:var(--accent-dark);">Cl. ${esc(a.clause)} (${esc(a.page)}) · ${mArr.length} mesh(es)</div></td>
                 <td class="num"><strong>${fmt(a.qty, 2)}</strong></td>
                 <td>${esc(a.unit)}</td>
-              </tr>`).join('');
+              </tr>`;
+            }).join('');
             card.innerHTML = `
               <div class="bq-head${focusTrade === trade ? ' active-trade' : ''}">
                 <span>${esc(MODBQ_TITLES[trade] || trade)} (${trade})</span>
-                <span style="font-size:10px;opacity:0.9;">${list.length} meshes · Click to Highlight</span>
+                <span style="font-size:10px;opacity:0.9;">${agg.size} BQ items · Click to Highlight</span>
               </div>
               <table class="chat-tbl">
                 <thead><tr><th>Item</th><th>Description (MODBQ 2022)</th><th class="num">Qty</th><th>Unit</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>`;
             card.querySelector('.bq-head').addEventListener('click', () => {
-              highlightMeshes(list.map(e => e.mesh_id), trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full');
+              highlightMeshes(uniqueTradeMeshes);
             });
             card.querySelectorAll('tr.c-row').forEach(tr => {
               tr.addEventListener('click', () => {
                 const mids = JSON.parse(tr.dataset.meshes);
-                highlightMeshes(mids, trade === 'MODBQ.15' || trade === 'MODBQ.19' || trade === 'MODBQ.7' || trade === 'MODBQ.12' ? 'a012' : 'full');
+                highlightMeshes(mids);
               });
             });
             bqContainer.appendChild(card);
@@ -1530,21 +1644,27 @@
         }
         renderBQ();
 
-        function highlightMeshes(meshIds, preferredView = null) {
-          highlightedSet = new Set(meshIds);
-          if (preferredView && viewMode !== preferredView) {
-            setViewMode(preferredView, true);
+        function highlightMeshes(meshIds) {
+          const validIds = (meshIds || []).filter(id => meshMap.has(id));
+          if (!validIds.length) return;
+          highlightedSet = new Set(validIds);
+          const targetMode = resolveHighlightMode(validIds);
+          if (viewMode !== targetMode) {
+            setViewMode(targetMode, false);
           } else {
             refreshScene();
           }
+          focusOnMeshes(validIds, targetMode);
         }
 
         function selectElement(meshId, opts = {}) {
           const e = byMeshId.get(meshId);
           if (!e) return;
           selectedId = meshId;
+          if (opts.highlightSolo) highlightedSet = new Set([meshId]);
 
           const [r, g, b] = e.bd_rgb || [255, 164, 25];
+          const nonBillNote = e.billable === false ? `<div style="margin-top:4px;color:#991b1b;font-weight:700;">Non-Billable Reference: ${esc(e.non_billable_reason)}</div>` : '';
           document.getElementById('inspector-card').innerHTML = `
             <div class="insp-top">
               <div><div class="insp-id">${esc(e.mesh_id)}</div><div class="insp-name">${esc(e.modbq_item_desc)}</div></div>
@@ -1555,7 +1675,7 @@
               <div class="insp-stat"><div class="insp-stat-k">Total Tower Qty</div><div class="insp-stat-v" style="color:var(--accent-dark);">${fmt(e.qty_total_tower, 2)} ${esc(e.unit)}</div></div>
               <div class="insp-stat"><div class="insp-stat-k">ArchSD Clause</div><div class="insp-stat-v" style="font-size:10.5px;">Cl. ${esc(e.archsd_clause)} (${esc(e.archsd_book_page)})</div></div>
             </div>
-            <div class="insp-qa"><strong>SMM4 Formula &amp; QA:</strong> ${esc(e.formula_display)}<br/>${esc(e.qa_note)}</div>
+            <div class="insp-qa"><strong>SMM4 Formula &amp; QA:</strong> ${esc(e.formula_display)}<br/>${esc(e.qa_note)}${nonBillNote}</div>
           `;
 
           if (e.diagram_web_path) {
@@ -1574,22 +1694,46 @@
 
           if (opts.openInspector) switchRightTab('inspector');
 
-          const mesh = meshMap.get(meshId);
-          if (mesh && opts.focus3D) {
-            const needA012 = e.view_role.startsWith('room_') || e.view_role.startsWith('a012_');
-            if (needA012 && viewMode !== 'a012') setViewMode('a012', false);
-            else if (!needA012 && viewMode !== 'full') setViewMode('full', false);
-            const box3 = new THREE.Box3().setFromObject(mesh);
-            const ctr = box3.getCenter(new THREE.Vector3());
-            const sz = box3.getSize(new THREE.Vector3());
-            const dist = Math.max(12, Math.max(sz.x, sz.y, sz.z) * 1.9);
-            animateCam(new THREE.Vector3(ctr.x + dist * 0.55, ctr.y + dist * 0.75, ctr.z + dist * 0.55), ctr);
+          const rec = meshMap.get(meshId);
+          if (rec && opts.focus3D) {
+            const targetMode = resolveHighlightMode([meshId]);
+            if (viewMode !== targetMode) setViewMode(targetMode, false);
+            else refreshScene();
+            focusOnMeshes([meshId], targetMode);
+          } else {
+            refreshScene();
           }
           renderTable();
-          refreshScene();
         }
 
-        // Raycasting
+        // Expose deterministic verification hook for automated QA
+        window.__V3_DEMO__ = {
+          highlightMeshes,
+          selectElement,
+          setViewMode,
+          clearHighlight,
+          goPreset,
+          getState: () => {
+            let visTyp = 0, visNonTyp = 0;
+            for (const rec of meshRecords) {
+              if (!rec.rootObj.visible) continue;
+              if (rec.el.display_scope === 'typical_floor') visTyp++;
+              else visNonTyp++;
+            }
+            return {
+              viewMode,
+              highlightedCount: highlightedSet.size,
+              selectedId,
+              visibleTypicalFloorCount: visTyp,
+              visibleNon4FCount: visNonTyp,
+              totalRegisteredMeshes: meshRecords.length,
+              cameraPos: camera.position.toArray().map(v => Number(v.toFixed(2))),
+              targetPos: controls.target.toArray().map(v => Number(v.toFixed(2))),
+            };
+          },
+        };
+
+        // Raycasting across all visible child meshes of registered nodes
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         const hoverTip = document.getElementById('hover-tip');
@@ -1600,7 +1744,12 @@
           pointer.x = ((cx - rect.left) / rect.width) * 2 - 1;
           pointer.y = -((cy - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
-          const targets = Array.from(meshMap.values()).filter(m => m.visible);
+          const targets = [];
+          for (const rec of meshRecords) {
+            if (rec.rootObj.visible) {
+              for (const m of rec.meshes) targets.push(m);
+            }
+          }
           const hits = raycaster.intersectObjects(targets, false).filter(h => clipPlane.distanceToPoint(h.point) >= -0.05);
           if (!hits.length) return null;
           // In A012 mode, prefer clickable floor-finish room plates if hit
@@ -1688,7 +1837,7 @@
 
           // Automatically highlight ALL matching 3D meshes in model.glb!
           if (!resp.abstain && resp.matched && resp.matched.length) {
-            highlightMeshes(resp.matched.map(e => e.mesh_id), resp.preferredView);
+            highlightMeshes(resp.matched.map(e => e.mesh_id));
           }
         }
 
@@ -1714,7 +1863,7 @@
         wdiv.className = 'msg bot';
         wdiv.innerHTML = `<div class="msg-body"><strong>ArchSD BIM QTO AI Assistant Ready!</strong><br/>
           Ask e.g. <em>"Show floor finishes in typical floor"</em> or tap a chip above to:<br/>
-          1) Highlight all matching <strong>3D meshes</strong> in <code>model_v3.glb</code> (Draco-compressed),<br/>
+          1) Highlight all matching <strong>3D meshes</strong> in <code>model_v3.glb</code> (Draco-compressed, auto-isolated &amp; auto-zoomed),<br/>
           2) Inspect the itemized breakdown with <strong>ArchSD Clause &amp; Book Page</strong> citations, and<br/>
           3) <strong>Download Filtered Excel</strong>, jump to <strong>MODBQ 2022</strong>, or view the original <strong>ArchSD Book Diagram</strong>.</div>`;
         chatMessages.appendChild(wdiv);
