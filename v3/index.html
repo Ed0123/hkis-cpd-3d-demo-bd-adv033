@@ -1416,6 +1416,8 @@
             hlBanner.classList.remove('show');
           }
 
+          const hasFinishHl = meshRecords.some(r => highlightedSet.has(r.el.mesh_id) && (r.el.view_role === 'room_finish_wall' || r.el.view_role === 'room_finish_skirting'));
+
           for (const rec of meshRecords) {
             const { rootObj, matsMeta, edgeLines, el } = rec;
             const role = el.view_role;
@@ -1428,14 +1430,36 @@
             if (role === 'room_finish_ceiling' || role === 'room_finish_wall' || role === 'room_finish_skirting') {
               const showRibbon = colOk && (isHl || isSel);
               rootObj.visible = showRibbon;
+              for (const eg of edgeLines) eg.visible = showRibbon;
               if (showRibbon) {
+                const isWet = el.room_type === 'WallTileWet';
+                const isDry = el.room_type === 'WallPlasterDry';
+                const isSkt = role === 'room_finish_skirting';
+                const isCel = role === 'room_finish_ceiling';
                 for (const mm of matsMeta) {
                   mm.mesh.material.transparent = true;
-                  mm.mesh.material.opacity = role === 'room_finish_skirting' ? 0.92 : (isSel ? 0.72 : 0.52);
-                  mm.mesh.material.depthWrite = (role === 'room_finish_skirting');
-                  mm.mesh.material.color.setHex(0x38bdf8);
-                  mm.mesh.material.emissive.setHex(0x0284c7);
-                  mm.mesh.material.emissiveIntensity = 0.62;
+                  mm.mesh.material.depthWrite = !isCel;
+                  if (isSkt) {
+                    mm.mesh.material.opacity = 0.96;
+                    mm.mesh.material.color.setHex(0x10b981);
+                    mm.mesh.material.emissive.setHex(0x047857);
+                    mm.mesh.material.emissiveIntensity = 0.50;
+                  } else if (isWet) {
+                    mm.mesh.material.opacity = isSel ? 0.95 : 0.90;
+                    mm.mesh.material.color.setHex(0x06b6d4);
+                    mm.mesh.material.emissive.setHex(0x0e7490);
+                    mm.mesh.material.emissiveIntensity = 0.45;
+                  } else if (isDry) {
+                    mm.mesh.material.opacity = isSel ? 0.92 : 0.86;
+                    mm.mesh.material.color.setHex(0x38bdf8);
+                    mm.mesh.material.emissive.setHex(0x0369a1);
+                    mm.mesh.material.emissiveIntensity = 0.42;
+                  } else {
+                    mm.mesh.material.opacity = isSel ? 0.54 : 0.42;
+                    mm.mesh.material.color.setHex(0x818cf8);
+                    mm.mesh.material.emissive.setHex(0x4338ca);
+                    mm.mesh.material.emissiveIntensity = 0.38;
+                  }
                 }
               }
               continue;
@@ -1451,7 +1475,7 @@
             if (isExt && wallMode === 'hide' && !isHl && !isSel) { rootObj.visible = false; continue; }
 
             rootObj.visible = true;
-            for (const eg of edgeLines) eg.visible = (!hasActiveHl || isHl || isSel);
+            for (const eg of edgeLines) eg.visible = (!hasActiveHl || isHl || isSel || (hasFinishHl && viewMode === 'a012'));
 
             for (const { mesh, baseColor, baseAlpha, baseTransparent } of matsMeta) {
               if (isHl) {
@@ -1461,7 +1485,7 @@
                 mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x0284c7); mesh.material.emissiveIntensity = 0.65;
                 mesh.material.transparent = baseTransparent; mesh.material.opacity = Math.max(0.88, baseAlpha); mesh.material.depthWrite = true;
               } else if (hasActiveHl) {
-                const ghostAlpha = (viewMode === 'a012') ? 0.18 : 0.13;
+                const ghostAlpha = (viewMode === 'a012') ? (hasFinishHl ? 0.22 : 0.18) : 0.13;
                 mesh.material.color.copy(baseColor); mesh.material.emissive.setHex(0x000000); mesh.material.emissiveIntensity = 0;
                 mesh.material.transparent = true; mesh.material.opacity = Math.min(ghostAlpha, baseAlpha); mesh.material.depthWrite = false;
               } else if (isHov) {
