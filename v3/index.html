@@ -642,7 +642,7 @@
     <!-- TAB 4: Live ArchSD Model BoQ 2022 Trade Bills -->
     <section class="tab-pane" id="tab-bq">
       <div class="table-tools" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
-        <span style="font-weight:800;font-size:11px;color:var(--navy);">MODBQ 2022 (60 Items)</span>
+        <span id="bq-header-label" style="font-weight:800;font-size:11px;color:var(--navy);">MODBQ 2022</span>
         <div style="display:flex;gap:4px;">
           <a class="act-btn excel" href="./exports/Tower_Measurement_Sheet.xlsx" download>Dim Sheet .xlsx</a>
           <a class="act-btn bq" href="./exports/Tower_BQ.xlsx" download>BQ .xlsx</a>
@@ -891,6 +891,18 @@
           });
         }
 
+        if (/(open kitchen|o\s*kit|開放式廚房)/i.test(q)) {
+          const matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_floor' && e.room_type === 'OpenKit');
+          const perF = matched.reduce((a, e) => a + e.qty_per_floor, 0);
+          const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          return this.buildTableResponse({
+            title: `Open Kitchens (O KIT) — ${matched.length} Flats (2–5 & 7–12)`,
+            intro: `<strong>BD A012 / ArchSD Cl. 4.10.2.2 &amp; 4.10.3:</strong> <strong>${matched.length}</strong> explicit Open Kitchens (Flats 2, 3, 4, 5, 7, 8, 9, 10, 11, 12; <em>Flats 1 &amp; 6 have enclosed Kitchens</em>). Virtual open boundary subtracted from wall finishes &amp; skirting (0 phantom partition). <strong>${fmt(perF, 2)} m²/F</strong> × 20F = <strong>${fmt(tot, 2)} m²</strong>.`,
+            matched, bqTrade: 'MODBQ.15', diagramRef: './drawings/Flat_Types_Bulk_Dim_Cards.png',
+            diagramCaption: 'Orthogonal 12-Flat Bulk Dimension Cards (A012)', excelName: 'Open_Kitchens_OKIT.xls'
+          });
+        }
+
         if (/(floor finish|floor finishes|地台飾面|地板|地磚|paving|4\.10\.2\.2|p\.?125)/i.test(q) || (/(finishes|飾面)/i.test(q) && !/(wall finish|wall tile|ceiling finish|牆身|天花)/i.test(q))) {
           let matched = this.elements.filter(e => e.billable !== false && e.view_role === 'room_finish_floor');
           if (flatOwner) matched = matched.filter(e => e.owner === flatOwner);
@@ -900,7 +912,7 @@
           const tot = matched.reduce((a, e) => a + e.qty_total_tower, 0);
           const th = matched.reduce((a, e) => a + ((e.dims && e.dims.door_threshold_m2) || 0), 0);
           return this.buildTableResponse({
-            title: `Floor Finishes${flatOwner ? ` — ${flatOwner}` : ' (83 Billable Rooms — L1–L3 Excluded)'}`,
+            title: `Floor Finishes${flatOwner ? ` — ${flatOwner}` : ` (${matched.length} Billable Rooms — L1–L3 Excluded)`}`,
             intro: `<strong>ArchSD Cl. 4.10.2.2 (p.125) — MODBQ.15:</strong> Highlighted <strong>${matched.length}</strong> room floor zones (Lift Shaft voids L1–L3 excluded). <strong>${fmt(perF, 2)} m²/F</strong> (incl. <strong>+${fmt(th, 3)} m²</strong> door thresholds) × 20F = <strong>${fmt(tot, 2)} m²</strong>.`,
             matched, bqTrade: 'MODBQ.15', diagramRef: './archsd_diagrams/p125.jpg',
             diagramCaption: 'ArchSD BIM Guide v3.1, Cl. 4.10.2.2 (p.125)', excelName: `Floor_Finishes${flatOwner ? '_' + flatOwner : ''}.xls`
@@ -943,9 +955,21 @@
           else if (/(beam|樑)/i.test(q) && !/(slab|樓板)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('structural_beams'));
           else if (/(slab|strutting|樓板)/i.test(q) && !/(beam|wall|樑|牆)/i.test(q)) matched = matched.filter(e => e.highlight_group.includes('structural_slab'));
           const vol = matched.reduce((a, e) => a + e.qty_total_tower, 0);
+          let fwkLo = 0, fwkMid = 0, fwkVert = 0;
+          for (const el of this.elements) {
+            if (el.billable === false) continue;
+            for (const ci of (el.companion_items || [])) {
+              if (ci.modbq_trade !== 'MODBQ.6' || ci.unit !== 'm2') continue;
+              const qt = Number(ci.qty_per_floor || 0) * Number(ci.typical_multiplier || el.typical_multiplier || 1);
+              const ds = ci.modbq_item_desc || '';
+              if (ds.includes('SH <= 3.5m')) fwkLo += qt;
+              else if (ds.includes('SH > 3.5m and <= 5.0m')) fwkMid += qt;
+              else if (ds.includes('Vertical formwork')) fwkVert += qt;
+            }
+          }
           return this.buildTableResponse({
             title: `Structural Concrete & Formwork (${matched.length} Meshes · MODBQ.6)`,
-            intro: `<strong>ArchSD Cl. 5.2.3.4 (p.215–231):</strong> <strong>${fmt(vol, 2)} m³</strong> across ${matched.length} concrete meshes.<br/>Formwork Split: Soffit <code>SH ≤ 3.5m</code> = <strong>13,125.08 m²</strong> | Soffit <code>3.5 &lt; SH ≤ 5.0m</code> = <strong>8,049.27 m²</strong> | Vertical Wall Fwk (no SH) = <strong>23,559.14 m²</strong>.<br/><em>Rebar excluded — no structural rebar drawings in BD GBP ADV033_Appendix_A04.pdf.</em>`,
+            intro: `<strong>ArchSD Cl. 5.2.3.4 (p.215–231):</strong> <strong>${fmt(vol, 2)} m³</strong> across ${matched.length} concrete meshes.<br/>Formwork Split: Soffit <code>SH ≤ 3.5m</code> = <strong>${fmt(fwkLo, 2)} m²</strong> | Soffit <code>3.5 &lt; SH ≤ 5.0m</code> = <strong>${fmt(fwkMid, 2)} m²</strong> | Vertical Wall Fwk (no SH) = <strong>${fmt(fwkVert, 2)} m²</strong>.<br/><em>Rebar excluded — no structural rebar drawings in BD GBP ADV033_Appendix_A04.pdf.</em>`,
             matched, bqTrade: 'MODBQ.6', diagramRef: './drawings/A033_section_dims.png',
             diagramCaption: 'A033 Section & HKSMM4 Strutting Heights', excelName: 'Concrete_MODBQ6.xls'
           });
@@ -1067,7 +1091,7 @@
       const statusEl = document.getElementById('loader-status');
 
       try {
-        statusEl.textContent = 'Loading v3 quantities_v3.json (546 Meshes + Bulk Dims)...';
+        statusEl.textContent = 'Loading v3 quantities_v3.json & Bulk Dimension Data...';
         const qData = await loadProjectData();
         const meta = qData.project;
         const summary = meta.summary;
@@ -1155,7 +1179,7 @@
         scene.add(underlayPlane);
 
         // Load Draco GLB
-        statusEl.textContent = 'Loading Draco-compressed model_v3.glb (1.11 MB)...';
+        statusEl.textContent = `Loading Draco-compressed model_v3.glb (${elements.length} meshes)...`;
         const gltf = await loadGLB(new GLTFLoader());
         const modelRoot = gltf.scene;
         scene.add(modelRoot);
@@ -1796,13 +1820,17 @@
           const polys = roomEls.map(e => {
             const bill = e.billable !== false;
             const [r, g, b] = e.bd_rgb || [255, 164, 25];
-            const fill = !bill ? 'rgba(148,163,184,0.45)' : (e.mesh_id === selectedId ? 'rgba(220,38,38,0.34)' : `rgba(${r},${g},${b},0.28)`);
-            const stroke = !bill ? '#475569' : (e.mesh_id === selectedId ? '#dc2626' : `rgb(${Math.max(0,r-45)},${Math.max(0,g-45)},${Math.max(0,b-45)})`);
+            const isOk = e.room_type === 'OpenKit';
+            const fill = !bill ? 'rgba(148,163,184,0.45)' : (e.mesh_id === selectedId ? 'rgba(220,38,38,0.34)' : (isOk ? 'rgba(13,148,136,0.28)' : `rgba(${r},${g},${b},0.28)`));
+            const stroke = !bill ? '#475569' : (e.mesh_id === selectedId ? '#dc2626' : (isOk ? '#0f766e' : `rgb(${Math.max(0,r-45)},${Math.max(0,g-45)},${Math.max(0,b-45)})`));
             const pstr = (e.uv_poly_m || []).map(([u, v]) => `${u.toFixed(3)},${(-v).toFixed(3)}`).join(' ');
             return `<polygon class="bp-rm" data-mid="${esc(e.mesh_id)}" points="${pstr}" fill="${fill}" stroke="${stroke}" stroke-width="0.06"/>`;
           }).join('');
           const thresh = roomEls.flatMap(e => (e.threshold_boxes_uv || []).map(([u0, v0, u1, v1]) =>
             `<rect x="${u0}" y="${-v1}" width="${Math.max(0.05, u1-u0)}" height="${Math.max(0.05, v1-v0)}" fill="rgba(16,185,129,0.75)" stroke="#047857" stroke-width="0.025" pointer-events="none"/>`
+          )).join('');
+          const extDoors = roomEls.filter(e => e.room_type === 'Balcony' || e.room_type === 'UtilityPlat').flatMap(e => (e.ext_door_boxes_uv || []).map(([u0, v0, u1, v1]) =>
+            `<rect x="${u0}" y="${-v1}" width="${Math.max(0.05, u1-u0)}" height="${Math.max(0.05, v1-v0)}" fill="rgba(2,132,199,0.88)" stroke="#0369a1" stroke-width="0.03" pointer-events="none"/>`
           )).join('');
           const labels = roomEls.map(e => {
             const uvp = e.uv_poly_m || []; if (!uvp.length) return '';
@@ -1811,7 +1839,7 @@
             const rw = Math.max(...us) - Math.min(...us), rh = Math.max(...vs) - Math.min(...vs);
             if (rw < 0.9 || rh < 0.65) return '';
             const d = e.dims || {};
-            const shortR = (e.room_type || '').replace('LivDin','Liv').replace('MasterBath','MBath').replace('Bathroom','Bath').replace('Kitchen','Kit').replace('UtilityPlat','UP').replace('Balcony','Bal').replace('Lift_Lobby','Lobby').replace('Stair_','').replace('Lift_','');
+            const shortR = (e.room_type || '').replace('LivDin','Liv').replace('OpenKit','O.Kit').replace('MasterBath','MBath').replace('Bathroom','Bath').replace('Kitchen','Kit').replace('UtilityPlat','UP').replace('Balcony','Bal').replace('Lift_Lobby','Lobby').replace('Stair_','').replace('Lift_','');
             return `<text x="${cx.toFixed(2)}" y="${(cy - 0.1).toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="800" fill="#0f172a" pointer-events="none">${esc(shortR.slice(0,8))}</text>` +
                    `<text x="${cx.toFixed(2)}" y="${(cy + 0.28).toFixed(2)}" text-anchor="middle" font-size="0.27" font-family="monospace" fill="#0369a1" pointer-events="none">${e.billable===false ? 'VOID' : `${fmt(d.width_m,1)}×${fmt(d.depth_m,1)}m`}</text>`;
           }).join('');
@@ -1819,7 +1847,7 @@
                        `<text x="${((uMin+uMax)/2).toFixed(2)}" y="${(-vMax - 0.58).toFixed(2)}" text-anchor="middle" font-size="0.38" font-weight="800" fill="#0284c7">${fmt(uMax-uMin,2)} m</text>`;
           const dimH = `<line x1="${uMin - 0.45}" y1="${-vMax}" x2="${uMin - 0.45}" y2="${-vMin}" stroke="#0284c7" stroke-width="0.05"/>` +
                        `<text x="${(uMin - 0.58).toFixed(2)}" y="${(-(vMin+vMax)/2).toFixed(2)}" text-anchor="end" font-size="0.36" font-weight="800" fill="#0284c7">${fmt(vMax-vMin,2)}m</text>`;
-          return `<svg viewBox="${vx0.toFixed(2)} ${vy0.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}" xmlns="http://www.w3.org/2000/svg">${polys}${thresh}${labels}${dimW}${dimH}</svg>`;
+          return `<svg viewBox="${vx0.toFixed(2)} ${vy0.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}" xmlns="http://www.w3.org/2000/svg">${polys}${thresh}${extDoors}${labels}${dimW}${dimH}</svg>`;
         }
 
         function openBulkFilter(fk, autoHighlight = false) {
@@ -1958,7 +1986,7 @@
         // =====================================================================
         // 7. TABS, MOBILE BOTTOM NAV, DIM SHEET TABLE & MODBQ 2022 BILL VIEW
         // =====================================================================
-        const tabLabels = { chat: 'AI QTO Chat', bulk: 'Visual Bulk Dims (Picture + Dim)', inspector: '2D Annotated Drawings & ArchSD', bq: 'MODBQ 2022 (60 Items)', table: '4-Col Dim Sheet' };
+        const tabLabels = { chat: 'AI QTO Chat', bulk: 'Visual Bulk Dims (Picture + Dim)', inspector: '2D Annotated Drawings & ArchSD', bq: 'MODBQ 2022', table: '4-Col Dim Sheet' };
         function switchRightTab(tab) {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
           document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
@@ -2060,6 +2088,10 @@
             const target = document.getElementById(`bq-${focusTrade.replace('.','_')}`);
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
+          const bqTotItems = bqContainer.querySelectorAll('tr.c-row').length;
+          const bqLbl = document.getElementById('bq-header-label');
+          if (bqLbl) bqLbl.textContent = `MODBQ 2022 (${bqTotItems} Items)`;
+          tabLabels.bq = `MODBQ 2022 (${bqTotItems} Items)`;
         }
         renderBQ();
 
@@ -2067,6 +2099,7 @@
           const validIds = (meshIds || []).filter(id => meshMap.has(id));
           if (!validIds.length) return;
           highlightedSet = new Set(validIds);
+          if (selectedId && !highlightedSet.has(selectedId)) selectedId = null;
           const targetMode = resolveHighlightMode(validIds);
           if (viewMode !== targetMode) setViewMode(targetMode, false);
           else refreshScene();
@@ -2206,7 +2239,7 @@
         const chatMessages = document.getElementById('chat-messages');
         const chatInput = document.getElementById('chat-input');
         const quickChipsEl = document.getElementById('quick-chips');
-        ['Show floor finishes in typical floor', 'Flat 1 dims & areas', 'Concrete slabs & formwork', 'MODBQ.15 Finishes', 'BD C041 variance', 'Core lifts & stairs'].forEach(p => {
+        ['Open kitchens (O KIT)', 'Show floor finishes in typical floor', 'Flat 1 dims & areas', 'Concrete slabs & formwork', 'MODBQ.15 Finishes', 'BD C041 variance', 'Core lifts & stairs'].forEach(p => {
           const btn = document.createElement('button'); btn.className = 'q-chip'; btn.textContent = p;
           btn.addEventListener('click', () => submitChat(p));
           quickChipsEl.appendChild(btn);
